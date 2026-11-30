@@ -242,6 +242,7 @@ Lees dit eerst. Achtergrond en afgeronde zaken: `docs/overdracht-archief.md` (al
 - Alles wat gebouwd is: `VERBETERPUNTEN.md`. Play Store: `docs/play-store.md`. Inkomsten: `docs/inkomsten.md`.
 
 ## Open punten voor Sem
+- **GitHub-geheim `SUPABASE_ACCESS_TOKEN` is verlopen (30-11, 401 "Invalid access token")**: nieuw token maken (supabase.com → Account → Access Tokens) en in GitHub Secrets zetten; tot dan zet `supabase-functies.yml` niets live (30-11 `tts` en `delete-account` met de hand via MCP gezet).
 - Testen op telefoon (nieuw 13-11): coach → vervolgvraag onder een antwoord ("Ja, graag" of een vraag-chip), "Maak een schema voor mij"
   (vragen beantwoorden met chips of typen, "stop", Bekijk het hele schema, Zet in mijn plan).
 - Testen op telefoon (nieuw 13-11): Deel je run → "Zelf indelen of naar Instagram" (slepen, knijpen, kleuren, foto wisselen, Naar Instagram).
