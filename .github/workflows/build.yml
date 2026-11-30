@@ -419,11 +419,9 @@ jobs:
 
       # Zolang pubspec.lock nog niet in de repo staat: het lockbestand van deze (groene) build meegeven,
       # zodat het gecommit kan worden en elke build dezelfde pakketversies gebruikt.
-      - name: Lockbestand beschikbaar maken
-        uses: actions/upload-artifact@v7
-        with:
-          name: pubspec-lock
-          path: pubspec.lock
+      - name: Lockbestand tonen
+        run: |
+          if git ls-files --error-unmatch pubspec.lock >/dev/null 2>&1; then echo "pubspec.lock staat in de repo"; else echo "=== PUBSPEC.LOCK BEGIN ==="; cat pubspec.lock; echo "=== PUBSPEC.LOCK EINDE ==="; fi
 
       - name: App-icoon en donker opstartscherm
         run: |
