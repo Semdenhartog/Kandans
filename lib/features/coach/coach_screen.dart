@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/supabase.dart';
 import '../../core/i18n.dart';
-import '../../shared/art/wolkje.dart';
+import 'coach_typing.dart';
 import '../planner/custom_plan_screen.dart';
 import '../../core/theme.dart';
 import '../../domain/custom_plan.dart';
@@ -97,6 +97,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
     _scrollDown();
     try {
       final r = await ref.read(repositoryProvider).askCoach(text);
+      if (!mounted) return; // Terug gegaan terwijl de coach nadacht.
       setState(() {
         _pending.add(CoachMessage(role: 'assistant', content: r.reply, createdAt: DateTime.now(), via: r.via));
         if (_schemaVraag.hasMatch(text)) _schemaHint = true;
@@ -105,13 +106,15 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
       });
       _scrollDown();
     } on PaywallRequired {
+      if (!mounted) return;
       setState(() => _pending.removeLast());
       _input.text = text;
-      if (mounted) context.push('/premium');
+      context.push('/premium');
     } catch (e) {
+      if (!mounted) return;
       setState(() => _pending.removeLast());
       _input.text = text;
-      if (mounted) showMessage(context, friendlyError(e), error: true);
+      showMessage(context, friendlyError(e), error: true);
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -206,6 +209,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
     if (!ok) return;
     try {
       await ref.read(repositoryProvider).clearCoachChat();
+      if (!mounted) return;
       setState(() {
         _pending.clear();
         _followUps = const [];
@@ -307,7 +311,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   itemCount: all.length + (_sending ? 1 : 0),
                   itemBuilder: (context, i) {
-                    if (i == all.length) return const _Typing();
+                    if (i == all.length) return const CoachTyping();
                     final m = all[i];
                     final fresh = !m.isUser && _pending.contains(m) && !_typed.contains(m);
                     return _Bubble(
@@ -432,7 +436,7 @@ class _Intro extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
       children: [
-        const Center(child: _CoachMark(size: 64)),
+        const Center(child: CoachMark(size: 64)),
         const SizedBox(height: 16),
         const Text('Je persoonlijke hardloopcoach',
             textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, fontFamily: RwFonts.display, fontFeatures: rwTnum)),
@@ -524,7 +528,7 @@ class _Bubble extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Padding(padding: EdgeInsets.only(bottom: bron == null ? 6 : 24, right: 8), child: const _CoachMark(size: 28)),
+        Padding(padding: EdgeInsets.only(bottom: bron == null ? 6 : 24, right: 8), child: const CoachMark(size: 28)),
         Flexible(
           child: bron == null
               ? bubble
@@ -541,18 +545,6 @@ class _Bubble extends StatelessWidget {
   }
 }
 
-/// Het embleem van de coach: een gloeiende cirkel met sterretjes.
-class _CoachMark extends StatelessWidget {
-  const _CoachMark({this.size = 28});
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-        width: size,
-        height: size,
-        child: Center(child: Wolkje(size: size, mood: size >= 48 ? WolkjeMood.gewoon : WolkjeMood.denkt, animate: size >= 48)),
-      );
-}
 
 /// Laat een nieuw antwoord woord voor woord verschijnen, in een rustig leestempo.
 class _TypeOut extends StatefulWidget {
@@ -640,70 +632,6 @@ class _GoldPill extends StatelessWidget {
             ]),
           ),
         ),
-      );
-}
-
-class _Typing extends StatefulWidget {
-  const _Typing();
-
-  @override
-  State<_Typing> createState() => _TypingState();
-}
-
-/// Drie stipjes die om de beurt opveren, naast het coach-embleem.
-class _TypingState extends State<_Typing> with SingleTickerProviderStateMixin {
-  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100))..repeat();
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(children: [
-          const _CoachMark(size: 28),
-          const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: RwColors.surface,
-              border: Border.all(color: RwColors.hairline),
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(RwRadius.m),
-                topRight: Radius.circular(RwRadius.m),
-                bottomRight: Radius.circular(RwRadius.m),
-                bottomLeft: Radius.circular(4),
-              ),
-            ),
-            child: AnimatedBuilder(
-              animation: _c,
-              builder: (_, _) => Row(mainAxisSize: MainAxisSize.min, children: [
-                for (var i = 0; i < 3; i++)
-                  Builder(builder: (_) {
-                    final p = ((_c.value - i * 0.15) % 1);
-                    final up = p < 0.4 ? (p < 0.2 ? p / 0.2 : (0.4 - p) / 0.2) : 0.0;
-                    return Transform.translate(
-                      offset: Offset(0, -4 * up),
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 2.5),
-                        width: 7,
-                        height: 7,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Color.lerp(RwColors.subtle, RwColors.accent, up),
-                        ),
-                      ),
-                    );
-                  }),
-              ]),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Text('Coach denkt na…', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
-        ]),
       );
 }
 

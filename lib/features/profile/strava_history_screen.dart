@@ -110,6 +110,7 @@ class _StravaHistoryScreenState extends ConsumerState<StravaHistoryScreen> {
           _oldest = page.oldest ?? _oldest;
         });
         await _save(done: page.done);
+        if (!mounted) return;
         if (page.done) {
           HapticFeedback.heavyImpact();
           setState(() => _state = _State.done);

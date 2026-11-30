@@ -6,8 +6,9 @@ import 'package:runwise/data/services/pending_runs.dart';
 import 'package:runwise/domain/geo.dart';
 
 class _FakeUploader implements PendingRunUploader {
-  _FakeUploader({this.failAfter = 999});
+  _FakeUploader({this.failAfter = 999, this.extrasFail = false});
   final int failAfter;
+  final bool extrasFail;
   final uploaded = <String>[];
   final extras = <String>[];
 
@@ -19,7 +20,10 @@ class _FakeUploader implements PendingRunUploader {
   }
 
   @override
-  Future<void> afterUpload(String id, PendingRun run) async => extras.add(id);
+  Future<void> afterUpload(String id, PendingRun run) async {
+    if (extrasFail) throw const SocketException('verloop mislukt');
+    extras.add(id);
+  }
 
   @override
   Future<Activity?> withWeather(PendingRun run) async => null;
@@ -102,6 +106,19 @@ void main() {
       expect(online.uploaded, ['nieuw']);
       expect(PendingRunStore.count.value, 0);
       expect(await PendingRunStore.flush(online), 0);
+    });
+
+    test('lukt het verloop niet, dan blijft de run wachten en gaat hij later met dezelfde sleutel', () async {
+      await PendingRunStore.add(_run('rwA', DateTime.utc(2026, 10, 22, 18)));
+      final half = _FakeUploader(extrasFail: true);
+      expect(await PendingRunStore.flush(half), 1);
+      expect(PendingRunStore.count.value, 1, reason: 'km-tijden en grafiek mogen niet stil verdwijnen');
+
+      final ok = _FakeUploader();
+      await PendingRunStore.flush(ok);
+      expect(ok.uploaded, ['rwA']);
+      expect(ok.extras, ['db-rwA']);
+      expect(PendingRunStore.count.value, 0);
     });
   });
 }

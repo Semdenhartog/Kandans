@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../core/error_reporter.dart';
 import '../../domain/geo.dart';
+import '../../domain/run_save_id.dart';
 import '../models/models.dart';
 
 /// Een opgenomen run die nog niet in de database staat (meestal: geen internet na de run).
@@ -68,11 +68,7 @@ class PendingRun {
   }
 
   /// Nieuwe, willekeurige sleutel (letters en cijfers).
-  static String newLocalId() {
-    const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
-    final r = math.Random.secure();
-    return 'rw${DateTime.now().millisecondsSinceEpoch}${List.generate(10, (_) => chars[r.nextInt(chars.length)]).join()}';
-  }
+  static String newLocalId() => newRunSaveId();
 }
 
 /// Wat de wachtrij nodig heeft om een run te versturen. Los gehouden zodat het te testen is.
@@ -163,11 +159,18 @@ class PendingRunStore {
           id = null;
         }
         if (id == null) break;
+        sent++;
+        try {
+          // Eerst het verloop (km-tijden, grafiek); pas daarna weg uit de wachtrij. Lukt het verloop
+          // niet, dan blijft de run wachten: opnieuw versturen is veilig (zelfde sleutel).
+          await up.afterUpload(id, toSend);
+        } catch (e, st) {
+          ErrorReporter.report(e, st, context: 'PendingRunStore.afterUpload').ignore();
+          continue;
+        }
         try {
           await file.delete();
         } catch (qE, qSt) { ErrorReporter.quiet(qE, qSt, 'pending_runs.dart'); }
-        sent++;
-        await up.afterUpload(id, toSend).catchError((Object _) {});
       }
     } catch (e, st) {
       // Lezen van de map mislukt: volgende keer opnieuw, maar wel melden.

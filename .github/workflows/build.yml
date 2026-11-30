@@ -417,6 +417,14 @@ jobs:
       - name: Pakketten downloaden
         run: flutter pub get
 
+      # Zolang pubspec.lock nog niet in de repo staat: het lockbestand van deze (groene) build meegeven,
+      # zodat het gecommit kan worden en elke build dezelfde pakketversies gebruikt.
+      - name: Lockbestand beschikbaar maken
+        uses: actions/upload-artifact@v7
+        with:
+          name: pubspec-lock
+          path: pubspec.lock
+
       - name: App-icoon en donker opstartscherm
         run: |
           dart run flutter_launcher_icons

@@ -81,6 +81,16 @@ Deno.serve(async (req) => {
     console.error("delete-account poster files", e instanceof Error ? e.message : e);
   }
 
+  // Profielfoto's (openbare bucket, map <user_id>/...), ook verborgen en oude foto's.
+  try {
+    const bucket = admin.storage.from("avatars");
+    const { data: files } = await bucket.list(data.user.id, { limit: 1000 });
+    const paths = (files ?? []).map((f) => `${data.user.id}/${f.name}`);
+    for (let i = 0; i < paths.length; i += 100) await bucket.remove(paths.slice(i, i + 100));
+  } catch (e) {
+    console.error("delete-account avatars", e instanceof Error ? e.message : e);
+  }
+
   const { error: deleteError } = await admin.auth.admin.deleteUser(data.user.id);
   if (deleteError) {
     console.error("delete-account failed", deleteError.message);

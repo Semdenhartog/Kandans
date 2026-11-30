@@ -118,17 +118,14 @@ class _PosterOrderScreenState extends ConsumerState<PosterOrderScreen> {
     try {
       setState(() => _step = 'Drukbestand maken…');
       final png = await _renderPrintFile(product);
+      if (!mounted) return;
       setState(() => _step = 'Drukbestand klaarzetten…');
       final path = await service.uploadPrintFile(png);
+      if (!mounted) return;
       setState(() => _step = 'Betaalpagina openen…');
       final address = _address;
       final r = await service.order(
-        product: product,
-        title: widget.data.title,
-        style: widget.style.name,
-        filePath: path,
-        address: address,
-      );
+          product: product, title: widget.data.title, style: widget.style.name, filePath: path, address: address);
       try {
         final p = await SharedPreferences.getInstance();
         await p.setString(_addressKey, jsonEncode(address.toJson()));

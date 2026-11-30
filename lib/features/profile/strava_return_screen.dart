@@ -43,12 +43,14 @@ class _StravaReturnScreenState extends ConsumerState<StravaReturnScreen> {
     setState(() => _message = 'Strava is gekoppeld. Je runs worden opgehaald…');
     try {
       final n = await ref.read(syncServiceProvider).syncStrava();
+      if (!mounted) return;
       ref.invalidate(activitiesProvider);
       ref.invalidate(stravaConnectionProvider);
       setState(() => _message = n == 0
           ? 'Strava is gekoppeld. Er waren nog geen runs om op te halen.'
           : 'Strava is gekoppeld en $n run${n == 1 ? '' : 's'} opgehaald, met het weer van dat moment.');
     } catch (e) {
+      if (!mounted) return;
       setState(() => _message = 'Strava is gekoppeld, maar runs ophalen lukte nog niet: ${friendlyError(e)}');
     } finally {
       if (mounted) setState(() => _done = true);

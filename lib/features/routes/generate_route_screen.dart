@@ -104,8 +104,7 @@ class _GenerateRouteScreenState extends ConsumerState<GenerateRouteScreen> {
   double _pace() {
     final runs = ref.read(activitiesProvider).value ?? const <Activity>[];
     final recent = runs.take(10).where((a) => a.paceSecondsPerKm > 0).toList();
-    if (recent.isEmpty) return 360;
-    return recent.fold<double>(0, (s, a) => s + a.paceSecondsPerKm) / recent.length;
+    return recent.isEmpty ? 360 : recent.fold<double>(0, (s, a) => s + a.paceSecondsPerKm) / recent.length;
   }
 
   double get _targetMeters => _byTime ? _minutes * 60 / _pace() * 1000 : _km * 1000;
@@ -114,8 +113,9 @@ class _GenerateRouteScreenState extends ConsumerState<GenerateRouteScreen> {
     setState(() => _searching = true);
     try {
       final list = await ref.read(routeGeneratorProvider).searchAddress(_address.text);
+      if (!mounted) return;
       setState(() => _suggestions = list);
-      if (list.isEmpty && mounted) showMessage(context, 'Geen adres gevonden. Probeer straat, huisnummer en plaats.');
+      if (list.isEmpty) showMessage(context, 'Geen adres gevonden. Probeer straat, huisnummer en plaats.');
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(e), error: true);
     } finally {

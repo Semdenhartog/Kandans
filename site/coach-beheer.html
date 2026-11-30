@@ -234,7 +234,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     $('bw-vragen').value = k ? (k.coach_vragen || []).map(function (v) { return v.vraag; }).join('\n') : (eersteVraag || '');
     $('bw-tref').value = k ? (k.trefwoorden || []).join(', ') : '';
     $('bw-antwoord').value = k ? k.antwoord : '';
-    $('bw-actief').checked = k ? k.actief : true;
+    $('bw-actief').checked = k ? (k.actief || k.nakijken) : true; // Nakijken + Opslaan = goedkeuren (zet aan).
     $('bw-info').textContent = k ? ('Bron: ' + k.bron + (k.sleutel ? ' · sleutel ' + k.sleutel : '') + ' · bijgewerkt ' + new Date(k.bijgewerkt).toLocaleString('nl-NL')) : '';
     $('bw-weg').classList.toggle('verborgen', !k);
     $('bewerk').showModal();

@@ -25,6 +25,7 @@ import '../../data/services/location_service.dart' show quickPosition;
 import '../../core/error_reporter.dart';
 import '../../data/services/notification_service.dart';
 import '../../data/services/pending_runs.dart';
+import '../../data/services/recording_store.dart';
 import '../challenges/challenges.dart' show ChallengeLiveChip;
 import '../../data/services/review_service.dart';
 import '../../data/services/poi_service.dart';
@@ -56,6 +57,7 @@ import '../../domain/extras.dart' show daysAgoWords, calendarDaysBetween;
 import '../../domain/shoes.dart';
 import '../../shared/permission_primer.dart';
 import 'glass_map_overlay.dart';
+import 'indoor_distance_dialog.dart';
 import '../../shared/rolling_text.dart';
 import '../../shared/segmented.dart';
 import '../../shared/widgets.dart';
@@ -829,7 +831,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
     if (!ok) return;
     double? indoorMeters;
     if (_svc.recording?.indoor ?? false) {
-      indoorMeters = await _askDistance(estimate: _svc.recording!.distance);
+      indoorMeters = await askIndoorDistance(context, estimate: _svc.recording!.distance);
       if (indoorMeters == null) return; // Toch nog niet stoppen.
     }
     // Hartslagherstel-test: alleen met een band en na echte inspanning.
@@ -844,6 +846,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
     final rec = await _svc.stop();
     if (indoorMeters != null) rec?.setIndoorDistance(indoorMeters);
     if (rec == null || rec.distance < 200 || rec.movingSeconds < 60) {
+      RecordingStore.clear().ignore();
       if (mounted) {
         showMessage(context, 'Te kort om op te slaan (minder dan 200 m of 1 minuut).');
         Navigator.of(context).pop();
@@ -851,39 +854,6 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
       return;
     }
     await _save(rec);
-  }
-
-  /// Loopband: afstand van het display van de loopband invullen.
-  Future<double?> _askDistance({double estimate = 0}) async {
-    final c = TextEditingController(text: estimate >= 100 ? (estimate / 1000).toStringAsFixed(2).replaceAll('.', ',') : '');
-    final km = await showDialog<double>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(tr('Hoe ver liep je?')),
-        content: TextField(
-          controller: c,
-          autofocus: true,
-          keyboardType: TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            labelText: tr('Afstand in km (van de loopband)'),
-            hintText: tr('bijv. 5,2'),
-            helperText: estimate >= 100 ? 'Geschat uit je snelheid. Klopt het display anders? Pas het aan.' : null,
-          ),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Terug'))),
-          FilledButton(
-            onPressed: () {
-              final v = double.tryParse(c.text.trim().replaceAll(',', '.'));
-              if (v != null && v > 0 && v < 100) Navigator.pop(ctx, v);
-            },
-            child: Text(tr('Opslaan')),
-          ),
-        ],
-      ),
-    );
-    c.dispose();
-    return km == null ? null : km * 1000;
   }
 
   Future<void> _chooseTargetPace() async {
@@ -1284,6 +1254,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
   Future<void> _savePending(PendingRun run) async {
     try {
       await PendingRunStore.add(run);
+      RecordingStore.clear().ignore(); // Staat nu in de wachtrij: de tussenstand is niet meer nodig.
     } catch (e) {
       // Zelfs lokaal bewaren lukt niet: eerlijk melden, de opname niet stilletjes weggooien.
       if (mounted) {
@@ -1357,10 +1328,11 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
         trackPolyline: track.length >= 2 ? encodePolyline(track) : '',
         shoeId: _shoeChosen ? _shoeId : defaultShoe(shoes)?.id,
       );
-      final localId = PendingRun.newLocalId();
+      final localId = rec.saveId; // Zelfde sleutel als in de tussenstand: nooit een dubbele run.
       final String id;
       try {
         id = await repo.addRecordedRun(activity, localId);
+        if (streamsJson == null) RecordingStore.clear().ignore();
       } catch (_) {
         // Geen verbinding: de run blijft veilig op de telefoon en gaat later vanzelf mee.
         await _savePending(PendingRun(
@@ -1377,12 +1349,16 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
         streamsJson['marks'] = await _uploadMarkerPhotos(repo, id, rec.markers);
       }
       if (streamsJson != null) {
-        await repo
-            .setActivityStreams(id, streamsJson, bestEfforts: bestEffortsToJson(efforts))
-            .catchError((Object e, StackTrace st) {
-              // Het verloop is een extraatje; de run zelf staat er al. Wel melden: anders ontbreken stil de km-tijden.
-              ErrorReporter.report(e, st, context: 'setActivityStreams').ignore();
-            });
+        var safe = true;
+        try {
+          await repo.setActivityStreams(id, streamsJson, bestEfforts: bestEffortsToJson(efforts));
+        } catch (e, st) {
+          // De run staat er al, het verloop (km-tijden, grafiek) nog niet: via de wachtrij later opnieuw.
+          ErrorReporter.report(e, st, context: 'setActivityStreams').ignore();
+          safe = await PendingRunStore.add(PendingRun(localId: localId, activity: activity, createdAt: DateTime.now(),
+              streams: streamsJson, bestEfforts: bestEffortsToJson(efforts))).then((_) => true, onError: (Object _) => false);
+        }
+        if (safe) RecordingStore.clear().ignore(); // Anders blijft de tussenstand: herstellen geeft geen dubbele run.
         // Hoogte verbeteren met de hoogtekaart (op de achtergrond).
         if (!rec.indoor) repo.improveElevation(id, streamsJson).then((_) => ref.invalidate(activitiesProvider)).ignore();
         // Naar Strava als dat aan staat (na het verloop, anders mist Strava de GPS-punten).

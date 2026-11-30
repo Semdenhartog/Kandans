@@ -13,6 +13,7 @@
 //   ELEVENLABS_API_KEY    optioneel, reserve als er (nog) geen Google-sleutel is (gratis plan: alleen eigen stemmen)
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { checkQuota } from "../_shared/quota.ts";
 
 const MAX_CHARS = 400;
 
@@ -113,6 +114,10 @@ Deno.serve(async (req) => {
   const text = String(body.text ?? "").replace(/\s+/g, " ").trim();
   if (!text) return json(400, { error: "Geen tekst." });
   if (text.length > MAX_CHARS) return json(400, { error: "Tekst te lang." });
+
+  // Daglimiet per account: anders kan één account het gratis Google-tegoed (en daarna geld) opmaken.
+  const quota = await checkQuota(req, "tts", 400);
+  if (!quota.ok) return json(quota.status, { error: quota.error, reason: quota.status === 429 ? "daily" : "key" });
 
   const provider = googleKey ? "google" : "elevenlabs";
   let last: { status: number; detail: string } = { status: 0, detail: "" };

@@ -1257,7 +1257,7 @@ class RunRecorderService {
     _speedFromPod = false;
     _gpsGain = null;
     _gpsGainAt = -1;
-    RecordingStore.clear().ignore();
+    if (r != null) RecordingStore.save(r).ignore(); // Eindstand; wissen pas als de run veilig staat.
     NotificationService.instance.cancelRunProgress().ignore();
     _cues = null;
     _coach = null;

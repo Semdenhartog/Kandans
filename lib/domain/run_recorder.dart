@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'barometer.dart';
 import 'geo.dart';
 import 'run_markers.dart';
+import 'run_save_id.dart';
 
 /// Eén GPS-meting tijdens het lopen.
 class GpsFix {
@@ -90,15 +91,14 @@ class RunRecording {
 
   RecorderStatus status = RecorderStatus.idle;
   DateTime? startedAt;
+  /// Vaste sleutel bij opslaan; gaat mee in de tussenstand, zodat een herstelde run niet dubbel komt.
+  String saveId = newRunSaveId();
   final List<LatLng> track = [];
   double distance = 0;
-
   /// Bewegende tijd in seconden (pauzes tellen niet mee).
   double movingSeconds = 0;
-
   /// Tijd (bewegend) waarop elke hele km werd bereikt.
   final List<double> kmTimes = [];
-
   /// Meetpunten om de paar seconden, voor tijden per km, grafiek en snelste stukken.
   final List<RunSample> samples = [];
 
@@ -326,8 +326,7 @@ class RunRecording {
 
   /// Tussenstand om op te slaan, zodat een run niet verloren gaat als de app wordt afgesloten.
   Map<String, dynamic> toSnapshot() => {
-        'v': 1,
-        'indoor': indoor,
+        'v': 1, 'id': saveId, 'indoor': indoor,
         if (treadmillKmh != null) 'tm': treadmillKmh,
         'auto': autoPause,
         'started': startedAt?.toIso8601String(),
@@ -377,6 +376,7 @@ class RunRecording {
         if (mk != null) r.markers.add(mk);
       }
       r.gps = GpsQuality.fromJson(j['gps']) ?? GpsQuality();
+      r.saveId = j['id'] as String? ?? r.saveId;
       r.status = RecorderStatus.paused;
       return r;
     } catch (_) {

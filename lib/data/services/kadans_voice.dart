@@ -311,11 +311,10 @@ class KadansVoice {
   }
 
   static String _explain(TtsError e) {
-    final reason = e.reason;
     if (e.status == 503) return 'Nog niet ingesteld: zet GOOGLE_TTS_KEY in Supabase (Edge Functions → Secrets).';
     if (e.status == 404) return 'De stemfunctie staat nog niet op de server.';
     if (e.status == 401) return 'Log opnieuw in en probeer het nog eens.';
-    return switch (reason) {
+    return switch (e.reason) {
       'key_restricted' => 'De Google-sleutel mag Text-to-Speech niet gebruiken. Zet bij de sleutel "Cloud Text-to-Speech API" aan.',
       'key' => 'De stemsleutel klopt niet. Maak een nieuwe en zet hem opnieuw in Supabase (GOOGLE_TTS_KEY).',
       'api_off' => 'Zet in Google Cloud de "Cloud Text-to-Speech API" aan. Tot die tijd hoor je de telefoonstem.',
@@ -323,6 +322,7 @@ class KadansVoice {
       'permissions' => 'De sleutel mag geen spraak maken. Controleer de rechten van de sleutel.',
       'plan' => 'Deze stem werkt pas met een betaald ElevenLabs-plan. Je hoort nu de telefoonstem.',
       'quota' => 'Het gratis aantal stemzinnen is op voor deze maand. Je hoort nu de telefoonstem.',
+      'daily' => 'Je hebt vandaag heel veel stemzinnen gebruikt. Tot morgen hoor je de telefoonstem.',
       'voice' => 'Deze stem is nu niet beschikbaar. Kies een andere stem; tot die tijd hoor je de telefoonstem.',
       _ => 'De stemdienst gaf een fout (${e.status}). Je hoort nu de telefoonstem.',
     };
