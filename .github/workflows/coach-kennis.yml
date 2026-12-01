@@ -19,7 +19,7 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       PROJECT_REF: jdswennyfczpqblfkrxt
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Controleren en omzetten
         run: |
           python3 tools/coach_kennis_naar_sql.py --tel
