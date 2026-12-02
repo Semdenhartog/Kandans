@@ -35,7 +35,9 @@ class MakeGuard {
   static Future<void> done() async {
     try {
       await (await SharedPreferences.getInstance()).remove(_open);
-    } catch (_) {}
+    } catch (e, st) {
+      ErrorReporter.quiet(e, st, 'make_guard.dart');
+    }
   }
 }
 
