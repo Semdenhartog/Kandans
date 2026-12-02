@@ -222,6 +222,11 @@ Lees dit eerst. Achtergrond en afgeronde zaken: `docs/overdracht-archief.md` (al
   Wedstrijdkalender onthoudt straal en soort (prefs `race_filter_km/kind`). Tests: `route_anim_painter_test.dart`, `file_size_ratchet_test.dart` (+ `test/file_size_baseline.txt`:
   bestanden >300 regels mogen niet groeien), `strava_filter_guard_test.dart`.
   Lag nooit op een echt toestel gemeten. Script voor losse Instagram-video's: `tools/insta/route_anim.py`. Niet op een telefoon getest.
+- **Dynamischer (2-12):** ontwerp = Design-canvas "Kadans – drie stijlrichtingen voor de app" (rij 2: Vandaag live, Analyse, Rundetail). Gebouwd:
+  rungrafiek met tikken/slepen `activities/run_chart.dart` (`RunChart`, `runPointAt`, `onScrub` nog niet aan de kaart gekoppeld), zones-ring `activities/zones_donut.dart`,
+  urenkaart `dashboard/hours_card.dart` (Score/Temperatuur/Regen = `HourMetric` + `hourValue` in `hour_bars.dart`), aftellen `dashboard/live_countdown.dart` (≤ 6 u),
+  "Zo liep je bij dit weer" `domain/similar_weather.dart` + `dashboard/similar_weather_table.dart` (vanaf 2 runs), Logboek-cijfervakken `domain/log_kpis.dart` +
+  `activities/log_kpi_grid.dart` (30 d vs 30 d ervoor, vanaf 3 runs). Test `test/dynamisch_test.dart`. Mogelijk vervolg: stip op de kaart bij slepen, sorteren in tussentijden, km per zone per week.
 - Kadans delen: `profile/share_app_screen.dart` (3 kaarten, bericht 4:5 of verhaal 9:16, eigen tekstje; vanuit Ik → Vertel een vriend).
 - Strava-upload: functie `strava` actie `upload` (GPX `_shared/gpx.ts`, external_id `kadans-<id>` wordt bij sync overgeslagen).
 - **Kadans-stem:** edge function `tts` → **Google Cloud TTS, Chirp 3 HD (nl-NL)**, geheim `GOOGLE_TTS_KEY` (1 mln tekens/maand gratis;
@@ -242,6 +247,7 @@ Lees dit eerst. Achtergrond en afgeronde zaken: `docs/overdracht-archief.md` (al
 - Alles wat gebouwd is: `VERBETERPUNTEN.md`. Play Store: `docs/play-store.md`. Inkomsten: `docs/inkomsten.md`.
 
 ## Open punten voor Sem
+- Testen op telefoon (nieuw 2-12): aftellen op Vandaag, urenkaart Score/Temperatuur/Regen, "Zo liep je bij dit weer", slepen over de rungrafiek, zones-ring, cijfervakken in het Logboek.
 - **GitHub-geheim `SUPABASE_ACCESS_TOKEN` is verlopen (30-11, 401 "Invalid access token")**: nieuw token maken (supabase.com → Account → Access Tokens) en in GitHub Secrets zetten; tot dan zet `supabase-functies.yml` niets live (30-11 `tts` en `delete-account` met de hand via MCP gezet).
 - Testen op telefoon (nieuw 13-11): coach → vervolgvraag onder een antwoord ("Ja, graag" of een vraag-chip), "Maak een schema voor mij"
   (vragen beantwoorden met chips of typen, "stop", Bekijk het hele schema, Zet in mijn plan).
