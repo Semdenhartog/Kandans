@@ -16,6 +16,7 @@ import '../planner/week_planner_screen.dart';
 import '../record/record_run_screen.dart';
 import '../../domain/verdict.dart';
 import 'confidence_chip.dart';
+import 'live_countdown.dart';
 import 'weather_ambience.dart';
 import 'hour_bars.dart';
 import 'why_sheet.dart';
@@ -139,6 +140,7 @@ class HeroCard extends StatelessWidget {
                 ],
               ),
             ),
+            if (!goNowShown && LiveCountdown.applies(s.start)) Padding(padding: EdgeInsets.only(bottom: 8), child: LiveCountdown(at: s.start)),
             ConfidenceChip(lat: lat, lon: lon, start: s.start, minutes: durationMinutes, weather: w, isBest: isBest),
             SizedBox(height: 8),
             Text(isBest ? v.detail : 'Je bekijkt ${Fmt.time(s.start)}. Het beste moment is ${Fmt.time(v.best.start)} (score ${v.best.score}).',

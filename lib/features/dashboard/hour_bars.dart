@@ -16,13 +16,32 @@ String dayLabel(DateTime t) {
   return Fmt.date(t);
 }
 
+/// Wat de staafjes laten zien.
+enum HourMetric { score, temp, rain }
+
+/// Hoogte (0–1) en getal boven het staafje voor [m].
+(double, String) hourValue(StartTimeScore s, HourMetric m) {
+  final w = s.weather;
+  return switch (m) {
+    HourMetric.score => (s.score.clamp(5, 100) / 100.0, '${s.score}'),
+    HourMetric.temp => ((((w.feelsLike ?? w.temperature) + 5) / 35).clamp(0.05, 1.0).toDouble(), '${(w.feelsLike ?? w.temperature).round()}°'),
+    HourMetric.rain => (
+        [(w.precipitationProbability ?? 0) / 100, (w.precipitation ?? 0) / 3].reduce((a, b) => a > b ? a : b).clamp(0.04, 1.0).toDouble(),
+        '${(w.precipitationProbability ?? 0).round()}%'
+      ),
+  };
+}
+
 class HourBars extends StatefulWidget {
   const HourBars({
     required this.scores,
     required this.best,
     required this.selected,
     required this.onTap,
+    this.metric = HourMetric.score,
   });
+
+  final HourMetric metric;
 
   final List<StartTimeScore> scores;
   final StartTimeScore best;
@@ -80,6 +99,8 @@ class HourBarsState extends State<HourBars> {
           final isSel = s.start == selected;
           final isBest = s.start.day == best.start.day && s.start.hour == best.start.hour;
           final newDay = i == 0 || scores[i - 1].start.day != s.start.day;
+          final (frac, top) = hourValue(s, widget.metric);
+          final plain = widget.metric != HourMetric.score;
           // Voor TalkBack: elk staafje als knop met tijd en score, in plaats van alleen het uur.
           return Semantics(
             button: true,
@@ -106,7 +127,7 @@ class HourBarsState extends State<HourBars> {
                   ),
                   // Score boven het gekozen en het beste uur, zodat je niet hoeft te raden.
                   Text(
-                    isSel || isBest ? '${s.score}' : '',
+                    isSel || isBest ? top : '',
                     maxLines: 1,
                     style: TextStyle(
                       fontSize: 11,
@@ -122,7 +143,7 @@ class HourBarsState extends State<HourBars> {
                       // Staafjes groeien bij openen één voor één omhoog; het beste uur gloeit.
                       child: TweenAnimationBuilder<double>(
                         // Bij "minder beweging" (Android-toegankelijkheid) meteen op hoogte.
-                        tween: Tween(begin: MediaQuery.disableAnimationsOf(context) ? (s.score.clamp(5, 100)) / 100 : 0, end: (s.score.clamp(5, 100)) / 100),
+                        tween: Tween(begin: MediaQuery.disableAnimationsOf(context) ? frac : 0, end: frac),
                         duration: Duration(milliseconds: 500 + 35 * i.clamp(0, 16)),
                         curve: Curves.easeOutCubic,
                         builder: (_, h, _) => FractionallySizedBox(
@@ -139,6 +160,8 @@ class HourBarsState extends State<HourBars> {
                                     : isSel
                                         ? [RwColors.subtle, RwColors.muted]
                                         // Kleur volgt de score: goede uren warmer, matige uren vager.
+                                        : plain
+                                            ? [RwColors.border, RwColors.bar]
                                         : s.score >= 80
                                             ? [RwColors.accentLight.withValues(alpha: 0.75), RwColors.accent.withValues(alpha: 0.6)]
                                             : s.score >= 60

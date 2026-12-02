@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,6 +48,7 @@ import '../../shared/nav_buttons.dart';
 import '../challenges/goals_screen.dart';
 import '../profile/pain_screen.dart' show openPainScreen;
 import 'strength_screen.dart' show openStrength;
+import 'log_kpi_grid.dart';
 
 class ActivitiesScreen extends ConsumerStatefulWidget {
   const ActivitiesScreen({super.key});
@@ -400,7 +400,7 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
               itemCount: rows.length + 2,
               separatorBuilder: (_, _) => SizedBox(height: 8),
               itemBuilder: (context, i) => StaggerIn(index: i, since: _since, child: Builder(builder: (context) {
-                if (i == 0) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [SeasonBanner(), SizedBox(height: 8), _Overview(activities: list)]);
+                if (i == 0) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [SeasonBanner(), SizedBox(height: 8), _Overview(activities: list), LogKpiGrid(activities: list)]);
                 if (i == 1) {
                   if (_filter.isEmpty) return SizedBox.shrink();
                   return Padding(

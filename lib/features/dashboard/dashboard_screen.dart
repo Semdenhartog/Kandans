@@ -58,6 +58,7 @@ import 'weather_ambience.dart';
 import 'hero_card.dart';
 import 'weather_cards.dart';
 import 'hour_bars.dart';
+import 'hours_card.dart';
 import 'week_row.dart';
 import 'ask_cloudy.dart';
 import 'today_scene.dart';
@@ -612,46 +613,16 @@ class _ResultsState extends State<_Results> {
               at: shown.start,
             ),
           DashCard.rain => widget.rain != null && widget.rain!.points.isNotEmpty ? RainCard(rain: widget.rain!) : null,
-          DashCard.hours => RwCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(children: [
-                    Expanded(child: SectionLabel('Weercijfer per uur', number: 2)),
-                    Text(tr('Goede uren'), style: TextStyle(color: RwColors.muted, fontSize: 13)),
-                    Transform.scale(
-                      scale: 0.8,
-                      child: Switch(
-                        value: _goodOnly,
-                        onChanged: (v) {
-                          setState(() => _goodOnly = v);
-                          SharedPreferences.getInstance().then((p) => p.setBool('hours_good_only', v)).ignore();
-                        },
-                      ),
-                    ),
-                  ]),
-                  SizedBox(height: 10),
-                  if (bars.isEmpty)
-                    Padding(
-                      padding: EdgeInsets.symmetric(vertical: 16),
-                      child: Text(tr('Geen uren met een goede score (70 of hoger) in de komende 36 uur.'),
-                          style: TextStyle(color: RwColors.muted)),
-                    )
-                  else
-                    HourBars(
-                      scores: bars,
-                      best: best,
-                      selected: shown.start,
-                      onTap: (s) => setState(() => _selected = s.start),
-                    ),
-                  if (bars.isNotEmpty)
-                    Padding(
-                      padding: EdgeInsets.only(top: 8),
-                      child: Text(tr('Hoger en warmer = beter moment · tik op een uur, of houd vast en sleep door de dag'),
-                          style: TextStyle(color: RwColors.subtle, fontSize: 12)),
-                    ),
-                ],
-              ),
+          DashCard.hours => HoursCard(
+              bars: bars,
+              best: best,
+              shown: shown,
+              goodOnly: _goodOnly,
+              onGoodOnly: (v) {
+                setState(() => _goodOnly = v);
+                SharedPreferences.getInstance().then((p) => p.setBool('hours_good_only', v)).ignore();
+              },
+              onSelect: (s) => setState(() => _selected = s.start),
             ),
           DashCard.routeWind => shown.routeWind != null ? RouteWindCard(score: shown, track: widget.planner.track) : null,
           _ => widget.extras[c],

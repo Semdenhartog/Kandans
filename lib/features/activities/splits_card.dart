@@ -16,7 +16,8 @@ import '../../domain/run_recorder.dart' show GpsQuality;
 import '../../domain/run_streams.dart';
 import '../../domain/training_load.dart';
 import '../../domain/zones.dart';
-import '../../shared/reveal.dart';
+import 'run_chart.dart';
+import 'zones_donut.dart';
 import '../../shared/widgets.dart';
 import '../routes/route_map.dart' show RouteMap, windColor;
 
@@ -124,7 +125,7 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ..._colorMap(s),
-              SizedBox(height: 150, child: _RunChart(streams: s)),
+              RunChart(streams: s),
               const SizedBox(height: 6),
               Row(
                 children: [
@@ -246,41 +247,37 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
     final z = heartRateZoneTimes(s, HeartRateService.instance.maxHr.value) ?? paceZoneTimes(s, estimateThresholdPace(all));
     if (z == null) return const [];
     final total = z.total;
+    var top = 0;
+    for (var i = 1; i < 5; i++) {
+      if (z.seconds[i] > z.seconds[top]) top = i;
+    }
     return [
       const Divider(height: 28),
       Text('TIJD IN ZONES · ${z.byHeartRate ? 'HARTSLAG' : 'TEMPO'}', style: _head),
       const SizedBox(height: 10),
-      Semantics(
-        label: [for (var i = 0; i < 5; i++) '${z.names[i]} ${Fmt.duration(z.seconds[i])}'].join(', '),
-        excludeSemantics: true,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(RwRadius.s),
-          child: SizedBox(
-            height: 14,
-            child: Row(children: [
-              for (var i = 0; i < 5; i++)
-                if (z.seconds[i] > 0) Expanded(flex: (z.seconds[i] / total * 1000).round().clamp(1, 1000), child: Container(color: _zoneColors[i])),
-            ]),
-          ),
+      Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        Semantics(
+          label: [for (var i = 0; i < 5; i++) '${z.names[i]} ${Fmt.duration(z.seconds[i])}'].join(', '),
+          excludeSemantics: true,
+          child: ZonesDonut(seconds: z.seconds, colors: _zoneColors, center: '${(z.seconds[top] / total * 100).round()}%', caption: z.names[top].toLowerCase()),
         ),
-      ),
-      const SizedBox(height: 8),
-      for (var i = 4; i >= 0; i--)
-        if (z.seconds[i] >= 30)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: Row(children: [
-              Container(width: 10, height: 10, decoration: BoxDecoration(color: _zoneColors[i], shape: BoxShape.circle)),
-              const SizedBox(width: 8),
-              SizedBox(width: 30, child: Text('Z${i + 1}', style: TextStyle(color: RwColors.subtle))),
-              Expanded(child: Text(z.names[i])),
-              Text(Fmt.duration(z.seconds[i]), style: const TextStyle(fontWeight: FontWeight.w600)),
-              SizedBox(
-                width: 44,
-                child: Text('${(z.seconds[i] / total * 100).round()}%', textAlign: TextAlign.right, style: TextStyle(color: RwColors.muted)),
-              ),
-            ]),
-          ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(children: [
+            for (var i = 4; i >= 0; i--)
+              if (z.seconds[i] >= 30)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Row(children: [
+                    Container(width: 10, height: 10, decoration: BoxDecoration(color: _zoneColors[i], borderRadius: BorderRadius.circular(2))),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text('Z${i + 1} ${z.names[i]}', maxLines: 1, overflow: TextOverflow.ellipsis)),
+                    Text(Fmt.duration(z.seconds[i]), style: TextStyle(fontWeight: FontWeight.w600, fontFeatures: rwTnum)),
+                  ]),
+                ),
+          ]),
+        ),
+      ]),
     ];
   }
 
@@ -417,111 +414,6 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
     ]);
   }
 }
-
-/// Tempo (oranje, sneller = hoger), hoogte (grijs vlak) en hartslag (rood).
-class _RunChart extends StatelessWidget {
-  const _RunChart({required this.streams});
-  final RunStreams streams;
-
-  @override
-  Widget build(BuildContext context) {
-    final pace = paceSeries(streams);
-    final km = (streams.totalDistance / 1000).toStringAsFixed(1).replaceAll('.', ',');
-    return Semantics(
-      label: 'Grafiek van tempo${streams.altitude != null ? ', hoogte' : ''}${streams.heartRate != null ? ' en hartslag' : ''} over $km kilometer.',
-      excludeSemantics: true,
-      child: RevealIn(child: CustomPaint(painter: _ChartPainter(streams, pace), size: Size.infinite)),
-    );
-  }
-}
-
-class _ChartPainter extends CustomPainter {
-  _ChartPainter(this.s, this.pace);
-  final RunStreams s;
-  final List<({double meters, double pace})> pace;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final total = s.totalDistance;
-    if (total <= 0) return;
-    const bottomAxis = 14.0;
-    final h = size.height - bottomAxis;
-    double x(double m) => m / total * size.width;
-
-    // Hoogte als vlak.
-    final alt = s.altitude;
-    if (alt != null) {
-      final r = rangeOf(alt);
-      final span = (r.max - r.min).clamp(15, double.infinity);
-      final path = Path()..moveTo(0, h);
-      for (var i = 0; i < s.length; i++) {
-        path.lineTo(x(s.distance[i]), h - (alt[i] - r.min) / span * h * 0.45);
-      }
-      path
-        ..lineTo(size.width, h)
-        ..close();
-      canvas.drawPath(path, Paint()..color = RwColors.bar);
-    }
-
-    // Hartslag.
-    final hr = s.heartRate;
-    if (hr != null) {
-      final valid = hr.where((v) => v > 30);
-      if (valid.isNotEmpty) {
-        final r = rangeOf(valid);
-        final span = (r.max - r.min).clamp(10, double.infinity);
-        final path = Path();
-        var started = false;
-        for (var i = 0; i < s.length; i++) {
-          if (hr[i] <= 30) continue;
-          final p = Offset(x(s.distance[i]), h - 6 - (hr[i] - r.min) / span * (h - 12));
-          started ? path.lineTo(p.dx, p.dy) : path.moveTo(p.dx, p.dy);
-          started = true;
-        }
-        canvas.drawPath(
-          path,
-          Paint()
-            ..color = RwColors.danger.withValues(alpha: 0.8)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.5,
-        );
-      }
-    }
-
-    // Tempo: sneller = hoger.
-    if (pace.length >= 2) {
-      final r = rangeOf(pace.map((p) => p.pace));
-      final span = (r.max - r.min).clamp(20, double.infinity);
-      final path = Path();
-      for (var i = 0; i < pace.length; i++) {
-        final p = Offset(x(pace[i].meters), 6 + (pace[i].pace - r.min) / span * (h - 12));
-        i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
-      }
-      canvas.drawPath(
-        path,
-        Paint()
-          ..color = RwColors.accent
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.2
-          ..strokeJoin = StrokeJoin.round,
-      );
-    }
-
-    // Kilometerstreepjes.
-    final kmStep = total <= 8000 ? 1000.0 : total <= 21000 ? 5000.0 : 10000.0;
-    for (var m = kmStep; m < total; m += kmStep) {
-      final tp = TextPainter(
-        text: TextSpan(text: '${(m / 1000).round()}', style: TextStyle(fontFamily: RwFonts.body, color: RwColors.subtle, fontSize: 10)),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(canvas, Offset(x(m) - tp.width / 2, h + 2));
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _ChartPainter old) => old.s != s;
-}
-
 
 /// Kleuren van de tempokaart: blauw (rustig) → goud → rood (snel).
 const runSlowColor = Color(0xFF4A90D9), runFastColor = Color(0xFFE0533D);
