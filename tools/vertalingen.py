@@ -1619,6 +1619,8 @@ T.update({
     'Dit toestel ondersteunt dit videoformaat niet.': ("This device doesn't support this video format.", 'Dieses Gerät unterstützt dieses Videoformat nicht.', "Cet appareil ne prend pas en charge ce format vidéo.", 'Este dispositivo no admite este formato de vídeo.'),
     'De videoencoder reageert niet. Sluit andere apps en probeer het opnieuw.': ("The video encoder isn't responding. Close other apps and try again.", 'Der Video-Encoder reagiert nicht. Schließe andere Apps und versuche es erneut.', "L'encodeur vidéo ne répond pas. Ferme les autres applis et réessaie.", 'El codificador de vídeo no responde. Cierra otras apps e inténtalo de nuevo.'),
     # Routevideo (13-11)
+    'Afbeelding maken': ('Make image', 'Bild erstellen', 'Créer l’image', 'Crear imagen'),
+    'De app stopte de vorige keer bij het maken. Nu maak ik een lichtere versie.': ('The app stopped last time while making this. I’ll make a lighter version now.', 'Die App wurde beim letzten Mal beim Erstellen beendet. Ich erstelle jetzt eine leichtere Version.', 'L’appli s’est arrêtée la dernière fois pendant la création. Je crée maintenant une version plus légère.', 'La app se detuvo la última vez al crearlo. Ahora haré una versión más ligera.'),
     'Bewegende video van je route': ('Moving video of your route', 'Bewegtes Video deiner Route', 'Vidéo animée de ton parcours', 'Vídeo animado de tu ruta'),
     'Tekenen': ('Draw', 'Zeichnen', 'Tracé', 'Trazar'),
     'Komeet': ('Comet', 'Komet', 'Comète', 'Cometa'),

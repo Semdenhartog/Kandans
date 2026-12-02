@@ -20,6 +20,7 @@ import '../../data/services/instagram_share.dart';
 import '../../domain/geo.dart';
 import '../../domain/route_geometry.dart';
 import '../../shared/widgets.dart';
+import 'make_guard.dart';
 
 void openShareStudio(BuildContext context, Activity a, {RunRoute? route}) {
   Navigator.of(context).push(MaterialPageRoute<void>(
@@ -258,9 +259,7 @@ class _ShareStudioScreenState extends State<ShareStudioScreen> {
     try {
       await WidgetsBinding.instance.endOfFrame;
       final boundary = _canvasKey.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-      final image = await boundary.toImage(pixelRatio: 1080 / boundary.size.width);
-      final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      return data?.buffer.asUint8List();
+      return await boundaryPng(boundary, onLighter: () => showMessage(context, tr('De app stopte de vorige keer bij het maken. Nu maak ik een lichtere versie.')));
     } catch (_) {
       return null;
     } finally {

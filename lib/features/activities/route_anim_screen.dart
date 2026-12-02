@@ -22,6 +22,8 @@ import '../../shared/widgets.dart';
 import 'route_anim_controls.dart';
 import 'route_anim_editor.dart';
 import 'route_anim_painter.dart';
+import 'make_guard.dart';
+import 'share_studio_screen.dart';
 import 'package:runwise/core/error_reporter.dart';
 
 void openRouteAnim(BuildContext context, Activity a, {RunRoute? route}) {
@@ -39,8 +41,6 @@ class RouteAnimScreen extends ConsumerStatefulWidget {
 }
 
 class _RouteAnimScreenState extends ConsumerState<RouteAnimScreen> with SingleTickerProviderStateMixin {
-  static const _w = 720, _h = 1280;
-
   late final AnimationController _ctl;
   RouteAnimStyle _style = RouteAnimStyle.draw;
   bool _hideHome = true;
@@ -208,14 +208,18 @@ class _RouteAnimScreenState extends ConsumerState<RouteAnimScreen> with SingleTi
     try {
       final style = _style;
       final n = style.frames;
-      final enc = await VideoEncoder.begin(width: _w, height: _h, fps: routeAnimFps);
+      // Na een crash eerder: lichtere versie (576×1024) en dat melden.
+      final m = await MakeGuard.start('video');
+      if (m.warn && mounted) showMessage(context, tr('De app stopte de vorige keer bij het maken. Nu maak ik een lichtere versie.'));
+      final (w, h) = m.light ? (576, 1024) : (720, 1280);
+      final enc = await VideoEncoder.begin(width: w, height: h, fps: routeAnimFps);
       for (var i = 0; i < n; i++) {
         if (_cancel || !mounted) {
           await VideoEncoder.cancel();
           return;
         }
         final t = i / routeAnimFps;
-        final rgba = await renderRouteAnimFrame(RouteAnimPainter(style: style, data: data, t: t), _w, _h);
+        final rgba = await renderRouteAnimFrame(RouteAnimPainter(style: style, data: data, t: t), w, h);
         await enc.frame(rgba, i);
         // Even ruimte voor het scherm (Stoppen, voortgangsbalk), ook op trage toestellen.
         await Future<void>.delayed(Duration.zero);
@@ -229,12 +233,16 @@ class _RouteAnimScreenState extends ConsumerState<RouteAnimScreen> with SingleTi
       await VideoEncoder.cancel();
       if (mounted) setState(() => _error = routeAnimErrorReason(e));
     } finally {
+      await MakeGuard.done();
       if (mounted) {
         setState(() => _progress = null);
         _ctl.repeat();
       }
     }
   }
+
+  /// Rechtstreeks naar de afbeelding (deelstudio), zonder eerst terug te hoeven.
+  void _toImage() => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => ShareStudioScreen(activity: widget.activity, route: widget.route)));
 
   Future<void> _share() async {
     final p = _videoPath;
@@ -273,7 +281,7 @@ class _RouteAnimScreenState extends ConsumerState<RouteAnimScreen> with SingleTi
         if (s != RouteAnimStyle.pace || (data?.spans.isNotEmpty ?? false)) s
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Bewegende video van je route'))),
+      appBar: AppBar(title: Text(tr('Bewegende video van je route')), actions: [IconButton(tooltip: tr('Afbeelding maken'), icon: const Icon(Icons.image_outlined), onPressed: busy ? null : _toImage)]),
       body: SafeArea(
         child: _raw.length < 2
             ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tr('Van deze run is geen route bewaard.'), textAlign: TextAlign.center)))

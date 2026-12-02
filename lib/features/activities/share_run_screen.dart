@@ -23,6 +23,7 @@ import '../../domain/weather_correction.dart';
 import '../../shared/widgets.dart';
 import '../luxe/luxe.dart';
 import '../routes/route_map.dart' show windColor, baseTileLayer;
+import 'make_guard.dart';
 import 'route_anim_screen.dart';
 import 'share_studio_screen.dart';
 
@@ -95,13 +96,12 @@ class _ShareRunScreenState extends ConsumerState<ShareRunScreen> {
     setState(() => _busy = true);
     try {
       final boundary = _key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-      final image = await boundary.toImage(pixelRatio: 1080 / boundary.size.width);
-      final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      if (data == null) throw Exception('De afbeelding kon niet worden gemaakt.');
+      final png = await boundaryPng(boundary, onLighter: () => showMessage(context, tr('De app stopte de vorige keer bij het maken. Nu maak ik een lichtere versie.')));
+      if (png == null) throw Exception('De afbeelding kon niet worden gemaakt.');
       final a = widget.activity;
       final name = 'kadans-${a.startedAt.toLocal().toIso8601String().substring(0, 10)}.png';
       await SharePlus.instance.share(ShareParams(
-        files: [XFile.fromData(data.buffer.asUint8List(), mimeType: 'image/png', name: name)],
+        files: [XFile.fromData(png, mimeType: 'image/png', name: name)],
         // Met een link, zodat wie het ziet Kadans kan vinden.
         text: '${Fmt.km(a.distanceMeters, decimals: 1)} gelopen met Kadans 🏃 ${AppConfig.siteUrl}/',
       ));
