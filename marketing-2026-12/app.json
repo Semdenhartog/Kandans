@@ -1,9 +1,9 @@
 {
   "app": "Kadans",
   "account": "@kadans.app",
-  "akkoord_eigenaar": "",
+  "akkoord_eigenaar": "24-12-2026: Sem akkoord met tekst, jaar gratis Premium, 10 per dag eerste week, 7 januari, €1 per maand en €20 totaal bij een vol jaar",
   "plaatsen": "zoals Routely: elke dag foto of carrousel 17:30, reel 18:00, verhaal 18:30; goedgekeurd werk mag ingepland worden (Meta Business Suite)",
-  "per_dag": 30,
+  "per_dag": 10,
   "per_ronde": 10,
   "volgers_min": 800,
   "volgers_max": 10000,
@@ -14,9 +14,10 @@
     "C:\\Users\\sbden\\OneDrive\\Desktop\\Routely\\dm\\dm_log.csv"
   ],
   "moet_erin": [
-    "reclame"
+    "reclame",
+    "commissie"
   ],
-  "afspraak": "Voorstel (nog geen akkoord): maker krijgt een jaar gratis Premium via create_promo; volger krijgt 30 dagen Premium met de code van de maker. Geen geld of commissie tot Premium te koop is.",
+  "afspraak": "Maker: een jaar gratis Premium. Commissie per volger met de code: €1 per betaalde maand, en na 12 betaalde maanden een bonus van €8, samen €20. Jaarabonnement: €20 na een vol jaar. Geld terug = geen commissie. Volger: 30 dagen Premium met de code.",
   "volger_krijgt": "eerste maand gratis + codewoord WEER",
   "codewoord": "WEER",
   "alineas": [
@@ -25,25 +26,28 @@
       "Hey {naam}! {zag}"
     ],
     [
-      "Ik ben Sem, de maker van {app}. Dat is een Nederlandse hardloopapp die kijkt naar regen, wind en licht, en dan zegt wanneer jij het best kunt gaan lopen.",
-      "Sem hier, ik maak {app}: een Nederlandse hardloopapp die je vertelt wanneer je het best kunt vertrekken. Hij kijkt daarvoor naar regen, wind en licht.",
-      "Ik ben Sem en ik bouw {app}. Strava laat zien wat je liep, {app} zegt wanneer je het best kunt gaan. Op basis van regen, wind en licht."
+      "Ik ben Sem, de maker van {app}. Een Nederlandse hardloopapp die kijkt naar regen, wind en licht, en zegt wanneer jij het best kunt gaan lopen. Op 7 januari willen we live in Google Play (Android).",
+      "Sem hier, ik maak {app}: een Nederlandse hardloopapp die je vertelt wanneer je het best kunt vertrekken, op basis van regen, wind en licht. De start in Google Play (Android) staat gepland op 7 januari."
     ],
     [
-      "Zou je hem een week willen proberen en eerlijk vertellen wat klopte en wat niet? Jij krijgt een jaar gratis Premium. Je volgers krijgen met jouw code {code} 30 dagen Premium, zonder betaalgegevens.",
-      "Mijn vraag: wil jij er een week mee lopen en eerlijk delen wat je ervan vindt? Je krijgt van mij een jaar gratis Premium, en met de code {code} proberen je volgers Premium 30 dagen gratis."
+      "Zou je hem willen proberen en eerlijk delen wat je ervan vindt? Jij krijgt een jaar gratis Premium. Je volgers krijgen met jouw code {code} 30 dagen Premium.",
+      "Mijn vraag: wil jij ermee lopen en eerlijk vertellen wat klopt en wat niet? Je krijgt een jaar gratis Premium, en met de code {code} proberen je volgers Premium 30 dagen gratis."
     ],
     [
-      "De app is nu nog in test op Android en komt binnenkort in Google Play. Deel je er iets over, dan zet je er duidelijk 'reclame' bij, want je krijgt er iets voor. Dat is verplicht.",
-      "Goed om te weten: hij is er alleen voor Android en zit nu nog in de testfase. En als je er iets over deelt, moet er duidelijk 'reclame' bij staan, omdat je Premium van mij krijgt."
+      "Je verdient er ook aan: €1 per maand voor elke volger die daarna betaald lid is. Blijft iemand een vol jaar, dan krijg je een bonus en kom je op €20 voor die volger. Rekenvoorbeeld: blijven er 50 een jaar lid, dan is dat €1.000. Hoeveel het er worden, weet ik nog niet.",
+      "Daarbij krijg je €1 per maand per volger die betaald lid wordt, plus een bonus als die een vol jaar blijft. Samen is dat €20 per volger. Stel dat er 50 een jaar blijven, dan is dat €1.000. Dat is een rekenvoorbeeld, ik kan niet beloven hoeveel het er worden."
     ],
     [
-      "Zal ik je een korte video sturen waarin je ziet hoe het werkt? Geen zin is ook prima, dan hoor je niets meer van me.",
-      "Lijkt het je wat? Dan stuur ik je een korte video. Zo niet, ook helemaal goed, dan laat ik je met rust."
+      "Als je iets deelt, zet je er duidelijk 'reclame' bij en dat je commissie krijgt. Dat is verplicht."
+    ],
+    [
+      "Zal ik je een korte video sturen waarin je ziet hoe het werkt? Geen zin is ook prima.",
+      "Lijkt het je wat? Dan stuur ik je een korte video. Zo niet, ook helemaal goed."
     ],
     [
       "Groet, Sem",
       "Sportieve groet, Sem"
     ]
-  ]
+  ],
+  "datum_mag": "7 januari"
 }

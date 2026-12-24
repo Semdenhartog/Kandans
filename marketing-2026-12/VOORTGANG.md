@@ -48,5 +48,7 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 - 24-12: Sem akkoord op verhaal 1; geplande taak plaatst het op 25-12 om 19:00.
 
 ## Makers benaderen
-- 24-12: berichttekst staat in `app.json` (`alineas`), **wacht op akkoord Sem**; `akkoord_eigenaar` blijft leeg tot dan. Nog niemand benaderd.
-- Tekst belooft geen geld en geen datum. Codes per maker maakt Sem met `create_promo` (0032), dezelfde code moet bestaan vóór het delen.
+- 24-12: Sem akkoord met de berichttekst in `app.json`: jaar gratis Premium, €1 per betaalde maand per volger, samen €20 bij een vol jaar (bonus €8), 7 januari noemen, eerste week 10 per dag. Nog niemand benaderd.
+- Gebruik `tools/insta/dm.py` uit deze repo (niet die van de skill: die weigert "7 januari").
+- Lijsten met namen staan in `.gitignore`: de repo is openbaar.
+- Eerst nodig: Premium te koop, codes via `create_promo` (0032) getest, korte video, tellen van betaalde maanden per code.

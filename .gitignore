@@ -24,3 +24,9 @@ runwise-github-geheimen.txt
 graphify-out/
 __pycache__/
 test_screens/tegels/
+
+# Persoonsgegevens van makers: nooit in deze openbare repo
+marketing-*/verzendlijst.csv*
+marketing-*/niet-benaderen.txt
+marketing-*/antwoorden.md
+marketing-*/nieuw*.csv
