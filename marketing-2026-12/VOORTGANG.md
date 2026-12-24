@@ -23,3 +23,20 @@ Eigen regels van Kadans gaan voor: `docs/instagram-stijl.md`.
 - Winkeltekst noemt prijzen (€5/€40) → eruit.
 - Geen vaste lanceerdatum noemen: gesloten test sinds 19-12, daarna beoordeling Google.
 - Akkoord Sem op de nieuwe beelden, daarna pas iets vervangen of plaatsen.
+
+## Planning vervangen (Sem akkoord 24-12): 3 per avond, oudste AI-bericht eerst
+Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). Verwijderen kan niet via de koppeling: Sem doet dat met de hand.
+
+| Nr | Wanneer | Nieuw | Verwijder (oud AI-bericht) | Status |
+|---|---|---|---|---|
+| 1 | 24-12 17:30 | Eerst de wind tegen. | #20 Running, defined (30-10) | gepland |
+| 2 | 24-12 18:00 | Windstil. Droog. | #13 Om 7:10 droog, windstil (26-11) | gepland |
+| 3 | 24-12 18:30 | De straat is nog nat. | #12 Drijfnat (27-11) | gepland |
+| 4 | 25-12 17:30 | Nog even schuilen? | #11 Regen? Kadans weet wanneer (27-11) | gepland |
+| 5 | 25-12 18:00 | Samen lopen? | #9 Zaterdag: droog en windstil (28-11) | gepland |
+| 6 | 25-12 18:30 | Nog licht genoeg? | #7 Droog vertrekken? (28-11) | gepland |
+| 7 | 26-12 17:30 | Even checken. | #6 Zondag: rustig vertrekken? (29-11) | gepland |
+| 8 | 26-12 18:00 | Nu, of straks? | #4 Droog vertrekken? (29-11) | gepland |
+| 9 | 26-12 18:30 | Het licht komt door. | #3 Maandag: start schoon (30-11) | gepland |
+| 10 | 27-12 17:30 | Wanneer ga je? | #2 Maandag: wanneer ga je? (30-11) | gepland |
+| 11 | 27-12 18:00 | Blijft het droog? | #1 Maandag, droog? (30-11) | gepland |
