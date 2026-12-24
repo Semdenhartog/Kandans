@@ -48,7 +48,7 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 - 24-12: verhaal 1 geplaatst (media-id 17962701615270519), op verzoek van Sem meteen in plaats van 25-12.
 
 ## Makers benaderen
-- 24-12: Sem akkoord met de berichttekst in `app.json`: jaar gratis Premium, €1 per betaalde maand per volger, samen €20 bij een vol jaar (bonus €8), 7 januari noemen, eerste week 10 per dag. Nog niemand benaderd.
+- 24-12: Sem akkoord met de berichttekst in `app.json`: jaar gratis Premium, €1 per betaalde maand per volger, samen €20 bij een vol jaar (bonus €8), 7 januari noemen, later op 24-12 gewijzigd in 3 x 10 per dag (08:00, 09:00, 10:00). Nog niemand benaderd. Filmpje klaar: `video/kadans_promo.mp4`.
 - Gebruik `tools/insta/dm.py` uit deze repo (niet die van de skill: die weigert "7 januari").
 - Lijsten met namen staan in `.gitignore`: de repo is openbaar.
 - Eerst nodig: Premium te koop, een makercode getest in de app, korte video. Tellen per code is gebouwd (0046). Zie `PLANNING.md`.
