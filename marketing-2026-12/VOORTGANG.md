@@ -44,4 +44,9 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 - Instagram-bio aanpassen (Sem, op telefoon of via de pc-sessie in Chrome): "Voor lopers in Nederland · start 7 januari" i.p.v. "start 1 december".
 
 ## Verhalen
-- `verhalen/01_nu-of-straks.jpg`: voorstel (24-12), foto Pexels 4436296, kaart uit `site/app/vandaag.jpg`. **Nog niet geplaatst, wacht op akkoord Sem.** Maken: `tools/insta/verhaal.py`.
+- `verhalen/01_nu-of-straks.jpg`: voorstel (24-12), foto Pexels 4436296, kaart uit `site/app/vandaag.jpg`. Maken: `tools/insta/verhaal.py`.
+- 24-12: Sem akkoord op verhaal 1; geplande taak plaatst het op 25-12 om 19:00.
+
+## Makers benaderen
+- 24-12: berichttekst staat in `app.json` (`alineas`), **wacht op akkoord Sem**; `akkoord_eigenaar` blijft leeg tot dan. Nog niemand benaderd.
+- Tekst belooft geen geld en geen datum. Codes per maker maakt Sem met `create_promo` (0032), dezelfde code moet bestaan vóór het delen.

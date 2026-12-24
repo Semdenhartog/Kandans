@@ -13,8 +13,37 @@
     "C:\\Users\\sbden\\OneDrive\\Desktop\\Routely\\micro\\micro_log.csv",
     "C:\\Users\\sbden\\OneDrive\\Desktop\\Routely\\dm\\dm_log.csv"
   ],
-  "moet_erin": ["reclame", "commissie"],
-  "afspraak": "Tot Premium te koop is: gratis Premium als bedankje (eigen actiecode, create_promo). Daarna zoals Routely: €20 per volledig jaar per volger die blijft betalen. Bedragen pas invullen na akkoord Sem.",
+  "moet_erin": [
+    "reclame"
+  ],
+  "afspraak": "Voorstel (nog geen akkoord): maker krijgt een jaar gratis Premium via create_promo; volger krijgt 30 dagen Premium met de code van de maker. Geen geld of commissie tot Premium te koop is.",
   "volger_krijgt": "eerste maand gratis + codewoord WEER",
-  "codewoord": "WEER"
+  "codewoord": "WEER",
+  "alineas": [
+    [
+      "Hoi {naam}! {zag}",
+      "Hey {naam}! {zag}"
+    ],
+    [
+      "Ik ben Sem, de maker van {app}. Dat is een Nederlandse hardloopapp die kijkt naar regen, wind en licht, en dan zegt wanneer jij het best kunt gaan lopen.",
+      "Sem hier, ik maak {app}: een Nederlandse hardloopapp die je vertelt wanneer je het best kunt vertrekken. Hij kijkt daarvoor naar regen, wind en licht.",
+      "Ik ben Sem en ik bouw {app}. Strava laat zien wat je liep, {app} zegt wanneer je het best kunt gaan. Op basis van regen, wind en licht."
+    ],
+    [
+      "Zou je hem een week willen proberen en eerlijk vertellen wat klopte en wat niet? Jij krijgt een jaar gratis Premium. Je volgers krijgen met jouw code {code} 30 dagen Premium, zonder betaalgegevens.",
+      "Mijn vraag: wil jij er een week mee lopen en eerlijk delen wat je ervan vindt? Je krijgt van mij een jaar gratis Premium, en met de code {code} proberen je volgers Premium 30 dagen gratis."
+    ],
+    [
+      "De app is nu nog in test op Android en komt binnenkort in Google Play. Deel je er iets over, dan zet je er duidelijk 'reclame' bij, want je krijgt er iets voor. Dat is verplicht.",
+      "Goed om te weten: hij is er alleen voor Android en zit nu nog in de testfase. En als je er iets over deelt, moet er duidelijk 'reclame' bij staan, omdat je Premium van mij krijgt."
+    ],
+    [
+      "Zal ik je een korte video sturen waarin je ziet hoe het werkt? Geen zin is ook prima, dan hoor je niets meer van me.",
+      "Lijkt het je wat? Dan stuur ik je een korte video. Zo niet, ook helemaal goed, dan laat ik je met rust."
+    ],
+    [
+      "Groet, Sem",
+      "Sportieve groet, Sem"
+    ]
+  ]
 }
