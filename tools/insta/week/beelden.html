@@ -1,0 +1,46 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Beelden 28 t/m 31-12</title>
+<!-- Posts 1080x1350 en verhalen 1080x1920, één beeld per toon(i). Maken: node tools/insta/week/maak.js -->
+<style>
+@font-face{font-family:S;src:url(Saira-ExtraBold.ttf)}@font-face{font-family:D;src:url(DMSans-Medium.ttf)}@font-face{font-family:M;src:url(DejaVuSansMono.ttf)}
+*{box-sizing:border-box;margin:0}body{background:#0e0c0a;color:#f2eada;font-family:D}
+#b{position:relative;width:1080px;overflow:hidden;background:radial-gradient(900px 700px at 70% 20%,#2c2318,#0e0c0a)}
+.f{position:absolute;inset:0;background-size:cover}.v{position:absolute;inset:0;background:linear-gradient(#0e0c0a66,#0e0c0a00 22%,#0e0c0a00 42%,#0e0c0af2)}
+.k{position:absolute;right:80px;width:70px}.t{position:absolute;left:80px;right:80px}
+h1{font:92px/1.05 S;letter-spacing:-1px}.s{font-size:40px;line-height:1.35;color:#d9b878;margin-top:14px}.l{font:26px M;letter-spacing:5px;color:#d9b878}
+.nr{color:#f2eada;text-shadow:0 0 12px #000,0 0 4px #000;position:absolute;left:80px;top:84px}.kz{display:flex;gap:20px;align-items:center;font:52px/1.15 S;padding:28px 34px;margin-top:22px;border-radius:16px;background:#0e0c0acc;border:2px solid #d9b87855}.kz b{color:#d9b878;min-width:64px;font-weight:400}
+svg{position:absolute}
+</style><div id="b"></div><script>
+const P=(foto,pos,kop,sub,x={})=>({h:1350,foto,pos,kop,sub,...x});
+const pijlen=(dir,n)=>[...Array(n)].map((_,i)=>{const y=330+i*95,o=.25+.15*(i%3),x=i%2*70;return `<path d="M${150+x} ${y}q130 -38 260 0t260 0t${200-x} 0" stroke="#d9b878" stroke-width="7" opacity="${o}" fill="none" stroke-linecap="round"/><path d="${dir<0?`M${182+x} ${y-34}L${150+x} ${y}L${184+x} ${y+30}`:`M838 ${y-34}L870 ${y}L836 ${y+30}`}" stroke="#d9b878" stroke-width="7" opacity="${o}" fill="none" stroke-linecap="round"/>`}).join('');
+const weg=(d)=>`<svg width="1080" height="1350">${pijlen(-1,6)}<path d="M200 960H880" stroke="#f2eada33" stroke-width="16" stroke-linecap="round"/><path d="${d>0?'M200 960H800':'M880 960H280'}" stroke="#f2eada" stroke-width="16" stroke-linecap="round"/><path d="${d>0?'M770 915L825 960L770 1005':'M310 915L255 960L310 1005'}" stroke="#f2eada" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${d>0?200:880}" cy="960" r="22" fill="#d9b878"/></svg>`;
+const L=[
+['28_foto',P('14335494','50% 50%','Net thuis. Drijfnat.','En nu wordt het droog.')],
+['28_verhaal',{h:1920,foto:'3799698',pos:'72% 50%',donker:1,kop:'07:12 regen.<br>07:40 droog.',top:800,sub:'Stuur A, B of C',keuze:[['A','Nu gaan'],['B','Even wachten'],['C','Morgen weer']],uit:''}],
+['29_wind_1',P('32435776','20% 50%','Waait het? Begin aan de goede kant.','4 tips om te bewaren',{nr:'1 / 5'})],
+['29_wind_2',P(0,0,'Heen: wind tegen.','Je bent nog fris. Dan kun je hem hebben.',{svg:weg(1),nr:'2 / 5'})],
+['29_wind_3',P(0,0,'Terug: wind mee.','Precies als je benen moe worden.',{svg:weg(-1),nr:'3 / 5'})],
+['29_wind_4',P('36812701','42% 50%','Kijk op gevoel, niet op tempo.','Tegen de wind in ben je langzamer. Dat klopt gewoon.',{nr:'4 / 5'})],
+['29_wind_5',P(0,0,'Zelfde rondje? Loop het andersom.','Kadans zegt per route welke kant op het best is.',{scherm:1,nr:'5 / 5'})],
+['29_verhaal',{h:1920,foto:'30384923',pos:'50% 50%',donker:1,lab:'ANTWOORD OP HET RAADSEL',kop:'C. 15:00.',sub:'Droog, licht en weinig wind.<br>Om 08:00 was het nog donker, om 12:30 viel er een bui.',uit:'Had jij hem goed?'}],
+['30_types_1',P('38693172','62% 50%','Welke regenloper ben jij?','Swipe en herken jezelf',{nr:'1 / 6'})],
+['30_types_2',P('20094572','50% 45%','De Wachter','Kijkt al twintig minuten naar de buienradar. Nog steeds niet weg.',{nr:'2 / 6'})],
+['30_types_3',P('35703189','50% 40%','De Doorzetter','Nat is nat. Stond al buiten voor je iets kon zeggen.',{nr:'3 / 6'})],
+['30_types_4',P('8454906','50% 40%','De Uitsteller','Strikt de veters voor de derde keer. Misschien stopt het zo.',{nr:'4 / 6'})],
+['30_types_5',P('31775355','50% 40%','De Rekenaar','“Om 18:40 is het droog. Tot 19:25.” En dat klopt.',{nr:'5 / 6'})],
+['30_types_6',P(0,0,'En jij?','Stuur dit naar je loopmaatje. Die weet het zo.',{grootk:1,nr:'6 / 6'})],
+['30_verhaal',{h:1920,foto:'30170202',pos:'50% 60%',donker:1,kop:'Het regent.<br>Wie ben jij?',sub:'',keuze:[['1','De Wachter'],['2','De Doorzetter'],['3','De Uitsteller'],['4','De Rekenaar']],uit:'Stuur je nummer'}],
+['31_foto',P('41452478','52% 50%','Nog één rondje.','Dan is 2026 klaar.')],
+['31_verhaal',{h:1920,foto:'41452478',pos:'52% 50%',donker:1,kop:'Hoe vaak ga je lopen in 2027?',sub:'',keuze:[['1','Eén keer per week'],['2','Twee keer'],['3','Drie keer of vaker'],['?','Eerst maar beginnen']],uit:'Stuur je antwoord'}],
+];
+window.namen=L.map(x=>[x[0],x[1].h]);
+window.toon=async i=>{const[,p]=L[i],b=document.getElementById('b'),v=p.h>1500;b.style.height=p.h+'px';
+ b.innerHTML=(p.foto?`<div class="f" style="background-image:url(${p.foto}.jpg);background-position:${p.pos};${p.donker?'filter:brightness(.62)':''}"></div><div class="v"></div>`:'')+(p.svg||'')
+ +(p.scherm?`<div style="position:absolute;left:190px;top:190px;width:700px;height:760px;border-radius:44px;background:url(route.png) 0 -330px/700px;box-shadow:0 0 0 2px #d9b87866,0 40px 100px #000"></div>`:'')
+ +(p.grootk?`<img src="k_goud.webp" style="position:absolute;left:330px;top:330px;width:420px">`:`<img class="k" src="k_goud.webp" style="top:${v?285:75}px">`)
+ +(p.nr?`<div class="l nr">${p.nr}</div>`:'')
+ +(v?`<div class="t" style="top:${p.top||(p.keuze?430:620)}px">${p.lab?`<div class="l" style="margin-bottom:20px">${p.lab}</div>`:''}<h1 style="font-size:${p.keuze?104:150}px;text-shadow:0 4px 40px #000">${p.kop}</h1>${p.sub?`<div class="s" style="font-size:46px;text-shadow:0 2px 20px #000">${p.sub}</div>`:''}<div style="margin-top:50px">${(p.keuze||[]).map(k=>`<div class="kz"><b>${k[0]}</b>${k[1]}</div>`).join('')}</div></div><div class="t" style="top:1500px;text-align:center;color:#d9b878;font-size:42px">${p.uit}</div>`
+ :`<div class="t" style="bottom:80px"><h1>${p.kop}</h1><div class="s">${p.sub}</div></div>`);
+ await document.fonts.ready;await Promise.all([...b.querySelectorAll('img')].map(i=>i.decode()));
+ for(const u of[p.foto&&p.foto+'.jpg',p.scherm&&'route.png'])if(u){const m=new Image;m.src=u;await m.decode()}
+ return [...b.querySelectorAll('h1,.s,.kz')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().bottom>(v?1580:1290)).map(e=>e.textContent)};
+</script>

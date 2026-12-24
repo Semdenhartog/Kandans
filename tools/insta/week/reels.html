@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Reels 29 en 30-12</title>
+<!-- ?r=raad (14 s) of ?r=route (12 s). seek(t) tekent elk beeld. -->
+<style>
+@font-face{font-family:S;src:url(Saira-ExtraBold.ttf)}@font-face{font-family:D;src:url(DMSans-Medium.ttf)}@font-face{font-family:M;src:url(DejaVuSansMono.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#0e0c0a;color:#f2eada;font-family:S;position:relative}
+.p,canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}.f{position:absolute;inset:-40px;background-size:cover}
+.m{position:absolute;left:0;right:0;text-align:center}.g{color:#d9b878}h1{font:118px/1.05 S;letter-spacing:-2px;text-shadow:0 4px 40px #000}
+.kz{position:absolute;left:70px;width:940px;height:300px;border-radius:24px;background:#0e0c0ad9;border:3px solid #d9b87855;padding:38px 44px;display:flex;gap:40px;align-items:center}
+.kz b{font-weight:400;font-size:150px;color:#d9b878;width:110px}.kz i{font-style:normal;font-size:108px;line-height:1;display:block}.kz u{text-decoration:none;font:44px D;color:#f2eada;display:block;margin-top:14px}
+</style><div class="p"><div class="f" id="f"></div><div class="p" id="d"></div></div><canvas id="c" width="1080" height="1920"></canvas><div class="p" id="o"></div>
+<script>
+const R=new URLSearchParams(location.search).get('r')||'raad',$=i=>document.getElementById(i),X=$('c').getContext('2d'),cl=x=>Math.min(1,Math.max(0,x)),q=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?4*x**3:1-(2-2*x)**3/2;
+if(R=='raad'){ $('f').style.background='url(30384923.jpg) 50% 50%/cover';$('d').style.background='#0e0c0aa6';
+ const K=[['A','08:00','Droog. Windstil. Nog donker.',1.2],['B','12:30','Licht. Maar er komt een bui.',3.6],['C','15:00','Droog. Licht. Een beetje wind.',6]];
+ $('o').innerHTML=`<div class="m" id="k" style="top:270px"><h1>Hoe laat ga jij?</h1><div style="font:46px D;margin-top:18px;text-shadow:0 2px 16px #000">Eén dag, drie momenten.</div></div>`+K.map((k,i)=>`<div class="kz" id="k${i}" style="top:${560+i*330}px"><b>${k[0]}</b><div><i>${k[1]}</i><u>${k[2]}</u></div></div>`).join('')+`<div id="n" class="m" style="top:720px;font-size:560px;line-height:1;text-shadow:0 0 90px #000"></div><div id="z" class="m" style="top:660px"><h1 style="font-size:150px">A, B of C?</h1><div style="font:50px/1.4 D;margin-top:36px;text-shadow:0 2px 16px #000">Zet je antwoord in de reacties.<br>De uitslag staat om 18:30 in ons verhaal.</div><img src="k_goud.webp" width="170" style="margin-top:80px"></div>`;
+ window.seek=t=>{$('f').style.transform=`scale(${1.02+t*.012})`;const a=1-q(t,9,9.25),e=t>=12;
+  $('k').style.opacity=out(q(t,0,.3))*(e?0:1);$('k').style.transform=`scale(${1+.12*Math.exp(-t*7)})`;
+  K.forEach((k,i)=>{const w=out(q(t,k[3],k[3]+.45));$('k'+i).style.opacity=e?0:w*(.25+.75*a);$('k'+i).style.transform=`translateX(${(i%2?-1:1)*300*(1-w)}px)`});
+  const c=t>=9&&t<12;$('n').style.display=c?'block':'none';if(c){const v=t%1;$('n').textContent=3-Math.floor(t-9);$('n').style.transform=`scale(${1+.5*Math.exp(-v*8)})`;$('n').style.opacity=1-q(v,.75,1)*.8}
+  $('z').style.display=e?'block':'none';if(e)$('z').style.transform=`scale(${1+.15*Math.exp(-(t-12)*8)})`;
+  X.clearRect(0,0,1080,1920);if(c){X.strokeStyle='#d9b878';X.lineWidth=16;X.lineCap='round';X.beginPath();X.arc(540,1010,370,-Math.PI/2,-Math.PI/2+2*Math.PI*(1-(t-9)/3));X.stroke()}};
+}else{ $('f').style.background='url(32435776.jpg) 22% 50%/cover';$('d').style.background='linear-gradient(#0e0c0acc,#0e0c0a99 50%,#0e0c0ae6)';
+ const P=[[476,112],[476,108],[445,108],[445,90],[262,90],[268,98],[262,115],[252,150],[234,148],[196,162],[192,195],[170,196],[160,215],[154,233],[122,240],[118,250],[84,268],[66,300],[66,315],[78,322],[78,380],[105,381],[176,384],[220,388],[272,312],[288,312],[290,291],[332,291],[336,197],[415,193],[415,165],[420,150],[453,148],[477,146],[477,114]].map(([x,y])=>[540+(x-272)*2.12,930+(y-240)*2.12]);
+ let L=[0];for(let i=1;i<P.length;i++)L[i]=L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);const tot=L.at(-1);
+ const op=u=>{const d=u*tot;let i=1;while(i<P.length-1&&L[i]<d)i++;const k=(d-L[i-1])/(L[i]-L[i-1]||1);return[P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k]};
+ $('o').innerHTML=`<div class="m" style="top:265px" id="k"><h1></h1></div><div class="m" id="n" style="top:1320px;font-size:210px;line-height:1"></div><div class="m g" id="l" style="top:1540px;font:42px D"></div>`;
+ window.seek=t=>{$('f').style.transform=`scale(${1.12-t*.009})`;X.clearRect(0,0,1080,1920);const u=(x=>x*.65+io(x)*.35)(q(t,.2,8.7)),e=t>=9,h=t<4?'8 kilometer<br>in 8 seconden.':t<6.5?'Nog even.':t<9?'Bijna thuis.':'Zelfde rondje.';
+  const el=$('k').firstChild;el.innerHTML=h;const s0=t<4?0:t<6.5?4:t<9?6.5:9;el.style.transform=`scale(${1+.1*Math.exp(-(t-s0)*7)})`;
+  X.lineJoin=X.lineCap='round';const lijn=(v,w,c,b)=>{X.beginPath();X.moveTo(...op(0));const n=Math.ceil(500*v);for(let i=1;i<=n;i++)X.lineTo(...op(v*i/n));X.lineWidth=w;X.strokeStyle=c;X.shadowColor='#f0c878';X.shadowBlur=b;X.stroke();X.shadowBlur=0};
+  lijn(1,5,'#f2eada40',0);if(u>0){lijn(u,20,'#c99a4c',50);lijn(u,8,'#fff0c9',8)}
+  X.textAlign='center';X.textBaseline='middle';for(let k=1;k<=8;k++){const a=(u*8.39-k)*2;if(a<=0)continue;const[x,y]=op(k/8.39),r=27*(1+.6*Math.exp(-a*5));X.globalAlpha=cl(a*4);X.fillStyle='#0e0c0a';X.beginPath();X.arc(x,y,r,0,7);X.fill();X.lineWidth=4;X.strokeStyle='#f2eada';X.stroke();X.fillStyle='#f2eada';X.font='30px S';X.fillText(k,x,y+2);X.globalAlpha=1}
+  const p=op(u),g=(t*1.47)%1;X.fillStyle='#fff';X.beginPath();X.arc(...p,18,0,7);X.fill();X.globalAlpha=1-g;X.lineWidth=5;X.strokeStyle='#fff0c9';X.beginPath();X.arc(...p,20+g*70,0,7);X.stroke();X.globalAlpha=1;
+  $('n').textContent=e?'Morgen weer.':(8.39*u).toFixed(2).replace('.',',');$('n').style.fontSize=e?'118px':'210px';$('n').style.color=e?'#d9b878':'';$('n').style.top=e?'1370px':'1320px';$('l').textContent=e?'Kadans':'kilometer · Amsterdamse Bos'}}
+window.klaar=Promise.all([...'SDM'].map(f=>document.fonts.load('10px '+f)).concat(['30384923.jpg','32435776.jpg','k_goud.webp'].map(n=>{const i=new Image;i.src=n;return i.decode()})));
+</script>

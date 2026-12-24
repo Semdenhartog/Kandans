@@ -4,16 +4,16 @@ Overgenomen van Routely: vast ritme 17:30 foto/carrousel, 18:00 reel, 18:30 verh
 alles laten goedkeuren in één overzicht en dan pas inplannen; eerst testen, dan makers, dan lanceren; op de dag zelf een vaste volgorde.
 Anders dan Routely: vergoeding ligt vast vóór het eerste bericht, rondes in de ochtend, na een ja meteen vragen: Android of iPhone.
 
-**Status: alleen 25 t/m 27-12 is goedgekeurd en ingepland. Alles daarna moet nog gemaakt en goedgekeurd worden.**
+**Status: alleen 25 t/m 27-12 is goedgekeurd en ingepland. 28 t/m 31-12 is gemaakt (`week-28-12/schema.json`, 11 berichten) en wacht op akkoord. Vanaf 1-1 moet alles nog gemaakt worden.**
 
 ## Berichten
 | Datum | 17:30 foto/carrousel | 18:00 reel | 18:30 verhaal |
 |---|---|---|---|
 | vr 25 – zo 27-12 | post 4–11 (staat ingepland) | – | – |
-| ma 28-12 | Probleem: "Net binnen. Nu wordt het droog." | Uitleg: van opening tot advies, schermopname | Vraag: nu of straks? |
+| ma 28-12 | Probleem: "Net binnen. Nu wordt het droog." | Promofilm `video/kadans_promo.mp4` | Vraag: nu of straks? |
 | di 29-12 | Tip om te bewaren: eerst de wind tegen (carrousel) | Raadspel: hoe laat is het beste moment? | Antwoord op het raadspel |
 | wo 30-12 | Types: welke regenloper ben jij? | Route tekent zichzelf (routevideo) | Vraag: welke ben jij? |
-| do 31-12 | Laatste rondje van 2026 | – | Voornemen: hoe vaak wil je lopen? |
+| do 31-12 | Nog één rondje, dan is 2026 klaar | – | Voornemen: hoe vaak wil je lopen? |
 | vr 1-1 | Eerste rondje van 2027 | – | Vraag: al gelopen? |
 | za 2-1 | Tip om te bewaren: kleding bij 0, 5 en 10 graden | Uitleg: weercijfer per uur | Nog 5 dagen |
 | zo 3-1 | Keuze: zelfde dag, drie vertrektijden | Raadspel | Nog 4 dagen |
