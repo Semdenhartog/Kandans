@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'i18n.dart';
+
 final supabaseProvider = Provider<SupabaseClient>(
   (ref) => Supabase.instance.client,
 );
@@ -28,33 +30,33 @@ Future<FunctionResponse> invokeFunction(
 }) =>
     db.functions.invoke(name, body: body).timeout(timeout);
 
-/// Vertaalt technische foutmeldingen naar begrijpelijk Nederlands.
+/// Vertaalt technische foutmeldingen naar een begrijpelijke zin in de gekozen taal.
 String friendlyError(Object error) {
   if (error is AuthException) {
     final msg = error.message.toLowerCase();
-    if (msg.contains('invalid login')) return 'E-mailadres of wachtwoord klopt niet.';
+    if (msg.contains('invalid login')) return tr('E-mailadres of wachtwoord klopt niet.');
     if (msg.contains('not confirmed')) {
-      return 'Je e-mailadres is nog niet bevestigd. Vul eerst je activatiecode in.';
+      return tr('Je e-mailadres is nog niet bevestigd. Vul eerst je activatiecode in.');
     }
     if (msg.contains('already registered') || msg.contains('already been registered')) {
-      return 'Er bestaat al een account met dit e-mailadres.';
+      return tr('Er bestaat al een account met dit e-mailadres.');
     }
     if (msg.contains('expired') || (msg.contains('invalid') && msg.contains('token'))) {
-      return 'De code is ongeldig of verlopen. Vraag een nieuwe code aan.';
+      return tr('De code is ongeldig of verlopen. Vraag een nieuwe code aan.');
     }
-    if (msg.contains('password')) return 'Kies een sterker wachtwoord (minimaal 8 tekens).';
-    if (msg.contains('rate limit')) return 'Te veel pogingen. Wacht even en probeer het opnieuw.';
+    if (msg.contains('password')) return tr('Kies een sterker wachtwoord (minimaal 8 tekens).');
+    if (msg.contains('rate limit')) return tr('Te veel pogingen. Wacht even en probeer het opnieuw.');
     return error.message;
   }
   if (error is PostgrestException) {
-    return 'Opslaan of ophalen is mislukt (${error.code ?? 'onbekend'}). Probeer het opnieuw.';
+    return trf('Opslaan of ophalen is mislukt ({code}). Probeer het opnieuw.', {'code': error.code ?? tr('onbekend')});
   }
   if (error is TimeoutException) {
-    return 'Dit duurt te lang. Controleer je verbinding en probeer het opnieuw.';
+    return tr('Dit duurt te lang. Controleer je verbinding en probeer het opnieuw.');
   }
   final text = error.toString();
   if (text.contains('SocketException') || text.contains('ClientException')) {
-    return 'Geen internetverbinding. Controleer je verbinding en probeer het opnieuw.';
+    return tr('Geen internetverbinding. Controleer je verbinding en probeer het opnieuw.');
   }
   return text.replaceFirst('Exception: ', '');
 }

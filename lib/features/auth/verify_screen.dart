@@ -57,7 +57,7 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
   Future<void> _resend() async {
     try {
       await ref.read(supabaseProvider).auth.resend(type: OtpType.signup, email: widget.email);
-      if (mounted) showMessage(context, 'Nieuwe code verstuurd naar ${widget.email}.');
+      if (mounted) showMessage(context, trf('Nieuwe code verstuurd naar {email}.', {'email': widget.email}));
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(e), error: true);
     }
@@ -68,9 +68,8 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
     return AuthScaffold(
       eyebrow: tr('Nog één stap'),
       title: tr('Bevestig je e-mailadres.'),
-      subtitle: 'We hebben een e-mail gestuurd naar ${widget.email}. '
-          'Staat er een link in? Klik erop (krijg je daarna een foutpagina, dan is dat niet erg) en log hier in. '
-          'Staat er een code in? Vul die hieronder in. Niets ontvangen? Kijk ook in je spammap.',
+      subtitle: trf('We hebben een e-mail gestuurd naar {email}. Staat er een link in? Klik erop (krijg je daarna een foutpagina, dan is dat niet erg) en log hier in. Staat er een code in? Vul die hieronder in. Niets ontvangen? Kijk ook in je spammap.',
+          {'email': widget.email}),
       children: [
         FilledButton(
           onPressed: () => context.go('/login'),
