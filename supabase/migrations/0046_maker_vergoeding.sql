@@ -73,7 +73,7 @@ end;
 $$;
 revoke execute on function public.create_maker_code(text, text, int, int) from public, anon, authenticated;
 
--- Verdiend tot nu toe, per maker. maanden_na_jaar1 telt niet mee in het bedrag: daarover is nog niets afgesproken.
+-- Verdiend tot nu toe, per maker. maanden_na_jaar1 telt niet mee in het bedrag: de vergoeding geldt alleen het eerste jaar.
 create or replace function public.maker_overzicht()
 returns table (maker text, code_gebruikt bigint, betalende_volgers bigint, betaalde_maanden bigint,
                volle_jaren bigint, verdiend_euro bigint, maanden_na_jaar1 bigint)
