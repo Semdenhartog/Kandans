@@ -9,6 +9,7 @@ Eigen regels van Kadans gaan voor: `docs/instagram-stijl.md`.
 3. Wie en hoeveel: zoals Routely (800–10.000 volgers, max. 30 per dag in rondes van 10). Wie Routely al benaderde wordt overgeslagen.
 4. Vergoeding: overnemen. Tot Premium te koop is gratis Premium als bedankje; daarna de Routely-afspraak (€20 per volledig jaar).
 5. Volger krijgt: eerste maand gratis + codewoord WEER.
+7. Startdatum: **7 januari 2027** (Sem, 24-12). Risico: hangt af van goedkeuring Google (test tot minstens 2-1, daarna beoordeling).
 6. **Beeld: alle AI-beelden weg. Alleen echte lopers, liefst met een telefoon in de hand.** Gratis bronnen (Pexels, Free License), bron in `bronnen.txt`.
    Teksten van bestaande berichten blijven zoals ze zijn.
 
@@ -40,3 +41,4 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). Verwijderen kan 
 | 9 | 26-12 18:30 | Het licht komt door. | #3 Maandag: start schoon (30-11) | gepland |
 | 10 | 27-12 17:30 | Wanneer ga je? | #2 Maandag: wanneer ga je? (30-11) | gepland |
 | 11 | 27-12 18:00 | Blijft het droog? | #1 Maandag, droog? (30-11) | gepland |
+- Instagram-bio aanpassen (Sem, op telefoon of via de pc-sessie in Chrome): "Voor lopers in Nederland · start 7 januari" i.p.v. "start 1 december".
