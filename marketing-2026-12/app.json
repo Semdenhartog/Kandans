@@ -1,0 +1,20 @@
+{
+  "app": "Kadans",
+  "account": "@kadans.app",
+  "akkoord_eigenaar": "",
+  "plaatsen": "zoals Routely: elke dag foto of carrousel 17:30, reel 18:00, verhaal 18:30; goedgekeurd werk mag ingepland worden (Meta Business Suite)",
+  "per_dag": 30,
+  "per_ronde": 10,
+  "volgers_min": 800,
+  "volgers_max": 10000,
+  "ook_overslaan": [
+    "C:\\Users\\sbden\\OneDrive\\Desktop\\Routely\\outreach-2026-12\\verzendlijst.csv",
+    "C:\\Users\\sbden\\OneDrive\\Desktop\\Routely\\outreach-2026-12\\niet-benaderen.txt",
+    "C:\\Users\\sbden\\OneDrive\\Desktop\\Routely\\micro\\micro_log.csv",
+    "C:\\Users\\sbden\\OneDrive\\Desktop\\Routely\\dm\\dm_log.csv"
+  ],
+  "moet_erin": ["reclame", "commissie"],
+  "afspraak": "Tot Premium te koop is: gratis Premium als bedankje (eigen actiecode, create_promo). Daarna zoals Routely: €20 per volledig jaar per volger die blijft betalen. Bedragen pas invullen na akkoord Sem.",
+  "volger_krijgt": "eerste maand gratis + codewoord WEER",
+  "codewoord": "WEER"
+}
