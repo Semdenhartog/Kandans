@@ -30,7 +30,7 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). Verwijderen kan 
 
 | Nr | Wanneer | Nieuw | Verwijder (oud AI-bericht) | Status |
 |---|---|---|---|---|
-| 1 | 24-12 17:30 | Eerst de wind tegen. | #20 Running, defined (30-10) | gepland |
+| 1 | 24-12 17:30 | Eerst de wind tegen. | #20 Running, defined (30-10) | geplaatst 17:31 ([link](https://www.instagram.com/p/DhVoveooWqW/)), oud #20 wissen |
 | 2 | 24-12 18:00 | Windstil. Droog. | #13 Om 7:10 droog, windstil (26-11) | gepland |
 | 3 | 24-12 18:30 | De straat is nog nat. | #12 Drijfnat (27-11) | gepland |
 | 4 | 25-12 17:30 | Nog even schuilen? | #11 Regen? Kadans weet wanneer (27-11) | gepland |
