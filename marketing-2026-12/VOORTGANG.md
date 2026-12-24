@@ -42,3 +42,6 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 | 10 | 27-12 17:30 | Wanneer ga je? | #2 Maandag: wanneer ga je? (30-11) | gepland |
 | 11 | 27-12 18:00 | Blijft het droog? | #1 Maandag, droog? (30-11) | gepland |
 - Instagram-bio aanpassen (Sem, op telefoon of via de pc-sessie in Chrome): "Voor lopers in Nederland · start 7 januari" i.p.v. "start 1 december".
+
+## Verhalen
+- `verhalen/01_nu-of-straks.jpg`: voorstel (24-12), foto Pexels 4436296, kaart uit `site/app/vandaag.jpg`. **Nog niet geplaatst, wacht op akkoord Sem.** Maken: `tools/insta/verhaal.py`.
