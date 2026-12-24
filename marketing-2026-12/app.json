@@ -1,9 +1,9 @@
 {
   "app": "Kadans",
   "account": "@kadans.app",
-  "akkoord_eigenaar": "24-12-2026: Sem akkoord met tekst, jaar gratis Premium, 10 per dag eerste week, 7 januari, €1 per maand en €20 totaal bij een vol jaar",
+  "akkoord_eigenaar": "24-12-2026: Sem akkoord met tekst, jaar gratis Premium, 3 x 10 per dag (08:00, 09:00, 10:00), 7 januari, €1 per maand en €20 totaal bij een vol jaar",
   "plaatsen": "zoals Routely: elke dag foto of carrousel 17:30, reel 18:00, verhaal 18:30; goedgekeurd werk mag ingepland worden (Meta Business Suite)",
-  "per_dag": 10,
+  "per_dag": 30,
   "per_ronde": 10,
   "volgers_min": 800,
   "volgers_max": 10000,

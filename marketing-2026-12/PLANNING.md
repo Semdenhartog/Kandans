@@ -2,7 +2,7 @@
 
 Overgenomen van Routely: vast ritme 17:30 foto/carrousel, 18:00 reel, 18:30 verhaal; zeven soorten berichten afwisselen; eerst
 alles laten goedkeuren in één overzicht en dan pas inplannen; eerst testen, dan makers, dan lanceren; op de dag zelf een vaste volgorde.
-Anders dan Routely: vergoeding ligt vast vóór het eerste bericht, 10 berichten per dag in plaats van 30, vraag meteen naar Android/iPhone.
+Anders dan Routely: vergoeding ligt vast vóór het eerste bericht, rondes in de ochtend, na een ja meteen vragen: Android of iPhone.
 
 **Status: alleen 25 t/m 27-12 is goedgekeurd en ingepland. Alles daarna moet nog gemaakt en goedgekeurd worden.**
 
@@ -26,9 +26,9 @@ Anders dan Routely: vergoeding ligt vast vóór het eerste bericht, 10 berichten
 Controleer elke foto in `bronnen.txt`; geen AI-beeld. Kledingtips en cijfers komen uit de app, niet uit het hoofd.
 
 ## Makers
-1. Voor het eerste bericht: Premium te koop, testaankoop gedaan, één makercode getest, korte video klaar.
-2. Pc-sessie zoekt 10 lopers (niet de lijsten van Routely), Sem bekijkt ze.
-3. Eerste week 10 per dag, 's ochtends (Routely 's avonds), nooit tegelijk in dezelfde Chrome. Niets op de P20 tussen 17:15 en 18:45.
+1. Filmpje is klaar: `video/kadans_promo.mp4` (22 s, eigen muziek, maken met `tools/insta/promo/render.sh`).
+2. Pc-sessie zoekt 30 lopers per dag (niet de lijsten van Routely), Sem bekijkt ze. Opdracht: `OPDRACHT-PC.md`.
+3. Vanaf nu 3 x 10 per dag om 08:00, 09:00 en 10:00 (Sem, 24-12). Niet tegelijk met Routely in dezelfde Chrome.
 4. Per ja: `select public.create_maker_code('CODE', 'accountnaam');` en voor de maker zelf een code van 365 dagen.
 5. Stand: `select * from public.maker_overzicht();`
 

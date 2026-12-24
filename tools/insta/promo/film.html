@@ -1,0 +1,83 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Kadans promo</title>
+<!-- Promofilm 1080x1920, 22 s, 120 slagen/min (wissels op halve seconden). Eén functie seek(t) tekent elk beeld. Zie render.sh -->
+<style>
+@font-face{font-family:S;src:url(Saira-ExtraBold.ttf)}@font-face{font-family:D;src:url(DMSans-Medium.ttf)}@font-face{font-family:M;src:url(DejaVuSansMono.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#0c0a08;color:#f2eada;font-family:S}
+.sc,canvas{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}.sc{display:none}
+.bg{position:absolute;inset:-60px;background-size:cover;background-position:center}
+.vig{position:absolute;inset:0;background:linear-gradient(#0c0a08e6,#0c0a0800 38%,#0c0a0800 45%,#0c0a08f2 82%)}
+.mid{position:absolute;left:0;right:0;text-align:center}.g{color:#d9b878}
+.klok{font-size:330px;line-height:1;letter-spacing:-8px;font-variant-numeric:tabular-nums}
+.kop{font-size:132px;line-height:1.02;letter-spacing:-2px}.lab{font-family:M;font-size:30px;letter-spacing:7px;color:#d9b878}
+.w{perspective:1700px;position:absolute;inset:0}.w>*{position:absolute}
+.tel{width:640px;height:1300px;left:220px;top:400px;border-radius:64px;border:9px solid #2b2419;background-size:cover;background-position:top;box-shadow:0 0 0 2px #d9b87866,0 60px 140px #000,0 0 160px #d9b87830;overflow:hidden}
+.glans{position:absolute;inset:-40%;background:linear-gradient(105deg,#fff0 44%,#fff3 50%,#fff0 56%)}
+</style>
+<div class="sc" id="A"><div class="bg" style="background-image:url(regen.jpg)"></div><div class="vig"></div></div>
+<div class="sc" id="B"><div class="bg" style="background-image:url(droog.jpg)"></div><div class="vig"></div></div>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="sc" id="K"><div class="mid klok" id="klok" style="top:1130px"></div><div class="mid kop g" id="weer" style="top:1440px"></div></div>
+<div class="sc" id="Z"><div class="mid kop" id="z1" style="top:760px;font-size:132px">Zelfde rondje.</div><div class="mid kop g" id="z2" style="top:940px;font-size:132px">Ander moment.</div></div>
+<div class="sc" id="C"><div class="mid lab" style="top:270px" id="clab"></div><div class="mid kop" style="top:330px" id="ckop"></div><div class="mid klok" style="top:1370px;font-size:240px" id="ctijd"></div><div class="mid lab" style="top:1625px" id="csc"></div></div>
+<div class="sc" id="V"><div class="mid kop" style="top:260px" id="vkop"></div><div class="w"><div id="kaart" style="left:172px;top:470px;width:736px;height:1206px;border-radius:52px;background:url(kaart.png);background-size:cover;overflow:hidden;box-shadow:0 0 0 2px #d9b87866,0 70px 150px #000,0 0 200px #d9b87838"><div class="glans" id="gl"></div></div></div></div>
+<div class="sc" id="R"><div class="mid lab" style="top:270px">RONDJE BOS</div><div class="mid kop" style="top:330px">Jouw rondje.</div><div class="mid klok" style="top:1370px;font-size:230px" id="km"></div><div class="mid lab" style="top:1610px">KILOMETER</div></div>
+<div class="sc" id="F"><div class="mid kop" style="top:250px" id="fkop"></div><div class="w"><div class="tel" id="tel"><div class="glans" id="gl2"></div></div></div></div>
+<div class="sc" id="E"><div class="mid" style="top:560px" id="elogo"><img src="k_goud.webp" width="400"></div><div class="mid" style="top:985px" id="ewoord"><span style="font-size:170px;letter-spacing:22px;margin-right:-22px">KADANS</span></div>
+<div class="mid kop g" style="top:1225px;font-size:88px" id="eslo">Weet wanneer je gaat.</div><div class="mid" style="top:1370px;font:42px D;opacity:.9" id="edat"></div><div class="mid" style="top:1600px;font:25px D;opacity:.5" id="ekl">Tijden en cijfers zijn voorbeelden. Kaarten © Kadaster, PDOK. Foto's via Pexels.</div></div>
+<div class="sc" id="fl" style="background:#ffe9bd"></div>
+<script>
+const $=i=>document.getElementById(i),X=$('c').getContext('2d'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),
+p=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?4*x**3:1-(2-2*x)**3/2,rnd=i=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)};
+const toon=(id,v)=>$(id).style.display=v?'block':'none';
+const punch=t=>1+.10*Math.exp(-t*9);                       // korte klap vlak na een wissel
+const hm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const DAT=new URLSearchParams(location.search).get('d')||'Vanaf 7 januari in Google Play';
+// route overgetekend van het scherm "Rondje bos"
+const P=[[476,112],[476,108],[445,108],[445,90],[262,90],[268,98],[262,115],[252,150],[234,148],[196,162],[192,195],[170,196],[160,215],[154,233],[122,240],[118,250],[84,268],[66,300],[66,315],[78,322],[78,380],[105,381],[176,384],[220,388],[272,312],[288,312],[290,291],[332,291],[336,197],[415,193],[415,165],[420,150],[453,148],[477,146],[477,114]];
+let L=[0];for(let i=1;i<P.length;i++)L[i]=L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+const tot=L[L.length-1];
+function op(u){const d=u*tot;let i=1;while(i<P.length-1&&L[i]<d)i++;const k=(d-L[i-1])/(L[i]-L[i-1]||1);return[P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k]}
+function regen(a,t){X.strokeStyle='#cfe0ee';X.lineWidth=2;for(let i=0;i<240;i++){const z=.4+rnd(i)*.9,x=rnd(i+500)*1250-60,y=(rnd(i+900)*2100+t*2600*z)%2100-120;X.globalAlpha=a*z*.42;X.beginPath();X.moveTo(x,y);X.lineTo(x-14*z,y+95*z);X.stroke()}X.globalAlpha=1}
+function stof(t){for(let i=0;i<60;i++){const z=.3+rnd(i+7),y=1920-(rnd(i+33)*1920+t*90*z)%1960;X.globalAlpha=.10+.3*rnd(i+3)*(.5+.5*Math.sin(t*3+i));X.fillStyle='#e6c88c';X.beginPath();X.arc(rnd(i)*1080,y,1+2.4*z,0,7);X.fill()}X.globalAlpha=1}
+function vloer(t,hor){ // perspectiefraster
+  X.lineWidth=2;for(let i=-14;i<=14;i++){X.strokeStyle='#d9b878';X.globalAlpha=.16;X.beginPath();X.moveTo(540+i*34,hor);X.lineTo(540+i*230,1920);X.stroke()}
+  for(let i=0;i<14;i++){const u=((i+t*1.6)%14)/14,y=hor+(1920-hor)*u**2.4;X.globalAlpha=.28*u;X.beginPath();X.moveTo(0,y);X.lineTo(1080,y);X.stroke()}X.globalAlpha=1}
+function gloed(x,y,r,a){const g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(235,200,130,${a})`);g.addColorStop(1,'rgba(235,200,130,0)');X.fillStyle=g;X.fillRect(x-r,y-r,2*r,2*r)}
+const N=97,score=i=>{const m=420+i*5;return i===43?.95:cl(.28+.5*Math.exp(-(((m-635)/90)**2))+.16*Math.exp(-(((m-840)/60)**2))+.05*Math.sin(i*.9)+.04*Math.sin(i*2.3),.1,.84)}; // 07:00-15:00 per 5 min
+function staven(t){ // t vanaf 5.5
+  const op_=out(p(t,0,.7)),scan=io(p(t,.4,2.5)),bi=43,pos=t<2.5?scan*(N-1):N-1+(bi-(N-1))*out(p(t,2.5,2.95));
+  const x0=110,bw=860/N,yb=1290;vloer(t,1240);gloed(x0+pos*bw,yb-260,430,.22);
+  for(let i=0;i<N;i++){const s=score(i),seen=t<2.5?i<=pos:true,best=t>2.75&&(i===43),h=(seen?out(cl((t<2.5?pos-i:9)/5)):0)*s*640*op_+26;
+    const x=x0+i*bw,g=X.createLinearGradient(0,yb-h,0,yb),k=t>2.75&&!best?.32:1;
+    g.addColorStop(0,best?'#fff0c9':s>.7?'#e8c884':'#8d7448');g.addColorStop(1,'#d9b87812');X.globalAlpha=(seen?1:.3)*k;X.fillStyle=g;
+    if(best){X.shadowColor='#f0cc86';X.shadowBlur=70}X.beginPath();X.roundRect(x+(best?-5:1.2),yb-h,best?bw+10:bw-2.4,h,best?8:3);X.fill();X.shadowBlur=0;
+    X.globalAlpha=(seen?.16:.05)*k;X.fillRect(x+1.2,yb+8,bw-2.4,h*.28)}
+  X.globalAlpha=1;const sx=x0+pos*bw+bw/2;X.fillStyle='#fff0c9';X.shadowColor='#f0cc86';X.shadowBlur=40;X.fillRect(sx-2,560,4,yb-560);X.shadowBlur=0;
+  $('ctijd').textContent=t>2.75?'10:35':hm(420+Math.round(pos)*5);$('ctijd').style.transform=`scale(${t>2.75?1+.16*Math.exp(-(t-2.75)*7):1})`;$('ctijd').style.color=t>2.75?'#fff0c9':'#f2eada';
+  $('csc').textContent=t>2.75?'SCORE '+Math.round(93*out(p(t,2.75,3.4))):'WIND · REGEN · LICHT';
+  $('clab').textContent=t>2.75?'GEVONDEN':'KADANS REKENT';$('ckop').textContent=t>2.75?'Jouw moment.':'Per 5 minuten.'}
+function route(t){ // t vanaf 12.5
+  vloer(t,1200);const u=io(p(t,.15,2.5)),a=-.18+.22*t/3,c=Math.cos(a),s=Math.sin(a),
+  pr=([x,y])=>{x-=272;y-=240;const X1=x*c-y*s,Y1=x*s+y*c,z=1/(1-Y1*.0011);return[540+X1*2.05*z,900+Y1*1.45*z]};
+  gloed(540,900,620,.10);X.lineJoin=X.lineCap='round';
+  const lijn=(v,w,col,al,b,dy=0)=>{X.beginPath();let q=pr(op(0));X.moveTo(q[0],q[1]+dy);const n=Math.ceil(400*v);for(let i=1;i<=n;i++){q=pr(op(v*i/n));X.lineTo(q[0],q[1]+dy)}X.lineWidth=w;X.strokeStyle=col;X.globalAlpha=al;X.shadowColor='#f0c878';X.shadowBlur=b;X.stroke();X.shadowBlur=0;X.globalAlpha=1};
+  lijn(1,5,'#d9b878',.22,0);if(u>0){lijn(u,16,'#000',.4,0,34);lijn(u,17,'#c99a4c',1,60);lijn(u,7,'#fff0c9',1,14)}
+  const k=pr(op(u));gloed(k[0],k[1],150,.75);X.fillStyle='#fff';X.beginPath();X.arc(...k,17,0,7);X.fill();
+  const golf=(t*2%1);X.strokeStyle='#fff0c9';X.lineWidth=4;X.globalAlpha=1-golf;X.beginPath();X.arc(...k,20+golf*75,0,7);X.stroke();X.globalAlpha=1;
+  $('km').textContent=(8.39*u).toFixed(2).replace('.',',')}
+const S4=[['opnemen','Loop.'],['run','Kijk terug.'],['coach','Vraag het.'],['badges','Ga door.']];
+window.seek=t=>{
+  X.clearRect(0,0,1080,1920);const a=t<1.5,b=t>=1.5&&t<4,z=t>=4&&t<5.5,c=t>=5.5&&t<9.5,v=t>=9.5&&t<12.5,r=t>=12.5&&t<15.5,f=t>=15.5&&t<18.5,e=t>=18.5;
+  toon('A',a);toon('B',b);toon('K',a||b);toon('Z',z);toon('C',c);toon('V',v);toon('R',r);toon('F',f);toon('E',e);
+  if(a){$('A').firstChild.style.transform=`scale(${1.04+t*.05})`;$('A').firstChild.style.filter='brightness(.62) saturate(.55) contrast(1.1)';regen(1,t);$('klok').textContent=(t*2%1<.5||t<.5)?'07:12':'07 12';$('weer').textContent='Regen.';$('weer').style.color='#a9c2d6';$('klok').style.transform='none'}
+  if(b){const u=t-1.5;$('B').firstChild.style.transform=`scale(${(1.16-u*.03)*punch(u)})`;$('B').firstChild.style.filter=`brightness(${.8}) sepia(.22)`;if(u<.5)regen(1-u*2,1.5+u*.3);
+    $('klok').textContent=hm(432+28*out(p(u,0,.55)));$('klok').style.transform=`scale(${1+.12*Math.exp(-Math.max(0,u-.5)*8)*(u>.5)})`;$('weer').textContent=u>.5?'Droog.':'';$('weer').style.color='#d9b878';stof(t)}
+  if(z){const u=t-4;stof(t);gloed(540,960,700,.10);$('z1').style.transform=`translateY(${60*(1-out(p(u,0,.35)))}px)`;$('z1').style.opacity=p(u,0,.12);$('z2').style.transform=`scale(${1+.5*(1-out(p(u,.5,.8)))})`;$('z2').style.opacity=p(u,.5,.6)}
+  if(c){stof(t);staven(t-5.5)}
+  if(v){const u=t-9.5;stof(t);vloer(t,1300);gloed(540,1050,760,.16);const i=out(p(u,0,.8));$('kaart').style.transform=`translateZ(${-900*(1-i)}px) rotateY(${-52*(1-i)-9+u*6}deg) rotateX(${22*(1-i)+5-u*2}deg)`;$('kaart').style.opacity=p(u,0,.2);$('gl').style.transform=`translateX(${-90+180*p(u,.7,1.7)}%)`;$('vkop').textContent=u<1.5?'Ga om 10:35.':'En je ziet waarom.';$('vkop').style.fontSize=u<1.5?'132px':'100px';$('vkop').style.transform=`scale(${punch(u%1.5)})`}
+  if(r){stof(t);route(t-12.5)}
+  if(f){const u=t-15.5,i=Math.min(3,Math.floor(u/.75)),q=u-i*.75,k=i%2?1:-1;stof(t);vloer(t,1300);gloed(540,1050,760,.16);$('tel').style.backgroundImage=`url(${S4[i][0]}.png)`;$('fkop').textContent=S4[i][1];$('fkop').style.transform=`scale(${punch(q)})`;const o=out(p(q,0,.4));$('tel').style.transform=`translateX(${k*500*(1-o)}px) rotateY(${k*(48*(1-o)+13-q*10)}deg) rotateX(4deg)`;$('gl2').style.transform=`translateX(${-90+180*p(q,.15,.75)}%)`}
+  if(e){const u=t-18.5;gloed(540,760,800,.26*out(p(u,0,.8)));stof(t);$('elogo').style.transform=`scale(${(.8+.2*out(p(u,0,.6)))*(1+u*.008)})`;$('elogo').style.opacity=p(u,0,.15);$('elogo').firstChild.style.filter='drop-shadow(0 0 60px #d9b87888)';for(const[i,x]of[['ewoord',.25],['eslo',.75],['edat',1.25],['ekl',1.25]]){const w=out(p(u,x,x+.5));$(i).style.opacity=w*(i=='ekl'?.55:1);$(i).style.transform=`translateY(${40*(1-w)}px)`}$('edat').textContent=DAT}
+  let w=0;for(const[k,h]of[[1.5,.9],[5.5,.35],[8.25,.55],[9.5,.4],[12.5,.35],[15.5,.5],[18.5,.9]])if(t>=k&&t<k+.2)w=Math.max(w,h*(1-(t-k)/.2)**2);toon('fl',w>0);$('fl').style.opacity=w};
+window.klaar=Promise.all([document.fonts.load('10px S'),document.fonts.load('10px D'),document.fonts.load('10px M'),...['opnemen','run','coach','badges','kaart'].map(n=>{const i=new Image;i.src=n+'.png';return i.decode()}),...['regen','droog'].map(n=>{const i=new Image;i.src=n+'.jpg';return i.decode()})]);
+</script>
