@@ -26,7 +26,7 @@ Eigen regels van Kadans gaan voor: `docs/instagram-stijl.md`.
 - Akkoord Sem op de nieuwe beelden, daarna pas iets vervangen of plaatsen.
 
 ## Planning vervangen (Sem akkoord 24-12): 3 per avond, oudste AI-bericht eerst
-Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). Verwijderen kan niet via de koppeling (24-12 getest: Instagram-API geeft "Unsupported delete request"): Sem doet dat met de hand.
+Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: Sem heeft zelf de AI-berichten gearchiveerd die weg moesten; de rest (o.a. #2, #3, #13) blijft staan. Bij de volgende posts hoeft niets meer verwijderd te worden.** Verwijderen kan niet via de koppeling (24-12 getest: Instagram-API geeft "Unsupported delete request"): Sem doet dat met de hand.
 
 | Nr | Wanneer | Nieuw | Verwijder (oud AI-bericht) | Status |
 |---|---|---|---|---|
