@@ -391,7 +391,7 @@ body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org
 <main id="top">
 <section class="hero">
   <div class="hero-main">
-    <span class="launch"><i aria-hidden="true"></i>Google Play · 1 december<b id="aftel"></b></span>
+    <span class="launch"><i aria-hidden="true"></i>Google Play · 7 januari<b id="aftel"></b></span>
     <h1>Loop op het beste moment.</h1>
     <p class="lede">Kadans rekent per 5 minuten uit wanneer jij moet vertrekken: het weer, de wind op je route, de buien en je eigen runs.</p>
     <form class="wl" name="wachtlijst-boven" novalidate>
@@ -513,9 +513,9 @@ body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org
     <a class="feature reveal" href="#wachtlijst">
       <div class="pic" aria-hidden="true"><span class="big">1.12</span></div>
       <div class="body">
-        <div class="meta"><span class="tag">Lancering</span><span class="date">1 december 2026</span></div>
+        <div class="meta"><span class="tag">Lancering</span><span class="date">7 januari 2027</span></div>
         <h3>Kadans komt naar Google Play</h3>
-        <p>Op 1 december gaat Kadans live voor Android. Wie op de wachtlijst staat, hoort het als eerste en kan al eerder meetesten.</p>
+        <p>Op 7 januari gaat Kadans live voor Android. Wie op de wachtlijst staat, hoort het als eerste en kan al eerder meetesten.</p>
         <div class="end"><span class="label">Op de wachtlijst</span><span class="arrow-btn"><svg><use href="#pijl"/></svg></span></div>
       </div>
     </a>
@@ -671,10 +671,10 @@ body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
   els.forEach(function (e) { io.observe(e); });
 })();
-// Aftellen naar de lancering (1 december 2026); daarna verdwijnt de teller.
+// Aftellen naar de lancering (7 januari 2027); daarna verdwijnt de teller.
 (function () {
   var el = document.getElementById('aftel'); if (!el) return;
-  var d = Math.ceil((new Date(2026, 11, 1) - new Date()) / 864e5);
+  var d = Math.ceil((new Date(2027, 0, 7) - new Date()) / 864e5);
   if (d > 1) el.textContent = '· nog ' + d + ' dagen'; else if (d === 1) el.textContent = '· morgen';
 })();
 // Probeer het: voorbeelddag 10:00–20:00 per 5 minuten. De cijfers zijn een voorbeeld (zelfde dag als het Vandaag-scherm).
