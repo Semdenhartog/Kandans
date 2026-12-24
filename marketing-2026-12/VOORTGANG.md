@@ -45,7 +45,7 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 
 ## Verhalen
 - `verhalen/01_nu-of-straks.jpg`: voorstel (24-12), foto Pexels 4436296, kaart uit `site/app/vandaag.jpg`. Maken: `tools/insta/verhaal.py`.
-- 24-12: Sem akkoord op verhaal 1; geplande taak plaatst het op 25-12 om 19:00.
+- 24-12: verhaal 1 geplaatst (media-id 17962701615270519), op verzoek van Sem meteen in plaats van 25-12.
 
 ## Makers benaderen
 - 24-12: Sem akkoord met de berichttekst in `app.json`: jaar gratis Premium, €1 per betaalde maand per volger, samen €20 bij een vol jaar (bonus €8), 7 januari noemen, eerste week 10 per dag. Nog niemand benaderd.
