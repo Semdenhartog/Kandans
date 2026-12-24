@@ -26,13 +26,13 @@ Eigen regels van Kadans gaan voor: `docs/instagram-stijl.md`.
 - Akkoord Sem op de nieuwe beelden, daarna pas iets vervangen of plaatsen.
 
 ## Planning vervangen (Sem akkoord 24-12): 3 per avond, oudste AI-bericht eerst
-Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). Verwijderen kan niet via de koppeling: Sem doet dat met de hand.
+Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). Verwijderen kan niet via de koppeling (24-12 getest: Instagram-API geeft "Unsupported delete request"): Sem doet dat met de hand.
 
 | Nr | Wanneer | Nieuw | Verwijder (oud AI-bericht) | Status |
 |---|---|---|---|---|
 | 1 | 24-12 17:30 | Eerst de wind tegen. | #20 Running, defined (30-10) | geplaatst 17:31 ([link](https://www.instagram.com/p/DhVoveooWqW/)), oud #20 wissen |
 | 2 | 24-12 18:00 | Windstil. Droog. | #13 Om 7:10 droog, windstil (26-11) | geplaatst 18:01 ([link](https://www.instagram.com/p/DhVsM8dIWl6/)), oud #13 wissen |
-| 3 | 24-12 18:30 | De straat is nog nat. | #12 Drijfnat (27-11) | gepland |
+| 3 | 24-12 18:30 | De straat is nog nat. | #12 Drijfnat (27-11) | geplaatst 18:30 ([link](https://www.instagram.com/p/DhVvmYAobxH/)), oud #12 wissen |
 | 4 | 25-12 17:30 | Nog even schuilen? | #11 Regen? Kadans weet wanneer (27-11) | gepland |
 | 5 | 25-12 18:00 | Samen lopen? | #9 Zaterdag: droog en windstil (28-11) | gepland |
 | 6 | 25-12 18:30 | Nog licht genoeg? | #7 Droog vertrekken? (28-11) | gepland |
