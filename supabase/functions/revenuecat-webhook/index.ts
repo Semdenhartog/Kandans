@@ -11,7 +11,7 @@
 // Premium = recht kadans_pro (monthly, yearly, lifetime). Logica: ../_shared/revenuecat.ts
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { decide, type Existing } from "../_shared/revenuecat.ts";
+import { decide, type Existing, paymentFor } from "../_shared/revenuecat.ts";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
 
@@ -55,6 +55,24 @@ Deno.serve(async (req) => {
   const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY") || env("SUPABASE_SECRET_KEY"), {
     auth: { autoRefreshToken: false, persistSession: false },
   });
+
+  // Betalingen tellen voor de vergoeding van makers (0046). Herhaalde meldingen tellen één keer;
+  // een late betaalmelding mag een terugbetaling niet terugdraaien.
+  const payment = paymentFor(e);
+  if (payment) {
+    const save = (user_id: string | null) =>
+      db.from("subscription_payments").upsert(
+        { ...payment, user_id },
+        { onConflict: "transaction_id", ignoreDuplicates: !payment.refunded && e.type !== "REFUND_REVERSED" },
+      );
+    let { error: payError } = await save(userId);
+    // Account verwijderd: de betaling of terugbetaling zelf blijft meetellen, zonder gebruiker.
+    if (payError?.code === "23503") ({ error: payError } = await save(null));
+    if (payError) {
+      console.error("subscription_payments upsert failed", payError.message);
+      return ok({ error: "db" }, 500);
+    }
+  }
 
   const { data: existing } = await db.from("subscriptions")
     .select("plan,status,current_period_end")

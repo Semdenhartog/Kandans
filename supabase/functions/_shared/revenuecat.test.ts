@@ -1,6 +1,6 @@
 // node --experimental-strip-types supabase/functions/_shared/revenuecat.test.ts
 import assert from "node:assert/strict";
-import { decide, LIFETIME_END, planFor } from "./revenuecat.ts";
+import { decide, LIFETIME_END, planFor, paymentFor } from "./revenuecat.ts";
 
 const now = new Date("2026-11-01T12:00:00Z");
 const later = Date.parse("2026-12-01T12:00:00Z");
@@ -44,5 +44,21 @@ assert.equal(d.kind === "upsert" && d.status, "active");
 
 // Onbekend event
 assert.equal(decide({ type: "SUBSCRIBER_ALIAS", entitlement_ids: ["kadans_pro"] }, null, now).kind, "ignore");
+
+// Betalingen voor makers
+const pay = { type: "RENEWAL", product_id: "monthly", entitlement_ids: ["kadans_pro"], transaction_id: "GPA.1..0",
+  original_transaction_id: "GPA.1", purchased_at_ms: earlier, price: 5, period_type: "NORMAL", environment: "PRODUCTION" };
+assert.equal(paymentFor(pay)?.plan, "monthly");
+assert.equal(paymentFor(pay)?.refunded, false);
+assert.equal(paymentFor({ ...pay, product_id: "yearly" })?.plan, "yearly");
+assert.equal(paymentFor({ ...pay, period_type: "TRIAL", price: 0 }), null);
+assert.equal(paymentFor({ ...pay, price: 0 }), null);
+assert.equal(paymentFor({ ...pay, environment: "SANDBOX" }), null);
+assert.equal(paymentFor({ ...pay, product_id: "lifetime" }), null);
+assert.equal(paymentFor({ ...pay, type: "EXPIRATION" }), null);
+assert.equal(paymentFor({ ...pay, type: "CANCELLATION", cancel_reason: "UNSUBSCRIBE" }), null);
+assert.equal(paymentFor({ ...pay, type: "CANCELLATION", cancel_reason: "CUSTOMER_SUPPORT", price: -5 })?.refunded, true);
+assert.equal(paymentFor({ ...pay, type: "REFUND_REVERSED" })?.refunded, false);
+assert.equal(paymentFor({ ...pay, entitlement_ids: ["luxe"] }), null);
 
 console.log("revenuecat: alle tests geslaagd");

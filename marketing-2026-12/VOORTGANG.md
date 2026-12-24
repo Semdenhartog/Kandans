@@ -51,4 +51,4 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 - 24-12: Sem akkoord met de berichttekst in `app.json`: jaar gratis Premium, €1 per betaalde maand per volger, samen €20 bij een vol jaar (bonus €8), 7 januari noemen, eerste week 10 per dag. Nog niemand benaderd.
 - Gebruik `tools/insta/dm.py` uit deze repo (niet die van de skill: die weigert "7 januari").
 - Lijsten met namen staan in `.gitignore`: de repo is openbaar.
-- Eerst nodig: Premium te koop, codes via `create_promo` (0032) getest, korte video, tellen van betaalde maanden per code.
+- Eerst nodig: Premium te koop, een makercode getest in de app, korte video. Tellen per code is gebouwd (0046). Zie `PLANNING.md`.

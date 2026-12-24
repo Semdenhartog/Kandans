@@ -17,6 +17,12 @@ export interface RcEvent {
   entitlement_ids?: string[] | null;
   expiration_at_ms?: number | null;
   period_type?: string | null;
+  transaction_id?: string | null;
+  original_transaction_id?: string | null;
+  purchased_at_ms?: number | null;
+  price?: number | null;
+  environment?: string | null;
+  cancel_reason?: string | null;
 }
 
 export interface Existing {
@@ -91,4 +97,36 @@ export function decide(e: RcEvent, existing: Existing | null, now = new Date()):
       return { kind: "ignore", reason: e.type };
   }
   return { kind: "upsert", plan, status, periodEnd };
+}
+
+export interface Payment {
+  transaction_id: string;
+  original_transaction_id: string;
+  plan: "monthly" | "yearly";
+  paid_at: string;
+  refunded: boolean;
+}
+
+/**
+ * Echte betaling (of terugbetaling) voor het tellen per makercode; anders null.
+ * Proefperiodes, testaankopen, gratis toekenningen en levenslang tellen niet mee.
+ */
+export function paymentFor(e: RcEvent): Payment | null {
+  if (!isPremiumEvent(e) || e.environment === "SANDBOX") return null;
+  const plan = planFor(String(e.product_id ?? ""));
+  if (plan === "lifetime" || !e.transaction_id || !e.purchased_at_ms) return null;
+
+  const refund = e.type === "CANCELLATION" && e.cancel_reason === "CUSTOMER_SUPPORT";
+  const paid = e.type === "INITIAL_PURCHASE" || e.type === "RENEWAL" || e.type === "REFUND_REVERSED";
+  if (!refund && !paid) return null;
+  if (e.period_type === "TRIAL" || e.period_type === "PROMOTIONAL") return null;
+  if ((e.type === "INITIAL_PURCHASE" || e.type === "RENEWAL") && !(Number(e.price) > 0)) return null;
+
+  return {
+    transaction_id: e.transaction_id,
+    original_transaction_id: e.original_transaction_id || e.transaction_id,
+    plan,
+    paid_at: new Date(e.purchased_at_ms).toISOString(),
+    refunded: refund,
+  };
 }
