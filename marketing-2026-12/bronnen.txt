@@ -37,3 +37,7 @@ video/kadans_1440.mp4 (papier en inkt; loper als uitknipsel vermenigvuldigd):
 https://www.pexels.com/video/8381081/  man kijkt op telefoon
 https://www.pexels.com/video/32740423/  loper van opzij
 Weer: NOAA ISD, station 062600 (KNMI De Bilt), 6 november 2022, doorgerekend met de regels uit start_time_scoring.dart (tools/insta/loper/dag.py)
+
+video/kadans_zelfde_rondje.mp4 (alle beelden Pexels):
+loopster: https://www.pexels.com/video/5310966/ 5310963 5310962 5310971 5310961 5310970 5310969 5310959 (cottonbro studio)
+avondlucht https://www.pexels.com/video/12259469/  regen https://www.pexels.com/video/2491284/  wolken https://www.pexels.com/video/33541662/

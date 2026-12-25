@@ -56,3 +56,4 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 - 24-12: tweede film in futuristische stijl klaar: `video/kadans_tech.mp4` (20 s, alles code, maker `tools/insta/tech/`). Nog niet ingepland, wacht op Sem.
 - 25-12: versie 2 klaar: `video/kadans_tech2.mp4` (27 s, 1.440 minuten, echte loopbeelden van Pexels, zie `bronnen.txt`; maker `tools/insta/tech/render2.sh`). Vervangt versie 1. Nog niet ingepland, wacht op Sem.
 - 25-12: versie 3 klaar, heel andere stijl: `video/kadans_1440.mp4` (27,6 s, papier en inkt, echte weerdag 6-11-2022, geluid = voetstappen/regen/wind; maker `tools/insta/loper/`). Vervangt versie 2. Nog niet ingepland, wacht op Sem.
+- 25-12: versie 3 afgekeurd door Sem (veel lopers, getekende wind/regen). Versie 4: `video/kadans_zelfde_rondje.mp4` (26,4 s, alleen echte beelden, dag spoelt terug van 17:10 naar 10:35; maker `tools/insta/terug/`). Nog niet ingepland, wacht op Sem.
