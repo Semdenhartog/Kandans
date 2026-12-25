@@ -28,8 +28,6 @@ class AuthScaffold extends StatelessWidget {
       body: Stack(children: [
         Positioned.fill(child: RwAura(beeld: 'mist_heuvels')),
         Positioned.fill(child: DrawnRoute(top: true)),
-        // Taal kiezen, meteen op het beginscherm.
-        const SafeArea(child: Align(alignment: Alignment.topRight, child: Padding(padding: EdgeInsets.all(8), child: LanguageButton()))),
         SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -71,6 +69,8 @@ class AuthScaffold extends StatelessWidget {
           ),
         ),
       ),
+        // Taal kiezen, meteen op het beginscherm. Bovenop de scrollende inhoud, anders vangt die de tik af.
+        const SafeArea(child: Align(alignment: Alignment.topRight, child: Padding(padding: EdgeInsets.all(8), child: LanguageButton()))),
       ]),
     );
   }

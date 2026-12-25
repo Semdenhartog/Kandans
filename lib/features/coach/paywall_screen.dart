@@ -126,7 +126,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           const SizedBox(height: 22),
           const _GoldRule(),
           const SizedBox(height: 10),
-          const _Benefit(icon: Icons.chat_bubble_outline, text: 'Onbeperkt vragen aan je coach (max. 30 per dag)'),
+          const _Benefit(icon: Icons.chat_bubble_outline, text: 'Elke dag tot 30 vragen aan je coach'),
           const _Benefit(icon: Icons.calendar_month_outlined, text: 'Trainingsweken op maat van je doel'),
           const _Benefit(icon: Icons.flag_outlined, text: 'Wedstrijdplan: tempo, kleding en drinken'),
           const _Benefit(icon: Icons.insights_outlined, text: 'Na elke run een persoonlijke analyse'),

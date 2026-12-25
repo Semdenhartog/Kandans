@@ -51,9 +51,10 @@ class _HoursCardState extends State<HoursCard> {
             showSelectedIcon: false,
             style: const ButtonStyle(visualDensity: VisualDensity.compact),
             segments: [
-              ButtonSegment(value: HourMetric.score, label: Text(tr('Score'))),
-              ButtonSegment(value: HourMetric.temp, label: Text(tr('Temperatuur'))),
-              ButtonSegment(value: HourMetric.rain, label: Text(tr('Regen'))),
+              // FittedBox: 'Temperatuur' brak op smalle telefoons af als 'Temperatuu/r'.
+              ButtonSegment(value: HourMetric.score, label: FittedBox(fit: BoxFit.scaleDown, child: Text(tr('Score'), maxLines: 1))),
+              ButtonSegment(value: HourMetric.temp, label: FittedBox(fit: BoxFit.scaleDown, child: Text(tr('Temperatuur'), maxLines: 1))),
+              ButtonSegment(value: HourMetric.rain, label: FittedBox(fit: BoxFit.scaleDown, child: Text(tr('Regen'), maxLines: 1))),
             ],
             selected: {_metric},
             onSelectionChanged: (v) => setState(() => _metric = v.first),
