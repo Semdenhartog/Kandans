@@ -100,7 +100,7 @@ class WeekRow extends ConsumerWidget {
                     Text(dayLabel(p.date).toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis,
                         style: SectionLabel.style(color: soft).copyWith(fontSize: 11)),
                     Spacer(),
-                    Text(t == null ? (p.distanceMeters == null ? '–' : Fmt.km(p.distanceMeters!)) : Fmt.time(t),
+                    Text(t == null ? (p.distanceMeters == null ? (RegExp(r'\d.*').stringMatch(p.title) ?? p.kind.label) : Fmt.km(p.distanceMeters!)) : Fmt.time(t),
                         maxLines: 1,
                         style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w700, color: fg)),
                     Spacer(),
@@ -116,4 +116,3 @@ class WeekRow extends ConsumerWidget {
   }
 }
 
-/// "vraag Cloudy → tik hier" in handschrift, met een getekende pijl naar Wolkje. Het hele vlak gaat naar de coach.

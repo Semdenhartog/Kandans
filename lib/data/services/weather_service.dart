@@ -184,7 +184,7 @@ class WeatherService {
         windDirection: val('wind_direction_10m', i),
         windGusts: val('wind_gusts_10m', i),
         uvIndex: val('uv_index', i),
-        weatherCode: val('weather_code', i)?.round(),
+        weatherCode: calmWeatherCode(val('weather_code', i)?.round(), rain, val('precipitation_probability', i)),
         isDay: (val('is_day', i) ?? 1) >= 1,
       ));
     }
@@ -193,6 +193,15 @@ class WeatherService {
 }
 
 final weatherServiceProvider = Provider<WeatherService>((ref) => WeatherService());
+
+/// Het model geeft al 'motregen' bij 0,1 mm, ook als de regenkans 0% is. Dan stond er "Motregen" naast "Zeker droog".
+/// Onder de grens waarop Kadans iets nat noemt (0,2 mm, zie `wetMm`) en bij een lage kans tonen we bewolkt.
+/// Alleen gewone (mot)regen: ijzel, sneeuw en onweer blijven altijd staan.
+int? calmWeatherCode(int? code, double? mm, double? chance) {
+  const light = {51, 53, 55, 61, 80};
+  if (!light.contains(code) || mm == null || chance == null) return code;
+  return mm < 0.2 && chance < 20 ? 3 : code;
+}
 
 /// Omschrijving van een WMO-weercode.
 String weatherLabel(int? code) {

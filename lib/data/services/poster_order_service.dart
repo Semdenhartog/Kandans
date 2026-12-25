@@ -148,7 +148,7 @@ class PosterOrderService {
   }
 
   Future<List<PosterProduct>> products() async {
-    final rows = await _db.from('poster_products').select().eq('active', true).order('sort');
+    final rows = await _db.from('poster_products').select().eq('active', true).order('sort', ascending: true);
     return [for (final r in rows) PosterProduct.fromJson(r)];
   }
 

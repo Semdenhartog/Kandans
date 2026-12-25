@@ -27,7 +27,7 @@ class AuthScaffold extends StatelessWidget {
     return Scaffold(
       body: Stack(children: [
         Positioned.fill(child: RwAura(beeld: 'mist_heuvels')),
-        Positioned.fill(child: DrawnRoute(top: true)),
+        const Positioned.fill(child: Opacity(opacity: 0.35, child: DrawnRoute(top: true))),
         SafeArea(
         child: Center(
           child: SingleChildScrollView(

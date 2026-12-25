@@ -155,10 +155,10 @@ class RunWiseRepository {
 
   Future<List<PlanSession>> planSessions() async {
     final rows = await _rows('plan', () async {
-      final r = await _db.from('plan_sessions').select().order('session_date');
+      final r = await _db.from('plan_sessions').select().order('session_date', ascending: true);
       return List<Map<String, dynamic>>.from(r);
     });
-    return [for (final r in rows) PlanSession.fromRow(r)].whereType<PlanSession>().toList();
+    return [for (final r in rows) PlanSession.fromRow(r)].whereType<PlanSession>().toList()..sort((a, b) => a.date.compareTo(b.date));
   }
 
   /// Vervangt het hele schema.
@@ -284,7 +284,7 @@ class RunWiseRepository {
 
   Future<List<Shoe>> shoes() async {
     final uid = _uid;
-    final rows = await _rows('shoes', () => _db.from('shoes').select().eq('user_id', uid).order('created_at'));
+    final rows = await _rows('shoes', () => _db.from('shoes').select().eq('user_id', uid).order('created_at', ascending: false));
     return rows.map(Shoe.fromJson).toList();
   }
 
@@ -330,7 +330,7 @@ class RunWiseRepository {
     // Eerste rij = de route, de rest = punten per kilometer (zo in één keer te bewaren).
     final rows = await _rows('route_$id', () async {
       final row = await _db.from('routes').select().eq('id', id).single();
-      final pts = await _db.from('route_points').select().eq('route_id', id).order('sequence_index');
+      final pts = await _db.from('route_points').select().eq('route_id', id).order('sequence_index', ascending: true);
       return [row, ...pts];
     });
     return RunRoute.fromJson(rows.first).copyWith(points: rows.skip(1).map(RoutePoint.fromJson).toList());
@@ -408,7 +408,7 @@ class RunWiseRepository {
         .from('race_events')
         .select()
         .eq('user_id', _uid)
-        .order('race_date');
+        .order('race_date', ascending: true);
     return rows.map(RaceEvent.fromJson).toList();
   }
 

@@ -243,7 +243,7 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
                 style: TextStyle(fontSize: 17),
                 onChanged: (v) => setState(() => _query = v),
               )
-            : Text(tr('Logboek')),
+            : FittedBox(fit: BoxFit.scaleDown, child: Text(tr('Logboek'))),
         actions: [
           IconButton(
             tooltip: _searching ? 'Zoeken sluiten' : 'Zoeken',
@@ -263,17 +263,14 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
             ),
             onPressed: _openFilter,
           ),
-          IconButton(
-            tooltip: tr('Doelen, badges en records'),
-            icon: Icon(Icons.emoji_events_outlined),
-            onPressed: () => openGoals(context),
-          ),
           PopupMenuButton<String>(
             tooltip: tr('Meer'),
             onSelected: (v) {
               switch (v) {
                 case 'coach':
                   context.go('/coach');
+                case 'goals':
+                  openGoals(context);
                 case 'form':
                   openFitness(context);
                 case 'records':
@@ -311,6 +308,7 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
               return [
               PopupMenuItem(value: 'coach', child: ListTile(leading: Icon(Icons.auto_awesome_outlined), title: Text(tr('Vraag de coach')))),
               PopupMenuDivider(),
+              PopupMenuItem(value: 'goals', child: ListTile(leading: Icon(Icons.emoji_events_outlined), title: Text(tr('Doelen, badges en records')))),
               if (n >= 5) PopupMenuItem(value: 'form', child: ListTile(leading: Icon(Icons.monitor_heart_outlined), title: Text(tr('Vorm')))),
               if (n >= 5) PopupMenuItem(value: 'records', child: ListTile(leading: Icon(Icons.timer_outlined), title: Text(tr('Mijn records')))),
               PopupMenuItem(value: 'shoes', child: ListTile(leading: Icon(Icons.directions_run), title: Text(tr('Mijn schoenen')))),
@@ -770,7 +768,7 @@ class _OverviewState extends ConsumerState<_Overview> {
                                     end: Alignment.bottomCenter,
                                     colors: i == totals.length - 1
                                         ? [RwColors.accentLight, RwColors.accent, RwColors.accentDeep]
-                                        : [RwColors.border, RwColors.bar],
+                                        : [RwColors.accent.withValues(alpha: 0.55), RwColors.accent.withValues(alpha: 0.35)],
                                   ),
                                   boxShadow: i == totals.length - 1 && w.km > 0
                                       ? [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 10, spreadRadius: -2)]

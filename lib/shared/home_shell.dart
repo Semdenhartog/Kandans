@@ -168,15 +168,16 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   @override
   Widget build(BuildContext context) {
     final shell = widget.shell;
-    return Scaffold(
-      // Aura achter de tabbladen; de tabbladen zelf zijn doorzichtig.
-      body: Stack(children: [Positioned.fill(child: RwAura()), _TabFade(index: shell.currentIndex, child: shell)]),
+    // Aura achter het hele scherm, ook achter de zwevende balk: anders is het daar zwart.
+    return Stack(children: [const Positioned.fill(child: RwAura()), Scaffold(
+      backgroundColor: Colors.transparent,
+      body: _TabFade(index: shell.currentIndex, child: shell),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const _OfflineBanner(),
           const PendingRunsBanner(),
-          // Zwevende glasbalk (iOS 26-stijl, zie glass_nav_bar.dart).
+          // Zwevende donkere balk met goud (zie glass_nav_bar.dart).
           GlassNavBar(
             // Ik en Coach zitten niet in de balk: dan staat de "selectie" op de Lopen-knop, die geen markering toont.
             selectedIndex: homeSlotForBranch(shell.currentIndex),
@@ -192,7 +193,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
           ),
         ],
       ),
-    );
+    )]);
   }
 }
 
@@ -270,14 +271,14 @@ class _RunButton extends ConsumerWidget {
             elevation: 3,
             color: Colors.transparent,
             child: Ink(
-              width: 58,
-              height: 58,
+              width: 52,
+              height: 52,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [RwColors.accentLight, RwColors.accent, RwColors.accentDeep],
+                  colors: [Color.lerp(navGold, Colors.white, 0.35)!, navGold],
                 ),
               ),
               child: InkWell(
@@ -287,7 +288,7 @@ class _RunButton extends ConsumerWidget {
                   openRecorder(context);
                 },
                 onLongPress: () => showQuickStart(context, ref),
-                child: Icon(Icons.play_arrow_rounded, size: 34, color: RwColors.accentDark),
+                child: const Icon(Icons.play_arrow_rounded, size: 32, color: navInk),
               ),
             ),
           ),

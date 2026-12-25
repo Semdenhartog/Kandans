@@ -10,8 +10,9 @@ Future<void> showLanguagePicker(BuildContext context) async {
   final picked = await showModalBottomSheet<AppLanguage>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
     builder: (ctx) => SafeArea(
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
           child: Text(tr('Taal'), style: RwText.title.copyWith(fontSize: 20)),
@@ -24,7 +25,7 @@ Future<void> showLanguagePicker(BuildContext context) async {
             subtitle: l == AppLanguage.nl ? null : Text(_beta[l]!, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
             onTap: () => Navigator.pop(ctx, l),
           ),
-      ]),
+      ])),
     ),
   );
   if (picked == null || picked == current) return;

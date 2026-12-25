@@ -90,7 +90,7 @@ class TodayScene extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(18, 10, 6, 18 + overlap),
+            padding: EdgeInsets.fromLTRB(18, 10, 6, (peek == null ? 18 : 58) + overlap),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                 Expanded(child: Text(subLine.toUpperCase(), maxLines: 2, style: SectionLabel.style(color: white.withValues(alpha: 0.8)).copyWith(fontSize: 10.5))),

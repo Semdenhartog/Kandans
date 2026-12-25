@@ -166,24 +166,26 @@ class _MemberCardState extends State<MemberCard> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 8),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          // Krimpt mee bij grote getallen (2465 km) of grote letters, in plaats van uit de kaart te lopen.
-                          Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: _Fig(label: 'KM', value: '${w.km.round()}', ink: ink, soft: soft))),
-                          SizedBox(width: width * 0.05),
-                          Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: _Fig(label: 'RUNS', value: '${w.runs}', ink: ink, soft: soft))),
-                          SizedBox(width: width * 0.05),
-                          Flexible(
-                            child: GestureDetector(
- behavior: HitTestBehavior.opaque,
-                              onTap: w.onBadges,
-                              child: FittedBox(fit: BoxFit.scaleDown, child: _Fig(label: 'BADGES', value: '${w.badges}', ink: ink, soft: soft)),
+                          // Krimpt samen mee bij grote getallen (2465 km) of grote letters: zo blijven de drie even groot en op één lijn.
+                          Expanded(
+                            flex: 3,
+                            child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.bottomLeft,
+                              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                                _Fig(label: 'KM', value: '${w.km.round()}', ink: ink, soft: soft),
+                                SizedBox(width: width * 0.05),
+                                _Fig(label: 'RUNS', value: '${w.runs}', ink: ink, soft: soft),
+                                SizedBox(width: width * 0.05),
+                                GestureDetector(behavior: HitTestBehavior.opaque, onTap: w.onBadges,
+                                    child: _Fig(label: 'BADGES', value: '${w.badges}', ink: ink, soft: soft)),
+                              ]),
                             ),
                           ),
-                          const Spacer(),
-                          Flexible(
+                          SizedBox(width: width * 0.04),
+                          Expanded(
                             flex: 2,
                             child: FittedBox(
                                 fit: BoxFit.scaleDown,

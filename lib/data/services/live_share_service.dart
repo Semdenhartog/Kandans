@@ -265,7 +265,7 @@ class LiveShareService {
     if (_lastCheerCheck != null && now.difference(_lastCheerCheck!).inSeconds < 20) return const [];
     _lastCheerCheck = now;
     try {
-      final rows = await _db.from('live_cheers').select('id, from_name, kind').eq('share_id', s.shareId!).eq('heard', false).order('created_at') as List;
+      final rows = await _db.from('live_cheers').select('id, from_name, kind').eq('share_id', s.shareId!).eq('heard', false).order('created_at', ascending: true) as List;
       if (rows.isEmpty) return const [];
       final ids = [for (final r in rows.cast<Map<String, dynamic>>()) r['id']];
       await _db.from('live_cheers').update({'heard': true}).inFilter('id', ids);
