@@ -1,0 +1,1 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage();await p.goto('file://'+process.argv[2]+'/film.html');await p.evaluate('klaar');console.log(JSON.stringify(await p.evaluate('({T,af:AF,n:LOOP.n})')));await b.close()})()

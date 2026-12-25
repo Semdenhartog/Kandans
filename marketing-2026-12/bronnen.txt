@@ -32,3 +32,8 @@ https://www.pexels.com/video/7884012/  veters strikken en opstaan
 https://www.pexels.com/video/7877146/  loper in een park
 https://www.pexels.com/video/12510395/  hardloopwedstrijd in Nederland (parkeerbord "Cascaderun" in 12510396, zelfde maker)
 https://www.pexels.com/video/7876571/  twee lopers
+
+video/kadans_1440.mp4 (papier en inkt; loper als uitknipsel vermenigvuldigd):
+https://www.pexels.com/video/8381081/  man kijkt op telefoon
+https://www.pexels.com/video/32740423/  loper van opzij
+Weer: NOAA ISD, station 062600 (KNMI De Bilt), 6 november 2022, doorgerekend met de regels uit start_time_scoring.dart (tools/insta/loper/dag.py)
