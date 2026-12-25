@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Kadans tech-film</title>
+<!-- 1080x1920, 20 s, 120 slagen/min. seek(t) tekent elk beeld; scènes in scenes.js, gereedschap in basis.js. Zie render.sh -->
+<style>@font-face{font-family:S;src:url(Saira-ExtraBold.ttf)}@font-face{font-family:M;src:url(DejaVuSansMono.ttf)}*{margin:0}body{background:#04070d;overflow:hidden}</style>
+<canvas id="c" width="1080" height="1920"></canvas><script src="basis.js"></script><script src="scenes.js"></script><script>
+const DAT=new URLSearchParams(location.search).get('d')||'Vanaf 7 januari in Google Play',IMG={};let t0=0;
+const SC=[[0,landschap],[3,ring],[7.5,moment],[9,route],[13,holo],[16,slot]],WIS=[[3,.7],[6.5,.6],[7.5,1],[9,.7],[13,.7],[14,.35],[15,.35],[16,.8],[17.25,.3]];
+window.seek=t=>{t0=t;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.fillStyle=NACHT;X.fillRect(0,0,W,H);let s=SC[0];for(const q of SC)if(t>=q[0]-1e-6)s=q;s[1](t-s[0]);afwerken(document.getElementById('c'),t,WIS)};
+window.klaar=Promise.all([document.fonts.load('10px S'),document.fonts.load('10px M'),...[['k','k_goud.webp'],...['kaart','run','coach'].map(n=>[n,n+'.png'])].map(([n,f])=>{const i=new Image;i.src=f;IMG[n]=i;return i.decode()})]);
+</script>
