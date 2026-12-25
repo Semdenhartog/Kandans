@@ -1,0 +1,60 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Beelden 1 t/m 7-1</title>
+<!-- Posts 1080x1350 en verhalen 1080x1920, één beeld per toon(i). Maken: node tools/insta/week/maak.js (map met deze beelden.html) -->
+<style>
+@font-face{font-family:S;src:url(Saira-ExtraBold.ttf)}@font-face{font-family:D;src:url(DMSans-Medium.ttf)}@font-face{font-family:M;src:url(DejaVuSansMono.ttf)}
+*{box-sizing:border-box;margin:0}body{background:#0e0c0a;color:#f2eada;font-family:D}
+#b{position:relative;width:1080px;overflow:hidden;background:radial-gradient(900px 700px at 70% 20%,#2c2318,#0e0c0a)}
+.f{position:absolute;inset:0;background-size:cover}.v{position:absolute;inset:0;background:linear-gradient(#0e0c0a66,#0e0c0a00 22%,#0e0c0a00 42%,#0e0c0af2)}
+.k{position:absolute;right:80px;width:70px}.t{position:absolute;left:80px;right:80px}
+h1{font:92px/1.05 S;letter-spacing:-1px}.s{font-size:40px;line-height:1.35;color:#d9b878;margin-top:14px}.l{font:26px M;letter-spacing:5px;color:#d9b878}
+.nr{color:#f2eada;text-shadow:0 0 12px #000,0 0 4px #000;position:absolute;left:80px;top:84px}.kz{display:flex;gap:20px;align-items:center;font:52px/1.15 S;padding:28px 34px;margin-top:22px;border-radius:16px;background:#0e0c0acc;border:2px solid #d9b87855}.kz b{color:#d9b878;min-width:64px;font-weight:400}
+svg{position:absolute}
+</style><div id="b"></div><script>
+const P=(foto,pos,kop,sub,x={})=>({h:1350,foto,pos,kop,sub,...x});
+const T=(foto,pos,kop,sub,uit)=>({h:1920,foto,pos,donker:1,kop,sub,uit});
+const L=[
+['01_foto',P('2254135','66% 50%','Eerste rondje van 2027.','Kort telt ook.')],
+['01_verhaal',{...T('41550840','50% 50%','Al gelopen in 2027?','','Stuur je letter'),keuze:[['A','Ja, vanochtend'],['B','Straks nog'],['C','Morgen. Echt.'],['D','Alleen naar de oliebollen']]}],
+['02_kleding_1',P('7869555','45% 50%','Wat trek je aan bij 0, 5 en 10 graden?','Bewaar deze voor morgen',{nr:'1 / 6'})],
+['02_kleding_2',P('7869585','45% 50%','Denk er 10 graden bij.','Je warmt onderweg op. Heb je het bij de voordeur een beetje fris? Dan zit je goed.',{nr:'2 / 6'})],
+['02_kleding_3',P('6455602','20% 50%','Voelt als 0°','Lange tight, lange mouwen, een dun jack en dunne handschoenen.',{nr:'3 / 6'})],
+['02_kleding_4',P('7869583','48% 50%','Voelt als 5°','Lange of driekwart tight en een shirt met lange mouwen. Jack mag thuisblijven.',{nr:'4 / 6'})],
+['02_kleding_5',P('12932334','62% 50%','Voelt als 10°','Korte broek. Korte of lange mouwen, wat jij fijn vindt.',{nr:'5 / 6'})],
+['02_kleding_6',P('4428994','40% 50%','Koukleum? Dat mag.','Vul in hoe snel jij het koud hebt. Kadans past het advies per run aan.',{nr:'6 / 6'})],
+['02_verhaal',T('2888490','50% 50%','Nog 5 dagen.','Dan staat Kadans in Google Play.','Wat wil jij als eerste proberen?')],
+['03_dag_1',P('20318815','50% 50%','Eén dag. Eén rondje. Drie cijfers.','Alleen de vertrektijd is anders.',{nr:'1 / 5'})],
+['03_dag_2',P('35283359','50% 50%','07:00','Droog, maar je ziet geen hand voor ogen.',{nr:'2 / 5',cijfer:81})],
+['03_dag_3',P('347134','35% 50%','10:35','Licht, droog, 12 graden. Dit is hem.',{nr:'3 / 5',cijfer:97})],
+['03_dag_4',P('plas','50% 40%','16:00','Regen en 22 km/u wind. Zelfde schoenen, ander verhaal.',{nr:'4 / 5',cijfer:52})],
+['03_dag_5',P(0,0,'45 punten verschil.','Je hoefde er alleen maar een ander tijdstip voor te kiezen.',{grootk:1,nr:'5 / 5'})],
+['03_verhaal',{...T('7869558','48% 50%','C. 4 graden.','8 graden met 25 km/u wind voelt als 4.<br>Zo rekent het KNMI het ook.','Nog 4 dagen'),lab:'ANTWOORD OP HET RAADSEL'}],
+['04_smoes_1',P('7869566','50% 50%','Smoesjes van lopers, beoordeeld.','We zijn streng, maar eerlijk.',{nr:'1 / 6'})],
+['04_smoes_2',P('regen','45% 50%','“Het regent.”','Geldig. Tot het om 18:40 droog is.',{nr:'2 / 6'})],
+['04_smoes_3',P('7869564','50% 50%','“Het is te koud.”','Afgekeurd. Na tien minuten heb je die muts in je hand.',{nr:'3 / 6'})],
+['04_smoes_4',P('9532148','50% 60%','“Het is al donker.”','Geldig. Tot je een lampje hebt.',{nr:'4 / 6'})],
+['04_smoes_5',P('7869559','62% 50%','“Ik zit net.”','Hier hebben we geen instelling voor.',{nr:'5 / 6'})],
+['04_smoes_6',P('3556660','50% 50%','“Ik ben kapot.”','Goedgekeurd. Rust hoort erbij.',{nr:'6 / 6'})],
+['04_verhaal',T('8471570','50% 50%','Nog 3 dagen.','Welk smoesje is van jou?','Stuur het. Wij beoordelen.')],
+['05_donker_1',P('10352588','50% 50%','Donker na je werk?','4 tips om te bewaren',{nr:'1 / 5'})],
+['05_donker_2',P('4062224','50% 40%','Zorg dat ze jou zien.','Een fel shirt is niet genoeg. Reflectie en een lampje wel.',{nr:'2 / 5'})],
+['05_donker_3',P('7869550','50% 50%','Kies straten met licht.','Liever twee keer langs dezelfde lantaarns dan één keer door het bos.',{nr:'3 / 5'})],
+['05_donker_4',P('34784259','50% 50%','Loop een rondje dat je kent.','Een boomwortel zie je in het donker pas als je hem voelt.',{nr:'4 / 5'})],
+['05_donker_5',P('avond','50% 50%','Of haal het licht nog net.','Begin januari gaat de zon rond kwart voor vijf onder. Kadans rekent het per dag uit.',{nr:'5 / 5'})],
+['05_verhaal',T('36429542','40% 50%','Nog 2 dagen.','Schoenen staan klaar. Nu jij nog.','Waar loop jij je eerste rondje?')],
+['06_foto',P('28202556','50% 50%','Morgen.','Kadans in Google Play.')],
+['06_verhaal',T('8770394','45% 50%','Morgen.','Kadans in Google Play.','Stuur WEER, dan krijg jij de link')],
+['07_foto',P('6455593','50% 50%','Kadans staat live.','Nu in Google Play.')],
+['07_verhaal',T('6455596','55% 50%','Kadans is er.','Weet wanneer je gaat.','')],
+];
+window.namen=L.map(x=>[x[0],x[1].h]);
+window.toon=async i=>{const[,p]=L[i],b=document.getElementById('b'),v=p.h>1500;b.style.height=p.h+'px';
+ b.innerHTML=(p.foto?`<div class="f" style="background-image:url(${p.foto}.jpg);background-position:${p.pos};${p.donker?'filter:brightness(.62)':''}"></div><div class="v"></div>`:'')
+ +(p.grootk?`<img src="k_goud.webp" style="position:absolute;left:330px;top:330px;width:420px">`:`<img class="k" src="k_goud.webp" style="top:${v?285:75}px">`)
+ +(p.cijfer?`<div style="position:absolute;left:80px;bottom:${p.cb||340}px;font:300px/.8 S;color:#d9b878;text-shadow:0 0 60px #000">${p.cijfer}</div>`:'')
+ +(p.nr?`<div class="l nr">${p.nr}</div>`:'')
+ +(v?`<div class="t" style="top:${p.top||(p.keuze?430:620)}px">${p.lab?`<div class="l" style="margin-bottom:20px">${p.lab}</div>`:''}<h1 style="font-size:${p.keuze?104:150}px;text-shadow:0 4px 40px #000">${p.kop}</h1>${p.sub?`<div class="s" style="font-size:46px;text-shadow:0 2px 20px #000">${p.sub}</div>`:''}<div style="margin-top:50px">${(p.keuze||[]).map(k=>`<div class="kz"><b>${k[0]}</b>${k[1]}</div>`).join('')}</div></div><div class="t" style="top:1500px;text-align:center;color:#d9b878;font-size:42px">${p.uit}</div>`
+ :`<div class="t" style="bottom:80px"><h1>${p.kop}</h1><div class="s">${p.sub}</div></div>`);
+ await document.fonts.ready;await Promise.all([...b.querySelectorAll('img')].map(i=>i.decode()));
+ for(const u of[p.foto&&p.foto+'.jpg'])if(u){const m=new Image;m.src=u;await m.decode()}
+ return [...b.querySelectorAll('h1,.s,.kz')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().bottom>(v?1580:1290)).map(e=>e.textContent)};
+</script>

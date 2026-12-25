@@ -1,0 +1,240 @@
+[
+ {
+  "id": "01_foto",
+  "datum": "2027-01-01",
+  "tijd": "17:30",
+  "soort": "foto",
+  "bestanden": [
+   "01_foto.jpg"
+  ],
+  "tekst": "Het eerste rondje van 2027. Twee kilometer telt. Eén ook.\n\nNiemand vraagt straks nog hoe hard het ging.\n\nWaar liep jij vandaag, of waar ga je straks heen?\n\n#hardlopen #hardlopennederland #nieuwjaarsrun #hardloper #2027",
+  "alt": "Hardloper met muts op een open sneeuwvlakte onder een donkerblauwe lucht.",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "01_verhaal",
+  "datum": "2027-01-01",
+  "tijd": "18:30",
+  "soort": "verhaal",
+  "bestanden": [
+   "01_verhaal.jpg"
+  ],
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "02_kleding",
+  "datum": "2027-01-02",
+  "tijd": "17:30",
+  "soort": "carrousel",
+  "bestanden": [
+   "02_kleding_1.jpg",
+   "02_kleding_2.jpg",
+   "02_kleding_3.jpg",
+   "02_kleding_4.jpg",
+   "02_kleding_5.jpg",
+   "02_kleding_6.jpg"
+  ],
+  "tekst": "De meeste lopers trekken in de winter te veel aan. Dan sta je na een kilometer met je jas om je middel.\n\nDenk er 10 graden bij en kleed je daarop. Kijk wel naar wat het voelt, niet alleen naar de thermometer.\n\nGeldt voor een rustig rondje van drie kwartier. Bij harde wind of regen: winddicht of waterdicht erover.\n\nSla op voor morgenochtend.\n\n#hardlopen #hardlopennederland #hardlooptips #hardloopkleding #winterrun",
+  "alt": "Zes beelden met kledingtips voor hardlopen bij een gevoelstemperatuur van 0, 5 en 10 graden.",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "02_reel",
+  "datum": "2027-01-02",
+  "tijd": "18:00",
+  "soort": "reel",
+  "bestanden": [
+   "02_reel_cijfer.mp4"
+  ],
+  "tekst": "Om 10:35 een 97. Om 17:10 een 47. Zelfde dag, zelfde rondje.\n\nDit is echt weer: De Bilt, zondag 6 november 2022, doorgerekend met de regels van Kadans.\n\nWelk cijfer geef jij je rondje van vandaag?\n\n#hardlopen #hardlopennederland #hardloopapp #hardloper #rennen",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "02_verhaal",
+  "datum": "2027-01-02",
+  "tijd": "18:30",
+  "soort": "verhaal",
+  "bestanden": [
+   "02_verhaal.jpg"
+  ],
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "03_dag",
+  "datum": "2027-01-03",
+  "tijd": "17:30",
+  "soort": "carrousel",
+  "bestanden": [
+   "03_dag_1.jpg",
+   "03_dag_2.jpg",
+   "03_dag_3.jpg",
+   "03_dag_4.jpg",
+   "03_dag_5.jpg"
+  ],
+  "tekst": "Een zondag in november. Drie keer hetzelfde rustige rondje van drie kwartier.\n\n07:00 krijgt een 81. 10:35 krijgt een 97. 16:00 krijgt een 52.\n\nHet weer is echt (De Bilt, 6 november 2022), de cijfers komen uit de rekenregels van Kadans.\n\nHoe laat ga jij meestal op zondag?\n\n#hardlopen #hardlopennederland #zondagrun #hardloper #rondje",
+  "alt": "Vijf beelden: hetzelfde rondje op drie tijden, met de cijfers 81, 97 en 52.",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "03_reel",
+  "datum": "2027-01-03",
+  "tijd": "18:00",
+  "soort": "reel",
+  "bestanden": [
+   "03_reel_raadsel.mp4"
+  ],
+  "tekst": "8 graden op de thermometer. 25 km/u wind. Hoe koud voelt dat?\n\nA. 8 graden\nB. 6 graden\nC. 4 graden\n\nZet je letter in de reacties. Het antwoord staat om 18:30 in ons verhaal.\n\n#hardlopen #hardlopennederland #raadsel #wind #hardloper",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "03_verhaal",
+  "datum": "2027-01-03",
+  "tijd": "18:30",
+  "soort": "verhaal",
+  "bestanden": [
+   "03_verhaal.jpg"
+  ],
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "04_smoes",
+  "datum": "2027-01-04",
+  "tijd": "17:30",
+  "soort": "carrousel",
+  "bestanden": [
+   "04_smoes_1.jpg",
+   "04_smoes_2.jpg",
+   "04_smoes_3.jpg",
+   "04_smoes_4.jpg",
+   "04_smoes_5.jpg",
+   "04_smoes_6.jpg"
+  ],
+  "tekst": "Vijf smoesjes om niet te gaan lopen. Eén is er goedgekeurd.\n\nWelke gebruik jij het vaakst? Wij beoordelen hem in de reacties.\n\n#hardlopen #hardlopennederland #hardloophumor #smoesjes #hardloper",
+  "alt": "Zes beelden met smoesjes van hardlopers en een oordeel per smoes.",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "04_reel",
+  "datum": "2027-01-04",
+  "tijd": "18:00",
+  "soort": "reel",
+  "bestanden": [
+   "04_reel_schema.mp4"
+  ],
+  "tekst": "Van je eerste minuten tot een hele marathon.\n\nKadans stelt zes vragen en maakt een schema voor de dagen waarop jij kunt. Je kunt het ook als PDF meenemen.\n\nWaar train jij dit jaar voor?\n\n#hardlopen #hardlopennederland #hardloopschema #halvemarathon #beginnenmethardlopen",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "04_verhaal",
+  "datum": "2027-01-04",
+  "tijd": "18:30",
+  "soort": "verhaal",
+  "bestanden": [
+   "04_verhaal.jpg"
+  ],
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "05_donker",
+  "datum": "2027-01-05",
+  "tijd": "17:30",
+  "soort": "carrousel",
+  "bestanden": [
+   "05_donker_1.jpg",
+   "05_donker_2.jpg",
+   "05_donker_3.jpg",
+   "05_donker_4.jpg",
+   "05_donker_5.jpg"
+  ],
+  "tekst": "Vandaag ging de zon rond kwart voor vijf onder. Dus loop je na je werk in het donker.\n\nVier dingen die helpen. De eerste is de belangrijkste: zorg dat automobilisten en fietsers jou zien.\n\nBewaar hem, of stuur hem naar iemand die altijd in het zwart loopt.\n\n#hardlopen #hardlopennederland #hardlopeninhetdonker #hardlooptips #avondrun",
+  "alt": "Vijf beelden met tips voor hardlopen in het donker.",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "05_reel",
+  "datum": "2027-01-05",
+  "tijd": "18:00",
+  "soort": "reel",
+  "bestanden": [
+   "05_reel_wind.mp4"
+  ],
+  "tekst": "Zelfde rondje door het Amsterdamse Bos. Alleen de wind draait.\n\nBij zuidwest heb je hem eerst tegen en daarna mee. Bij noordoost is het andersom, en dat voel je in de laatste kilometers.\n\nWaar zit bij jou altijd de tegenwind?\n\n#hardlopen #hardlopennederland #amsterdamsebos #tegenwind #hardlooproute",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "05_verhaal",
+  "datum": "2027-01-05",
+  "tijd": "18:30",
+  "soort": "verhaal",
+  "bestanden": [
+   "05_verhaal.jpg"
+  ],
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "06_foto",
+  "datum": "2027-01-06",
+  "tijd": "17:30",
+  "soort": "foto",
+  "bestanden": [
+   "06_foto.jpg"
+  ],
+  "tekst": "Morgen staat Kadans in Google Play.\n\nJe opent hem, ziet één tijd en gaat lopen. Meer hoef je niet uit te zoeken.\n\nStuur WEER, dan krijg je morgen de link.\n\n#hardlopen #hardlopennederland #hardloopapp #kadans #hardloper",
+  "alt": "Lege weg met een laagstaande zon aan de horizon.",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "06_reel",
+  "datum": "2027-01-06",
+  "tijd": "18:00",
+  "soort": "reel",
+  "bestanden": [
+   "06_reel_vragen.mp4"
+  ],
+  "tekst": "Regent het straks? Is het dan nog licht? Hoe hard waait het? Wat trek ik aan?\n\nVijf vragen voor je de deur uit bent. Vanaf morgen nog één blik op je telefoon.\n\nWelke vraag stel jij jezelf altijd?\n\n#hardlopen #hardlopennederland #hardloopapp #hardloper #rennen",
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "06_verhaal",
+  "datum": "2027-01-06",
+  "tijd": "18:30",
+  "soort": "verhaal",
+  "bestanden": [
+   "06_verhaal.jpg"
+  ],
+  "status": "klaar, wacht op akkoord Sem"
+ },
+ {
+  "id": "07_foto",
+  "datum": "2027-01-07",
+  "tijd": "17:30",
+  "soort": "foto",
+  "bestanden": [
+   "07_foto.jpg"
+  ],
+  "tekst": "Kadans staat live in Google Play.\n\nHij kijkt naar regen, wind, licht en kou, en zegt hoe laat je vandaag het best kunt lopen. En waarom.\n\nDank aan iedereen die heeft meegetest. De link staat in onze bio.\n\nHoe laat ga jij vandaag?\n\n#hardlopen #hardlopennederland #hardloopapp #kadans #hardloper",
+  "alt": "Een man en een vrouw lachen naar elkaar tijdens een rondje in een besneeuwd park.",
+  "status": "klaar, wacht op akkoord Sem + pas plaatsen als de winkelpagina echt open is"
+ },
+ {
+  "id": "07_reel",
+  "datum": "2027-01-07",
+  "tijd": "18:00",
+  "soort": "reel",
+  "bestanden": [
+   "07_reel_zowerkthet.mp4"
+  ],
+  "tekst": "Zo werkt het.\n\n1. Kadans kiest je tijd\n2. Je ziet de wind op je route\n3. Lopen maar\n\nNu in Google Play, de link staat in onze bio. De schermen in de video zijn voorbeelden.\n\n#hardlopen #hardlopennederland #hardloopapp #kadans #hardloper",
+  "status": "klaar, wacht op akkoord Sem + pas plaatsen als de winkelpagina echt open is"
+ },
+ {
+  "id": "07_verhaal",
+  "datum": "2027-01-07",
+  "tijd": "18:30",
+  "soort": "verhaal (met de hand, link erbij)",
+  "bestanden": [
+   "07_verhaal.jpg"
+  ],
+  "status": "klaar, wacht op akkoord Sem + pas plaatsen als de winkelpagina echt open is"
+ }
+]

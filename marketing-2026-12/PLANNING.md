@@ -4,7 +4,7 @@ Overgenomen van Routely: vast ritme 17:30 foto/carrousel, 18:00 reel, 18:30 verh
 alles laten goedkeuren in één overzicht en dan pas inplannen; eerst testen, dan makers, dan lanceren; op de dag zelf een vaste volgorde.
 Anders dan Routely: vergoeding ligt vast vóór het eerste bericht, rondes in de ochtend, na een ja meteen vragen: Android of iPhone.
 
-**Status: alleen 25 t/m 27-12 is goedgekeurd en ingepland. 28 t/m 31-12 is gemaakt (`week-28-12/schema.json`, 11 berichten) en wacht op akkoord. Vanaf 1-1 moet alles nog gemaakt worden.**
+**Status: 25 t/m 31-12 is goedgekeurd en ingepland. 1 t/m 7-1 is gemaakt (`week-01-01/schema.json`, 20 berichten, teksten in `TEKSTEN.md`) en wacht op akkoord. 8 t/m 14-1 moet nog.**
 
 ## Berichten
 | Datum | 17:30 foto/carrousel | 18:00 reel | 18:30 verhaal |
