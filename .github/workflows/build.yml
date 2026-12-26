@@ -590,6 +590,37 @@ jobs:
         if: ${{ !inputs.snel && (env.HAS_UPLOAD_KEY != 'true') }}
         run: echo "::notice::Geen Play Store-bundle gebouwd - voer eerst maak-sleutel.ps1 uit en zet de 4 geheimen in GitHub (zie README)."
 
+      # Proefversie van de nieuwe stijl (Filmrol) als aparte app NAAST de gewone Kadans: eigen pakket en naam,
+      # eigen downloadlink. Raakt de release "laatste" niet. Weghalen zodra Filmrol op main staat.
+      # Link: https://github.com/Semdenhartog/Kandans/releases/download/filmrol/kadans-nieuw.apk
+      - name: Losse proef-APK van de nieuwe stijl
+        if: ${{ !inputs.snel && github.ref == 'refs/heads/ccr-b1f55b8f-emhvsq' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python3 - <<'EOF2'
+          def ed(p, old, new):
+              s = open(p).read()
+              assert old in s, f"{old!r} niet gevonden in {p}"
+              open(p, "w").write(s.replace(old, new))
+          ed("android/app/build.gradle.kts", "    buildTypes {", '    buildTypes {\n        getByName("release") { applicationIdSuffix = ".nieuw" }')
+          ed("android/app/src/main/AndroidManifest.xml", 'android:label="Kadans"', 'android:label="Kadans nieuw"')
+          ed("android/app/src/main/res/xml/shortcuts.xml", 'targetPackage="nl.runwise.runwise"', 'targetPackage="nl.runwise.runwise.nieuw"')
+          ed("lib/data/services/sync_service.dart", "const runwisePackage = 'nl.runwise.runwise'", "const runwisePackage = 'nl.runwise.runwise.nieuw'")
+          EOF2
+          flutter build apk --release --dart-define-from-file=app_config.json --build-number=${{ github.run_number }} --build-name=1.1.${{ github.run_number }} --dart-define=APP_VERSION=1.1.${{ github.run_number }}-nieuw 2>&1 | tee build_nieuw.txt || {
+            grep -E -A8 "What went wrong|^e: |error:|Error:|FAILURE:" build_nieuw.txt | grep -v "^--$" | head -40 | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          }
+          cp build/app/outputs/flutter-apk/app-release.apk kadans-nieuw.apk
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -1)
+          "$AAPT" dump badging kadans-nieuw.apk > badging.txt
+          grep -q "package: name='nl.runwise.runwise.nieuw'" badging.txt || { echo "::error::verkeerd pakket"; head -1 badging.txt; exit 1; }
+          echo "::notice::$(head -1 badging.txt) $(grep -m1 '^application-label:' badging.txt)"
+          gh release view filmrol >/dev/null 2>&1 || gh release create filmrol --prerelease --target "$GITHUB_SHA" --title "Kadans nieuw (proefversie)" --notes "Proefversie van de nieuwe stijl, naast de gewone app."
+          gh release upload filmrol kadans-nieuw.apk --clobber
+
       # Testversie met RevenueCat's Test Store (nep-aankopen, er wordt niets betaald).
       # Alleen als het geheim REVENUECAT_TEST_KEY (test_…) bestaat. Een release-APK crasht met die sleutel,
       # daarom een debug-APK. Die staat NAAST de gewone app (pakket nl.runwise.runwise.test, naam "Kadans test").
