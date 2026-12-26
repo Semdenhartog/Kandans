@@ -19,7 +19,7 @@ import '../activities/badges_screen.dart' show badgeIcon;
 import 'community_screen.dart' show openCommunity;
 import 'package:runwise/core/error_reporter.dart';
 
-const challengeGold = Color(0xFFD9B45A);
+const challengeGold = Color(0xFFFFFFFF);
 
 /// Uitdagingen waar je aan meedoet (bewaard op de telefoon).
 final joinedChallengesProvider = NotifierProvider<JoinedChallenges, List<Challenge>>(JoinedChallenges.new);
@@ -273,7 +273,7 @@ class _OverCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(c.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
             const SizedBox(height: 2),
-            Text(_value(progress), style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500)),
+            Text(_value(progress), style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500)),
             const SizedBox(height: 2),
             Text(trf('Afgelopen: {p}% gehaald. Kies een nieuwe uitdaging.', {'p': '$pct'}),
                 style: TextStyle(color: RwColors.muted, fontSize: 13)),
@@ -304,7 +304,7 @@ class _ActiveCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(c.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
             const SizedBox(height: 2),
-            Text(_value(progress), style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500)),
+            Text(_value(progress), style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500)),
             const SizedBox(height: 2),
             Text(
               failed
@@ -376,10 +376,10 @@ class ChallengeMedal extends StatelessWidget {
             height: size * 0.72,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: const RadialGradient(colors: [Color(0xFFF3DC95), challengeGold, Color(0xFF8A6A22)], stops: [0, 0.6, 1]),
+              gradient: const RadialGradient(colors: [Color(0xFFFFFFFF), challengeGold, Color(0xFFADADA8)], stops: [0, 0.6, 1]),
               boxShadow: [BoxShadow(color: challengeGold.withValues(alpha: 0.35), blurRadius: 16, spreadRadius: -4)],
             ),
-            child: Icon(badgeIcon(c.icon), color: const Color(0xFF1C1405), size: size * 0.32),
+            child: Icon(badgeIcon(c.icon), color: const Color(0xFF1A1A19), size: size * 0.32),
           ),
           const SizedBox(height: 6),
           Text(c.title, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),

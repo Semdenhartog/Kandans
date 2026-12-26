@@ -206,7 +206,6 @@ class _DrawRouteScreenState extends ConsumerState<DrawRouteScreen> {
                         decoration: BoxDecoration(
                           color: RwColors.background.withValues(alpha: 0.9),
                           borderRadius: BorderRadius.circular(RwRadius.m),
-                          border: Border.all(color: RwColors.border),
                         ),
                         child: const Text(
                           'Tik je startpunt en daarna de plekken waar je langs wilt. De route volgt vanzelf paden en wegen. '

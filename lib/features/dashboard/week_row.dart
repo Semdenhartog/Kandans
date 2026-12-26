@@ -99,7 +99,7 @@ class WeekRow extends ConsumerWidget {
                     Spacer(),
                     Text(t == null ? (p.distanceMeters == null ? (RegExp(r'\d.*').stringMatch(p.title) ?? p.kind.label) : Fmt.km(p.distanceMeters!)) : Fmt.time(t),
                         maxLines: 1,
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w500, color: fg, letterSpacing: -1.0)),
+                        style: TextStyle(fontFamily: RwFonts.display, fontSize: 26, fontWeight: FontWeight.w500, color: fg, letterSpacing: -1.0)),
                     Spacer(),
                     Text(p.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, height: 1.3, color: soft)),
                   ]),

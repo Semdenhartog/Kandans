@@ -190,7 +190,7 @@ class _RunCalendarScreenState extends ConsumerState<RunCalendarScreen> {
               ),
               Expanded(
                 child: Text('${_months[_month.month - 1]} ${_month.year}',
-                    textAlign: TextAlign.center, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
+                    textAlign: TextAlign.center, style: const TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
               ),
               IconButton(
                 tooltip: 'Volgende maand',
@@ -378,7 +378,7 @@ class _RecapCard extends StatelessWidget {
     final maxM = r.perMonthKm.fold<double>(1, (a, b) => a > b ? a : b);
     Widget stat(String v, String l) => Expanded(
           child: Column(children: [
-            Text(v, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w500, letterSpacing: -1.0)),
+            Text(v, style: const TextStyle(fontFamily: RwFonts.display, fontSize: 26, fontWeight: FontWeight.w500, letterSpacing: -1.0)),
             Text(l, style: TextStyle(color: RwColors.muted, fontSize: 13)),
           ]),
         );
@@ -398,7 +398,7 @@ class _RecapCard extends StatelessWidget {
           const SizedBox(height: 18),
           Text('MIJN JAAR IN RUNS', style: TextStyle(color: RwColors.accent, fontWeight: FontWeight.w600, letterSpacing: 0)),
           Text(r.km.round().toString(),
-              style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 84, fontWeight: FontWeight.w500, height: 1, letterSpacing: -3.4)),
+              style: const TextStyle(fontFamily: RwFonts.display, fontSize: 84, fontWeight: FontWeight.w500, height: 1, letterSpacing: -3.4)),
           Text('kilometer', style: TextStyle(color: RwColors.muted, fontSize: 16)),
           const SizedBox(height: 18),
           Row(children: [

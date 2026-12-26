@@ -102,7 +102,7 @@ class MonthChallengeCard extends ConsumerWidget {
                       ? Icon(Icons.emoji_events, color: RwColors.accent, size: 36)
                       : Text(
                           '${(f * 100).round()}%',
-                          style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9),
+                          style: const TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9),
                         ),
                 ),
               ),
@@ -121,12 +121,12 @@ class MonthChallengeCard extends ConsumerWidget {
                       baseline: TextBaseline.alphabetic,
                       child: OdometerIn(
                         done.toStringAsFixed(done < 100 ? 1 : 0).replaceAll('.', ','),
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.1),
+                        style: TextStyle(fontFamily: RwFonts.display, fontSize: 28, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.1),
                       ),
                     ),
                     TextSpan(
                       text: ' / ${target.round()} km',
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 18, fontWeight: FontWeight.w500, color: RwColors.muted, letterSpacing: -0.7),
+                      style: TextStyle(fontFamily: RwFonts.display, fontSize: 18, fontWeight: FontWeight.w500, color: RwColors.muted, letterSpacing: -0.7),
                     ),
                   ]),
                 ),
@@ -218,12 +218,12 @@ class _GoalSheetState extends State<_GoalSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text('Je doel voor ${_monthName(DateTime.now())}',
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -0.8)),
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, letterSpacing: -0.8)),
             const SizedBox(height: 16),
             Center(
               child: Text(
                 '${_km.round()} km',
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 44, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.8),
+                style: TextStyle(fontFamily: RwFonts.display, fontSize: 44, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.8),
               ),
             ),
             Slider(

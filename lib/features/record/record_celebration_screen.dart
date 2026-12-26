@@ -47,9 +47,9 @@ class _RecordCelebrationScreenState extends State<RecordCelebrationScreen> {
   final _card = GlobalKey();
   bool _story = false, _busy = false;
 
-  static const _bg = Color(0xFF110D06);
-  static const _gold = Color(0xFFD9B45A);
-  static const _goldLight = Color(0xFFF2D892);
+  static const _bg = Color(0xFF0A0A0A);
+  static const _gold = Color(0xFFFFFFFF);
+  static const _goldLight = Color(0xFFFFFFFF);
 
   @override
   void initState() {
@@ -91,7 +91,7 @@ class _RecordCelebrationScreenState extends State<RecordCelebrationScreen> {
     final gain = recordGainText(m);
     return Theme(
       data: ThemeData.dark(useMaterial3: true).copyWith(
-        colorScheme: const ColorScheme.dark(primary: _gold, onPrimary: Color(0xFF1C1405), surface: _bg),
+        colorScheme: const ColorScheme.dark(primary: _gold, onPrimary: Color(0xFF1A1A19), surface: _bg),
         scaffoldBackgroundColor: _bg,
       ),
       child: Scaffold(
@@ -161,7 +161,7 @@ class _RecordCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF2A200D), Color(0xFF110D06)],
+          colors: [Color(0xFF1A1A19), Color(0xFF0A0A0A)],
         ),
         border: Border.all(color: gold.withValues(alpha: 0.55), width: 1.4),
       ),
@@ -184,10 +184,10 @@ class _RecordCard extends StatelessWidget {
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
           child: Text(Fmt.duration(main.seconds),
-              style: TextStyle(color: light, fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: story ? 92 : 80, height: 1.05)),
+              style: TextStyle(color: light, fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: story ? 92 : 80, height: 1.05)),
         ),
         Text(Fmt.pace(main.seconds / (main.meters / 1000)),
-            style: TextStyle(color: light.withValues(alpha: 0.75), fontSize: 15, fontFeatures: rwTnum)),
+            style: TextStyle(color: light.withValues(alpha: 0.75), fontSize: 15)),
         if (gain != null) ...[
           const SizedBox(height: 10),
           Container(
@@ -202,7 +202,7 @@ class _RecordCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
               child: Text('${o.label} · ${Fmt.duration(o.seconds)}',
-                  style: TextStyle(color: light.withValues(alpha: 0.8), fontWeight: FontWeight.w600, fontFeatures: rwTnum)),
+                  style: TextStyle(color: light.withValues(alpha: 0.8), fontWeight: FontWeight.w600)),
             ),
         ],
         const Spacer(flex: 2),

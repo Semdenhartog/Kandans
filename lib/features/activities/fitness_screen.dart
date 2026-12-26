@@ -36,7 +36,7 @@ class FitnessScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(advice.title, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.1)),
+                  Text(advice.title, style: TextStyle(fontFamily: RwFonts.display, fontSize: 28, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.1)),
                   const SizedBox(height: 4),
                   Text(advice.text, style: TextStyle(color: RwColors.muted, height: 1.4)),
                   const SizedBox(height: 14),

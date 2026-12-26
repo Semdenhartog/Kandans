@@ -2356,7 +2356,6 @@ class _UnlockButtonState extends State<_UnlockButton> with SingleTickerProviderS
             decoration: BoxDecoration(
               color: RwColors.surfaceHigh,
               borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: RwColors.border),
             ),
             child: Stack(
               children: [

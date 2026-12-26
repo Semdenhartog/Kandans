@@ -327,8 +327,7 @@ class _ShareStudioScreenState extends State<ShareStudioScreen> {
             softWrap: false,
             style: TextStyle(
               fontFamily: RwFonts.display,
-              fontFeatures: rwTnum,
-              fontSize: 30,
+                            fontSize: 30,
               fontWeight: FontWeight.w500,
               height: 1.1,
               color: c,
@@ -340,7 +339,7 @@ class _ShareStudioScreenState extends State<ShareStudioScreen> {
   Widget _content(StudioPart p) {
     final a = widget.activity;
     final c = Color(_layout.items[p]!.color);
-    final shadows = _layout.shadow ? const [Shadow(color: Color(0x99000000), blurRadius: 8, offset: Offset(0, 1))] : null;
+    final shadows = _layout.shadow ? const [Shadow(color: Color(0x990A0A0A), blurRadius: 8, offset: Offset(0, 1))] : null;
     switch (p) {
       case StudioPart.line:
         return CustomPaint(
@@ -441,7 +440,7 @@ class _ShareStudioScreenState extends State<ShareStudioScreen> {
                   behavior: HitTestBehavior.opaque,
                   onTap: () => setState(() => _selected = null),
                   child: _bg == StudioBackground.dark || (_bg == StudioBackground.photo && photo == null)
-                      ? const ColoredBox(color: Color(0xFF13110E))
+                      ? const ColoredBox(color: Color(0xFF1A1A19))
                       : const SizedBox.expand(),
                 ),
               ),
@@ -799,7 +798,7 @@ class _StudioLinePainter extends CustomPainter {
       canvas.drawPath(
         path.shift(const Offset(0, 1)),
         Paint()
-          ..color = const Color(0x73000000)
+          ..color = const Color(0x730A0A0A)
           ..style = PaintingStyle.stroke
           ..strokeWidth = width + 2
           ..strokeCap = StrokeCap.round
@@ -830,8 +829,8 @@ class _CheckerPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const cell = 20.0;
-    final a = Paint()..color = const Color(0xFF2B251F);
-    final b = Paint()..color = const Color(0xFF3A332B);
+    final a = Paint()..color = const Color(0xFF2A2A28);
+    final b = Paint()..color = const Color(0xFF2A2A28);
     for (var y = 0; y * cell < size.height; y++) {
       for (var x = 0; x * cell < size.width; x++) {
         canvas.drawRect(Rect.fromLTWH(x * cell, y * cell, cell, cell), (x + y).isEven ? a : b);

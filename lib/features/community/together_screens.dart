@@ -135,7 +135,7 @@ class _BuddiesScreenState extends ConsumerState<BuddiesScreen> {
                         )
                       else
                         for (final b in _list)
-                          Card(
+                          FlatCard(
                             child: ListTile(
                               leading: RunnerAvatar(b.nickname, size: 44),
                               title: Text(b.nickname, style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -421,7 +421,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
                     ]),
                     const SizedBox(height: 16),
                     for (final g in _groups)
-                      Card(
+                      FlatCard(
                         child: ListTile(
                           leading: CircleAvatar(backgroundColor: RwColors.accent.withValues(alpha: 0.18), child: Icon(Icons.groups_outlined, color: RwColors.accent)),
                           title: Text(g.name, style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -610,7 +610,7 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
                           RunnerAvatar(r.nickname, size: 34),
                           const SizedBox(width: 10),
                           Expanded(child: Text(r.isMe ? '${r.nickname} (${tr('jij')})' : r.nickname, style: TextStyle(fontWeight: r.isMe ? FontWeight.w600 : FontWeight.w600))),
-                          Text(Fmt.km((_month ? r.monthKm : r.weekKm) * 1000, decimals: 1), style: const TextStyle(fontWeight: FontWeight.w700, fontFeatures: rwTnum)),
+                          Text(Fmt.km((_month ? r.monthKm : r.weekKm) * 1000, decimals: 1), style: const TextStyle(fontWeight: FontWeight.w700)),
                         ]),
                       ),
                   ]),

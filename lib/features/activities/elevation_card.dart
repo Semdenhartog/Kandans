@@ -88,7 +88,7 @@ class ElevationCard extends ConsumerWidget {
               for (final v in ['${up.round()} m', '${down.round()} m', '${range.max.round()} m', '${range.min.round()} m'])
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
-                  child: Text(v, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 18, letterSpacing: -0.7)),
+                  child: Text(v, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 18, letterSpacing: -0.7)),
                 ),
             ]),
           ],
@@ -119,8 +119,8 @@ class ElevationCard extends ConsumerWidget {
                 TableRow(children: [
                   Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Text('${k.km}', style: const TextStyle(fontWeight: FontWeight.w600))),
                   Text(k.up < 1 ? '–' : '+${k.up.round()} m',
-                      style: TextStyle(color: k.up >= 10 ? RwColors.warning : RwColors.text, fontFeatures: rwTnum, fontWeight: FontWeight.w600)),
-                  Text(k.down < 1 ? '–' : '−${k.down.round()} m', style: TextStyle(color: RwColors.muted, fontFeatures: rwTnum)),
+                      style: TextStyle(color: k.up >= 10 ? RwColors.warning : RwColors.text, fontWeight: FontWeight.w600)),
+                  Text(k.down < 1 ? '–' : '−${k.down.round()} m', style: TextStyle(color: RwColors.muted)),
                 ]),
             ],
           ),

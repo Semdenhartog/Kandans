@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 
 /// Het beeldmerk van Kadans: je dag als boog, van vroeg (links) tot laat (rechts).
 /// Hoe beter het uur, hoe dikker en goudener. De zon staat op het gekozen moment.
-const arcGold = Color(0xFFFFCF70);
-const arcGoldDeep = Color(0xFFE79A3C);
-const arcInk = Color(0xFF17130E);
+const arcGold = Color(0xFFFFFFFF);
+const arcGoldDeep = Color(0xFFFFFFFF);
+const arcInk = Color(0xFF1A1A19);
 
 /// De boog loopt van 05:00 tot 23:00 (de uren waarop Kadans adviseert).
 const arcFrom = 5.0, arcTo = 23.0;
@@ -25,10 +25,10 @@ SkyKind skyFor({required int? code, required bool isDay, required bool golden}) 
 
 /// Drie kleuren van boven naar onder. Overal donker genoeg voor witte tekst.
 List<Color> skyColors(SkyKind k) => switch (k) {
-      SkyKind.night => const [Color(0xFF070A14), Color(0xFF111A33), Color(0xFF27305A)],
-      SkyKind.golden => const [Color(0xFF1D1836), Color(0xFF6B2F4A), Color(0xFFB5532F)],
+      SkyKind.night => const [Color(0xFF0A0A0A), Color(0xFF111A33), Color(0xFF27305A)],
+      SkyKind.golden => const [Color(0xFF1D1836), Color(0xFF6B2F4A), Color(0xFFFFFFFF)],
       SkyKind.clear => const [Color(0xFF0B2A52), Color(0xFF17508A), Color(0xFF2F74AE)],
-      SkyKind.cloudy => const [Color(0xFF1B2530), Color(0xFF33424F), Color(0xFF4F6070)],
+      SkyKind.cloudy => const [Color(0xFF2A2A28), Color(0xFF33424F), Color(0xFF4F6070)],
       SkyKind.rain => const [Color(0xFF0F1A26), Color(0xFF20384C), Color(0xFF365467)],
       SkyKind.snow => const [Color(0xFF26364A), Color(0xFF45607C), Color(0xFF5F7B96)],
     };

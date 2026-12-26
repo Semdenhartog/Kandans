@@ -407,7 +407,7 @@ class _Bullet extends StatelessWidget {
 }
 
 const _silver = Color(0xFFC7CBD1);
-const _bronze = Color(0xFFC0814B);
+const _bronze = Color(0xFFFFFFFF);
 
 class _RankRow extends StatelessWidget {
   const _RankRow({required this.row, required this.unit});
@@ -459,7 +459,7 @@ class _RankRow extends StatelessWidget {
             ]),
           ),
           const SizedBox(width: 8),
-          Text(_value, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500)),
+          Text(_value, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500)),
         ]),
       ),
     );

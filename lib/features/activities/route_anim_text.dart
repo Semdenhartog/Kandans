@@ -24,7 +24,7 @@ class RouteAnimText {
         shadows: photo ? shade : null,
       );
 
-  static const shade = [Shadow(color: Color(0xAA000000), blurRadius: 10, offset: Offset(0, 2))];
+  static const shade = [Shadow(color: Color(0xAA0A0A0A), blurRadius: 10, offset: Offset(0, 2))];
 
   /// Opgemaakte tekst wordt bewaard: opmaken is het duurste deel van tekst tekenen en de zinnen zijn bijna elk beeld gelijk.
   static final Map<String, TextPainter> _cache = {};

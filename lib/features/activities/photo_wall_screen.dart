@@ -113,7 +113,7 @@ class PhotoPin extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(RwRadius.s),
           border: Border.all(color: Colors.white, width: 2.5),
-          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 6)],
+          boxShadow: const [BoxShadow(color: Color(0x660A0A0A), blurRadius: 6)],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(RwRadius.s),

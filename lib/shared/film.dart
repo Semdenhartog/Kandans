@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
@@ -54,7 +56,8 @@ class FilmPhoto extends StatelessWidget {
         if (zoom) w *= film.zoom;
         final h = w * ratio;
         final left = (c.maxWidth / 2 - film.x * w).clamp(c.maxWidth - w, 0.0);
-        final top = (c.maxHeight * focus - film.y * h).clamp(c.maxHeight - h, 0.0);
+        final top = math.min(0.0, c.maxHeight * focus - film.y * h);
+        final bg = RwColors.background;
         return ClipRect(
           child: Stack(clipBehavior: Clip.none, children: [
             Positioned(
@@ -65,6 +68,17 @@ class FilmPhoto extends StatelessWidget {
               child: Image.asset(film.asset,
                   fit: BoxFit.cover, excludeFromSemantics: true, gaplessPlayback: true, errorBuilder: (_, _, _) => const SizedBox.shrink()),
             ),
+            // Houdt de foto eerder op dan het vak, dan loopt hij uit in de ondergrond.
+            if (top + h < c.maxHeight + 1)
+              Positioned(
+                left: 0,
+                right: 0,
+                top: top + h * 0.62,
+                height: h * 0.38 + 1,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [bg.withValues(alpha: 0), bg])),
+                ),
+              ),
           ]),
         );
       });

@@ -128,7 +128,7 @@ class _DemoPainter extends CustomPainter {
         canvas.save();
         final s = colW * 0.7;
         canvas.translate(cx - s / 2, 8 + (1 - local) * 8);
-        WeatherGlyphPainter(glyph: glyphFor(_codes[i]), t: t * 3 % 1, sun: const Color(0xFFFFB547), cloud: text, drop: const Color(0xFF5AA9FF))
+        WeatherGlyphPainter(glyph: glyphFor(_codes[i]), t: t * 3 % 1, sun: const Color(0xFFFFFFFF), cloud: text, drop: const Color(0xFF5AA9FF))
             .paint(canvas, Size.square(s));
         canvas.restore();
       }

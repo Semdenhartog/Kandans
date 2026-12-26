@@ -60,7 +60,6 @@ class _Tile extends StatelessWidget {
       decoration: BoxDecoration(
         color: RwColors.surface,
         borderRadius: BorderRadius.circular(RwRadius.s),
-        border: Border.all(color: RwColors.hairline),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(calmCase(label), style: TextStyle(color: RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w600)),
@@ -89,7 +88,7 @@ class _Tile extends StatelessWidget {
     );
   }
 
-  static TextStyle get _big => TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 24, height: 1.1, letterSpacing: -1.0);
+  static TextStyle get _big => TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 24, height: 1.1, letterSpacing: -1.0);
 }
 
 /// Lijntje over 8 weken (lege weken worden overgeslagen), tekent zich in ruim een halve seconde.

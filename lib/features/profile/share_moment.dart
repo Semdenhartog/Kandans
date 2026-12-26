@@ -5,12 +5,12 @@ import '../../core/theme.dart';
 import '../../shared/score_ring.dart';
 
 // Vaste kleuren: deelkaarten zijn altijd donker-goud (huisstijl), los van licht/donker in de app.
-const shareSurface = Color(0xFF221C15);
-const shareGold = Color(0xFFD9BF92);
-const shareGoldLight = Color(0xFFF0DDB6);
-const shareGoldDeep = Color(0xFFB8955F);
-const shareText = Color(0xFFF4EDE2);
-const shareMuted = Color(0xFFB7AA97);
+const shareSurface = Color(0xFF1A1A19);
+const shareGold = Color(0xFFFFFFFF);
+const shareGoldLight = Color(0xFFFFFFFF);
+const shareGoldDeep = Color(0xFFFFFFFF);
+const shareText = Color(0xFFFFFFFF);
+const shareMuted = Color(0xFFFFFFFF);
 
 /// Jouw echte moment op de deelkaart. Bewust zonder plaats: je deelt niet waar je loopt.
 class ShareMoment {

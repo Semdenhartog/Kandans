@@ -203,7 +203,7 @@ class _PlanView extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(race.title, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
+              Text(race.title, style: const TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
               const SizedBox(height: 4),
               Text(
                 daysLeft > 0 ? 'Nog $daysLeft dagen · ${Fmt.dateLong(race.date)}' : (daysLeft == 0 ? 'Vandaag is het zover!' : 'Je schema is afgelopen.'),
@@ -226,7 +226,7 @@ class _PlanView extends ConsumerWidget {
             // Voorbije weken ingeklapt, zodat je meteen bij deze week bent.
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Card(
+              child: FlatCard(
                 child: ExpansionTile(
                   shape: const Border(),
                   // Weeknummer in een ring die laat zien hoeveel je van die week deed (vol = alles).
@@ -300,7 +300,7 @@ class _SessionTile extends StatelessWidget {
     final isToday = s.date == today;
     final missed = s.date.isBefore(today) && !done;
     final color = sessionColor(s.kind);
-    return Card(
+    return FlatCard(
       shape: isToday
           ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m), side: BorderSide(color: RwColors.accent, width: 1.5))
           : null,
@@ -446,7 +446,7 @@ class _PlanSetupViewState extends ConsumerState<_PlanSetupView> {
         Padding(
           padding: const EdgeInsets.only(top: 8),
           child: Material(
-            color: const Color(0xFF13110E),
+            color: const Color(0xFF1A1A19),
             borderRadius: BorderRadius.circular(RwRadius.m),
             child: InkWell(
               borderRadius: BorderRadius.circular(RwRadius.m),
@@ -454,18 +454,18 @@ class _PlanSetupViewState extends ConsumerState<_PlanSetupView> {
               child: Padding(
                 padding: const EdgeInsets.all(18),
                 child: Row(children: [
-                  Container(width: 10, height: 10, color: const Color(0xFFD9BF92)),
+                  Container(width: 10, height: 10, color: const Color(0xFFFFFFFF)),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(tr('Schema op maat'),
-                          style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, color: Color(0xFFD9BF92), letterSpacing: -0.8)),
+                          style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, color: Color(0xFFFFFFFF), letterSpacing: -0.8)),
                       const SizedBox(height: 2),
                       Text(tr('Jouw doel, dagen en wensen. Met kracht, tempo\'s, wedstrijdplan en als PDF.'),
-                          style: const TextStyle(color: Color(0xFFBDB1A0), fontSize: 13)),
+                          style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 13)),
                     ]),
                   ),
-                  const Icon(Icons.arrow_forward, color: Color(0xFFD9BF92)),
+                  const Icon(Icons.arrow_forward, color: Color(0xFFFFFFFF)),
                 ]),
               ),
             ),
@@ -479,7 +479,7 @@ class _PlanSetupViewState extends ConsumerState<_PlanSetupView> {
         ])
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Card(
+            child: FlatCard(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(RwRadius.m),
                 side: BorderSide(color: _program == p ? RwColors.accent : RwColors.border, width: _program == p ? 1.5 : 1),
@@ -765,7 +765,7 @@ Future<void> showSessionBriefing(BuildContext context, PlanSession session, {int
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(calmCase('JOUW TRAINING'), style: TextStyle(color: RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w600)),
-                    Text(s.title, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, height: 1.15, letterSpacing: -0.9)),
+                    Text(s.title, style: const TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w500, height: 1.15, letterSpacing: -0.9)),
                   ]),
                 ),
               ]),
@@ -857,7 +857,7 @@ class _PlanReplay extends StatelessWidget {
             Text('SCHEMA AFGEROND', style: TextStyle(color: RwColors.accent, fontWeight: FontWeight.w600, letterSpacing: 0, fontSize: 13)),
             const SizedBox(height: 4),
             Text(doneCount >= sessions.length * 0.8 ? 'Wat een prestatie!' : 'Je bent er doorheen!',
-                style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w500, letterSpacing: -1.0)),
+                style: const TextStyle(fontFamily: RwFonts.display, fontSize: 26, fontWeight: FontWeight.w500, letterSpacing: -1.0)),
             const SizedBox(height: 12),
             Row(children: [
               Expanded(child: StatTile(label: 'Trainingen', value: '$doneCount/${sessions.length}')),

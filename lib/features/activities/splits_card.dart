@@ -66,7 +66,7 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
         Container(
           width: 90,
           height: 6,
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(RwRadius.s), gradient: const LinearGradient(colors: [_slow, Color(0xFFD9B45A), _fast])),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(RwRadius.s), gradient: const LinearGradient(colors: [_slow, Color(0xFFFFFFFF), _fast])),
         ),
         const SizedBox(width: 8),
         Expanded(
@@ -337,7 +337,7 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
                     borderRadius: BorderRadius.circular(RwRadius.s),
                     gradient: LinearGradient(
                       colors: isFast
-                          ? [const Color(0x00D9B45A), const Color(0x40D9B45A)]
+                          ? [const Color(0x00FFFFFF), const Color(0x40FFFFFF)]
                           : [tint.withValues(alpha: 0), tint.withValues(alpha: 0.16)],
                     ),
                   ),
@@ -364,10 +364,10 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
               Text(Fmt.pace(sp.paceSecPerKm).replaceAll(' /km', ''),
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    color: isFast ? (RwColors.isDark ? const Color(0xFFF2D892) : const Color(0xFF8A6A22)) : (isSlow ? RwColors.warning : RwColors.text),
+                    color: isFast ? (RwColors.isDark ? const Color(0xFFFFFFFF) : const Color(0xFFADADA8)) : (isSlow ? RwColors.warning : RwColors.text),
                   )),
               if (isFast)
-                Text('  snelst', style: TextStyle(color: RwColors.isDark ? const Color(0xFFD9B45A) : const Color(0xFF8A6A22), fontSize: 13, fontWeight: FontWeight.w700))
+                Text('  snelst', style: TextStyle(color: RwColors.isDark ? const Color(0xFFFFFFFF) : const Color(0xFFADADA8), fontSize: 13, fontWeight: FontWeight.w700))
               else if (diff != null && diff.abs() > 3)
                 Text('  ${diff < 0 ? '−' : '+'}${diff.abs() ~/ 60}:${(diff.abs() % 60).toString().padLeft(2, '0')}',
                     style: TextStyle(color: diff < 0 ? RwColors.good : RwColors.warning, fontSize: 13, fontWeight: FontWeight.w600)),
@@ -447,7 +447,7 @@ class PaceLegend extends StatelessWidget {
             height: 5,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(RwRadius.s),
-              gradient: const LinearGradient(colors: [runSlowColor, Color(0xFFD9B45A), runFastColor]),
+              gradient: const LinearGradient(colors: [runSlowColor, Color(0xFFFFFFFF), runFastColor]),
             ),
           ),
           const SizedBox(width: 7),

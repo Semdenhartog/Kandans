@@ -69,7 +69,7 @@ class StrengthScreen extends StatelessWidget {
               for (final (i, r) in Routine.all.where((r) => r.category == cat).indexed)
                 StaggerIn(index: i, child: Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: Card(
+                  child: FlatCard(
                     child: ListTile(
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       leading: CircleAvatar(
@@ -375,7 +375,7 @@ class _PainRoutineCard extends ConsumerWidget {
     if (routine == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 14),
-      child: Card(
+      child: FlatCard(
         child: ListTile(
           contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
           leading: Icon(Icons.healing_outlined, color: RwColors.accent),

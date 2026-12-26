@@ -169,7 +169,6 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
                             decoration: BoxDecoration(
                               color: RwColors.background.withValues(alpha: 0.88),
                               borderRadius: BorderRadius.circular(999),
-                              border: Border.all(color: RwColors.border),
                             ),
                             child: Text(
                               '${d.title} · ${Fmt.km(d.distanceMeters, decimals: 1)}',
@@ -228,7 +227,7 @@ class _CircleButton extends StatelessWidget {
         message: tooltip,
         child: Material(
           color: RwColors.background.withValues(alpha: 0.9),
-          shape: CircleBorder(side: BorderSide(color: RwColors.border)),
+          shape: CircleBorder(side: BorderSide.none),
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: onTap,

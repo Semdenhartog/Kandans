@@ -501,7 +501,7 @@ class _RouteHistoryCard extends ConsumerWidget {
                       child: Text(Fmt.duration(r.activity.movingTimeSeconds),
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
-                            color: sameRun(r.activity, fastest.activity) ? (RwColors.isDark ? Color(0xFFF2D892) : Color(0xFF8A6A22)) : RwColors.text,
+                            color: sameRun(r.activity, fastest.activity) ? (RwColors.isDark ? Color(0xFFFFFFFF) : Color(0xFFADADA8)) : RwColors.text,
                           )),
                     ),
                     // Balkje: korter = sneller (weergecorrigeerd tempo).
@@ -522,7 +522,7 @@ class _RouteHistoryCard extends ConsumerWidget {
                                   width: w,
                                   decoration: BoxDecoration(
                                     gradient: top
-                                        ? LinearGradient(colors: [Color(0xFF9C7A2A), Color(0xFFD9B45A), Color(0xFFF6E3A1)])
+                                        ? LinearGradient(colors: [Color(0xFFADADA8), Color(0xFFFFFFFF), Color(0xFFFFFFFF)])
                                         : null,
                                     color: top ? null : RwColors.bar,
                                     boxShadow: top ? [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 8)] : null,
@@ -530,7 +530,7 @@ class _RouteHistoryCard extends ConsumerWidget {
                                   ),
                                 ),
                               ),
-                              if (top) Padding(padding: EdgeInsets.only(left: 4), child: Icon(Icons.workspace_premium, size: 16, color: Color(0xFFD9B45A))),
+                              if (top) Padding(padding: EdgeInsets.only(left: 4), child: Icon(Icons.workspace_premium, size: 16, color: Color(0xFFFFFFFF))),
                             ]),
                           );
                         },
@@ -684,7 +684,7 @@ class _LightingCard extends ConsumerWidget {
               child: SizedBox(
                 height: 14,
                 child: Row(children: [
-                  if (v.lit > 0) Expanded(flex: math.max(1, (v.lit / total * 1000).round()), child: Container(color: Color(0xFFFFD166))),
+                  if (v.lit > 0) Expanded(flex: math.max(1, (v.lit / total * 1000).round()), child: Container(color: Color(0xFFFFFFFF))),
                   if (v.unlit > 0) Expanded(flex: math.max(1, (v.unlit / total * 1000).round()), child: Container(color: Color(0xFF2E3A59))),
                   if (v.unknown > 0)
                     Expanded(flex: math.max(1, (v.unknown / total * 1000).round()), child: Container(color: Color(0xFF4A4A55))),
@@ -722,8 +722,8 @@ class _SurfaceCard extends ConsumerWidget {
   };
   static const _colors = {
     'verhard': Color(0xFF8D8D98),
-    'klinkers': Color(0xFFC77D4A),
-    'halfverhard': Color(0xFFD9B44A),
+    'klinkers': Color(0xFFFFFFFF),
+    'halfverhard': Color(0xFFFFFFFF),
     'onverhard': Color(0xFF5BAE6B),
     'onbekend': Color(0xFF4A4A55),
   };

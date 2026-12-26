@@ -34,7 +34,7 @@ class MarkerPin extends StatelessWidget {
           color: RwColors.surface,
           shape: BoxShape.circle,
           border: Border.all(color: RwColors.accent, width: 2),
-          boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 6)],
+          boxShadow: const [BoxShadow(color: Color(0x550A0A0A), blurRadius: 6)],
         ),
         alignment: Alignment.center,
         child: Icon(markerIcon(kind), size: 15, color: RwColors.accent),

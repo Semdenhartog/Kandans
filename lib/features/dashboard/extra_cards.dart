@@ -121,7 +121,7 @@ class GoldenHourCard extends ConsumerWidget {
     return RwCard(
       title: 'GOUDEN UUR',
       child: Row(children: [
-        Icon(g.evening ? Icons.wb_twilight : Icons.wb_sunny_outlined, color: const Color(0xFFFFB547)),
+        Icon(g.evening ? Icons.wb_twilight : Icons.wb_sunny_outlined, color: const Color(0xFFFFFFFF)),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -268,7 +268,7 @@ class YearGoalCard extends ConsumerWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Text('${done.round()}',
-              style: const TextStyle(fontFamily: RwFonts.display, fontSize: 30, fontWeight: FontWeight.w500, fontFeatures: rwTnum, letterSpacing: -1.2)),
+              style: const TextStyle(fontFamily: RwFonts.display, fontSize: 30, fontWeight: FontWeight.w500, letterSpacing: -1.2)),
           Text(' / ${target.round()} km', style: TextStyle(color: RwColors.muted, fontSize: 16)),
         ]),
         const SizedBox(height: 8),

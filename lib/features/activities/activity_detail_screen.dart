@@ -158,7 +158,7 @@ class ActivityDetailScreen extends ConsumerWidget {
               Flexible(
                 child: Text(
                   runTitle(a, routeName: route?.name),
-                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w500, letterSpacing: -1.0),
+                  style: TextStyle(fontFamily: RwFonts.display, fontSize: 24, fontWeight: FontWeight.w500, letterSpacing: -1.0),
                 ),
               ),
               const SizedBox(width: 6),
@@ -172,7 +172,7 @@ class ActivityDetailScreen extends ConsumerWidget {
           const SizedBox(height: 4),
           Text(
             Fmt.km(a.distanceMeters),
-            style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 48, fontWeight: FontWeight.w500, height: 1.1, letterSpacing: -1.9),
+            style: TextStyle(fontFamily: RwFonts.display, fontSize: 48, fontWeight: FontWeight.w500, height: 1.1, letterSpacing: -1.9),
           ),
           if (badges.isNotEmpty) ...[
             const SizedBox(height: 8),
@@ -318,8 +318,7 @@ class ActivityDetailScreen extends ConsumerWidget {
                             Text(
                               Fmt.duration(corrected),
                               style: TextStyle(
-                                fontFamily: RwFonts.display, fontFeatures: rwTnum,
-                                fontSize: 30,
+                                fontFamily: RwFonts.display,                                 fontSize: 30,
                                 fontWeight: FontWeight.w500,
                                 color: RwColors.accent,
                                 height: 1, letterSpacing: -1.2),

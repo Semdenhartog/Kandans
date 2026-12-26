@@ -50,9 +50,33 @@ class RwCard extends StatelessWidget {
           ? const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(RwRadius.s)))
           : Border(bottom: BorderSide(color: RwColors.border)),
       clipBehavior: filled ? Clip.antiAlias : Clip.none,
-      child: onTap == null ? content : InkWell(onTap: onTap, child: content),
+      child: ListTileTheme.merge(
+        contentPadding: filled ? null : EdgeInsets.zero,
+        child: onTap == null ? content : InkWell(onTap: onTap, child: content),
+      ),
     );
   }
+}
+
+/// Groep rijen op een scherm: geen kader, de rijen lopen gelijk met de rest van de pagina.
+class FlatCard extends StatelessWidget {
+  const FlatCard({super.key, required this.child, this.margin, this.color, this.shape});
+  final Widget child;
+  final EdgeInsetsGeometry? margin;
+
+  /// Alleen als een groep echt een vlak of rand nodig heeft (gekozen stand).
+  final Color? color;
+  final ShapeBorder? shape;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: margin ?? EdgeInsets.zero,
+        child: Material(
+          color: color ?? Colors.transparent,
+          shape: shape ?? const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(RwRadius.s))),
+          child: color == null && shape == null ? ListTileTheme.merge(contentPadding: EdgeInsets.zero, child: child) : child,
+        ),
+      );
 }
 
 /// Getal met eronder wat het is. Zonder kader.
@@ -536,7 +560,7 @@ class _BackToTopState extends State<BackToTop> {
                 duration: Duration(milliseconds: 200),
                 child: Material(
                   color: RwColors.surfaceHigh,
-                  shape: RoundedRectangleBorder(borderRadius: const BorderRadius.all(Radius.circular(RwRadius.s)), side: BorderSide(color: RwColors.border)),
+                  shape: RoundedRectangleBorder(borderRadius: const BorderRadius.all(Radius.circular(RwRadius.s)), side: BorderSide.none),
                   child: InkWell(
                     customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(RwRadius.s))),
                     onTap: () {

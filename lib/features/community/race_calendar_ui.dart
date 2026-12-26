@@ -22,8 +22,8 @@ import '../races/add_race_screen.dart';
 
 String _loc() => LanguageController.instance.lang.intlLocale;
 
-const _ink = Color(0xFF1A1410);
-const _gold = Color(0xFFD9BF92);
+const _ink = Color(0xFF1A1A19);
+const _gold = Color(0xFFFFFFFF);
 
 String raceKindLabel(RaceKind k) => switch (k) {
       RaceKind.marathon => tr('Marathon'),
@@ -99,7 +99,7 @@ class AerialHeader extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0x33000000), Color(0x00000000), Color(0xCC1A1410)],
+              colors: [Color(0x330A0A0A), Color(0x000A0A0A), Color(0xCC1A1A19)],
               stops: [0, 0.45, 1],
             ),
           ),
@@ -170,7 +170,7 @@ class RaceCard extends StatelessWidget {
     return Material(
       color: RwColors.surface,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.l), side: BorderSide(color: RwColors.hairline)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.l), side: BorderSide.none),
       child: InkWell(
         onTap: onTap,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -516,7 +516,7 @@ class _Fact extends StatelessWidget {
           Container(
             width: 38,
             height: 38,
-            decoration: BoxDecoration(color: RwColors.surface, borderRadius: BorderRadius.circular(RwRadius.s), border: Border.all(color: RwColors.hairline)),
+            decoration: BoxDecoration(color: RwColors.surface, borderRadius: BorderRadius.circular(RwRadius.s)),
             child: Icon(icon, size: 20, color: RwColors.accent),
           ),
           const SizedBox(width: 12),

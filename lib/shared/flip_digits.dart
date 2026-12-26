@@ -24,7 +24,7 @@ class FlipDigits extends StatelessWidget {
                 gradient: const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xFF2C2620), Color(0xFF221D18), Color(0xFF151210), Color(0xFF1B1714)],
+                  colors: [Color(0xFF2A2A28), Color(0xFF1A1A19), Color(0xFF1A1A19), Color(0xFF1A1A19)],
                   stops: [0, 0.499, 0.501, 1],
                 ),
                 border: Border.all(color: RwColors.accent.withValues(alpha: 0.25)),

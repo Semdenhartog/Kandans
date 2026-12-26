@@ -24,7 +24,7 @@ void openPosterOrder(BuildContext context, {required PosterData data, required P
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PosterOrderScreen(data: data, style: style)));
 }
 
-const _ink = Color(0xFF1C1405);
+const _ink = Color(0xFF1A1A19);
 const _addressKey = 'poster_shipping_address';
 
 /// Kies formaat, vul je adres in en betaal: de poster wordt gedrukt en thuisbezorgd.
@@ -181,7 +181,7 @@ class _PosterOrderScreenState extends ConsumerState<PosterOrderScreen> {
                               aspectRatio: product?.aspect ?? 3 / 4,
                               child: DecoratedBox(
                                 decoration: const BoxDecoration(boxShadow: [
-                                  BoxShadow(color: Color(0x99000000), blurRadius: 28, offset: Offset(0, 14), spreadRadius: -6),
+                                  BoxShadow(color: Color(0x990A0A0A), blurRadius: 28, offset: Offset(0, 14), spreadRadius: -6),
                                 ]),
                                 child: RepaintBoundary(
                                   key: _posterKey,
@@ -327,7 +327,7 @@ class _FormatTile extends StatelessWidget {
             duration: RwMotion.fast,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: selected ? (RwColors.isDark ? const Color(0xFF1E180C) : const Color(0xFFF0E3C8)) : RwColors.surface,
+              color: selected ? (RwColors.isDark ? const Color(0xFF1A1A19) : const Color(0xFFFFFFFF)) : RwColors.surface,
               borderRadius: BorderRadius.circular(RwRadius.m),
               border: Border.all(color: selected ? luxeGold : RwColors.border, width: selected ? 1.5 : 1),
             ),
@@ -354,7 +354,7 @@ class _FormatTile extends StatelessWidget {
                 ]),
               ),
               Text(product.priceLabel,
-                  style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 18, fontWeight: FontWeight.w500, letterSpacing: -0.7)),
+                  style: const TextStyle(fontFamily: RwFonts.display, fontSize: 18, fontWeight: FontWeight.w500, letterSpacing: -0.7)),
             ]),
           ),
         ),

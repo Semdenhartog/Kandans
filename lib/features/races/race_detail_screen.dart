@@ -135,7 +135,7 @@ class RaceDetailScreen extends ConsumerWidget {
                     : r.daysUntil == 0
                         ? 'Het is vandaag. Succes!'
                         : 'Deze wedstrijd is geweest',
-                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -1.0),
+                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, letterSpacing: -1.0),
               ),
               const SizedBox(height: 16),
               advice.when(
@@ -174,7 +174,7 @@ class _AdviceView extends StatelessWidget {
             children: [
               Text(
                 Fmt.duration(predicted),
-                style: TextStyle(fontSize: 48, fontWeight: FontWeight.w500, color: RwColors.accent, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -1.9),
+                style: TextStyle(fontSize: 48, fontWeight: FontWeight.w500, color: RwColors.accent, fontFamily: RwFonts.display, letterSpacing: -1.9),
               ),
               Text(
                 vsGoal.abs() < 15

@@ -32,7 +32,7 @@ class HrrCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                   Text('−${r.drop}',
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 30, fontWeight: FontWeight.w500, color: c, letterSpacing: -1.2)),
+                      style: TextStyle(fontFamily: RwFonts.display, fontSize: 30, fontWeight: FontWeight.w500, color: c, letterSpacing: -1.2)),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Padding(

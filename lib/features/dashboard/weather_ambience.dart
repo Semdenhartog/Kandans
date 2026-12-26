@@ -74,7 +74,7 @@ class _AmbiencePainter extends CustomPainter {
     final w = size.width, h = size.height;
     // Kleur van de lucht: warme gloed bij zon op/onder, diepblauw 's nachts.
     if (golden || night) {
-      final sky = golden ? const Color(0xFFFF9F43) : const Color(0xFF3B4A8C);
+      final sky = golden ? const Color(0xFFFFFFFF) : const Color(0xFF3B4A8C);
       canvas.drawRect(
         Offset.zero & size,
         Paint()

@@ -174,7 +174,7 @@ class SegmentEffortsCard extends ConsumerWidget {
                     const SizedBox(width: 10),
                     Expanded(child: Text(segName(e.seg), style: const TextStyle(fontWeight: FontWeight.w600))),
                     Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                      Text(Fmt.duration(e.seconds.round()), style: const TextStyle(fontWeight: FontWeight.w600, fontFeatures: rwTnum)),
+                      Text(Fmt.duration(e.seconds.round()), style: const TextStyle(fontWeight: FontWeight.w600)),
                       Text(
                         e.record
                             ? tr('Nieuw record!')

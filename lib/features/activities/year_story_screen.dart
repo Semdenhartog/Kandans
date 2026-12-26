@@ -196,7 +196,7 @@ class _YearStoryScreenState extends ConsumerState<YearStoryScreen> with SingleTi
         ]),
       ),
       _Slide(
-        colors: const [Color(0xFF141417), Color(0xFF2B1A10)],
+        colors: const [Color(0xFF1A1A19), Color(0xFF1A1A19)],
         body: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
           const _Small('Je ging'),
           _Count(r.runs.toDouble(), suffix: ' keer', size: 80),
@@ -239,7 +239,7 @@ class _YearStoryScreenState extends ConsumerState<YearStoryScreen> with SingleTi
         ]),
       ),
       _Slide(
-        colors: const [Color(0xFF1A1A1F), Color(0xFF3A2A12)],
+        colors: const [Color(0xFF1A1A19), Color(0xFF2A2A28)],
         body: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
           const _Small('Jouw ritme'),
           _Big('Op ${_days[r.favouriteWeekday - 1]}', size: 48),
@@ -265,7 +265,7 @@ class _YearStoryScreenState extends ConsumerState<YearStoryScreen> with SingleTi
         ),
       if (r.longest != null || fast.isNotEmpty)
         _Slide(
-          colors: const [Color(0xFF2B1206), Colors.black],
+          colors: const [Color(0xFF1A1A19), Colors.black],
           body: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
             const _Small('Je hoogtepunten'),
             if (r.longest != null) ...[
@@ -281,7 +281,7 @@ class _YearStoryScreenState extends ConsumerState<YearStoryScreen> with SingleTi
                   const SizedBox(width: 10),
                   Expanded(child: Text('Snelste ${bestEffortLabel(e.key)}', style: const TextStyle(color: Colors.white70, fontSize: 16))),
                   Text(Fmt.duration(e.value),
-                      style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 22, color: Colors.white, letterSpacing: -0.9)),
+                      style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 22, color: Colors.white, letterSpacing: -0.9)),
                 ]),
               ),
           ]),
@@ -306,7 +306,7 @@ class _Slide {
   final Widget body;
 
   factory _Slide.empty(int year) => _Slide(
-        colors: const [Color(0xFF141417), Colors.black],
+        colors: const [Color(0xFF1A1A19), Colors.black],
         body: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
           _Big('$year', size: 96, color: RwColors.accent),
           const _Text('Nog geen runs dit jaar. Zodra je loopt, maken we hier je verhaal.'),
@@ -336,7 +336,7 @@ class _Big extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: Text(text,
             maxLines: 1,
-            style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: size, fontWeight: FontWeight.w500, color: color, height: 1.05)),
+            style: TextStyle(fontFamily: RwFonts.display, fontSize: size, fontWeight: FontWeight.w500, color: color, height: 1.05)),
       );
 }
 
@@ -384,7 +384,7 @@ class _WeatherLine extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(label, style: const TextStyle(color: Colors.white70, fontSize: 15)),
-              Text(value, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 32, color: Colors.white, letterSpacing: -1.3)),
+              Text(value, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 32, color: Colors.white, letterSpacing: -1.3)),
             ]),
           ),
           Text(date, style: const TextStyle(color: Colors.white54)),

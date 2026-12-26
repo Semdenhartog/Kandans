@@ -109,7 +109,7 @@ class HourBarsState extends State<HourBars> {
       child: Column(children: [
         SizedBox(
           height: 20,
-          child: isSel ? OverflowBox(maxWidth: 60, child: Text(top, maxLines: 1, style: TextStyle(fontSize: 13, fontFeatures: rwTnum, fontWeight: FontWeight.w600, color: RwColors.text))) : null,
+          child: isSel ? OverflowBox(maxWidth: 60, child: Text(top, maxLines: 1, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: RwColors.text))) : null,
         ),
         Expanded(
           child: Align(

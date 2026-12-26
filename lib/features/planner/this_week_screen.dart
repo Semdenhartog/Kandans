@@ -30,7 +30,7 @@ class ThisWeekScreen extends StatelessWidget {
             const SizedBox(height: 12),
             const WeekendCard(),
             const SizedBox(height: 12),
-            Card(
+            FlatCard(
               child: Column(children: [
                 ListTile(
                   leading: TileIcon(Icons.calendar_view_week_outlined),

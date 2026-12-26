@@ -101,7 +101,6 @@ class SharedRunCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: RwColors.surfaceHigh,
                     borderRadius: BorderRadius.circular(RwRadius.m),
-                    border: Border.all(color: RwColors.hairline),
                   ),
                   child: ExcludeSemantics(child: RouteShape(polyline: r.polyline!, strokeWidth: 2.5)),
                 ),
@@ -178,7 +177,7 @@ class _Stat extends StatelessWidget {
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
         Text(label, style: RwText.label),
         SizedBox(height: 2),
-        Text(value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 17, fontWeight: FontWeight.w500)),
+        Text(value, style: TextStyle(fontFamily: RwFonts.display, fontSize: 17, fontWeight: FontWeight.w500)),
       ]);
 }
 

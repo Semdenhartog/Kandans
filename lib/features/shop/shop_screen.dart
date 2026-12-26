@@ -26,10 +26,10 @@ import '../../core/i18n.dart';
 class ShopScreen extends ConsumerWidget {
   const ShopScreen({super.key});
 
-  static const _bg = Color(0xFF0D0B08);
-  static const _gold = Color(0xFFD9BF92);
-  static const _goldLight = Color(0xFFF0DDB6);
-  static const _goldDeep = Color(0xFFB8955F);
+  static const _bg = Color(0xFF0A0A0A);
+  static const _gold = Color(0xFFFFFFFF);
+  static const _goldLight = Color(0xFFFFFFFF);
+  static const _goldDeep = Color(0xFFFFFFFF);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -413,7 +413,7 @@ class _FramedPoster extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF2A241C), Color(0xFF1A160F)],
+            colors: [Color(0xFF2A2A28), Color(0xFF1A1A19)],
           ),
         ),
         child: Center(
@@ -424,11 +424,11 @@ class _FramedPoster extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(3),
                 decoration: const BoxDecoration(
-                  color: Color(0xFF0B0A08),
-                  boxShadow: [BoxShadow(color: Color(0x99000000), blurRadius: 14, offset: Offset(0, 8))],
+                  color: Color(0xFF0A0A0A),
+                  boxShadow: [BoxShadow(color: Color(0x990A0A0A), blurRadius: 14, offset: Offset(0, 8))],
                 ),
                 child: Container(
-                  color: const Color(0xFFF7F3EC),
+                  color: const Color(0xFFFFFFFF),
                   padding: const EdgeInsets.all(8),
                   child: IgnorePointer(child: ClipRect(child: child)),
                 ),
@@ -451,13 +451,13 @@ class _Feature extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0x55D9BF92)),
+        border: Border.all(color: const Color(0x55FFFFFF)),
         borderRadius: BorderRadius.circular(999),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 14, color: const Color(0xFFD9BF92)),
+        Icon(icon, size: 14, color: const Color(0xFFFFFFFF)),
         const SizedBox(width: 6),
-        Flexible(child: Text(text, style: const TextStyle(color: Color(0xFFE9DFCD), fontSize: 13, fontWeight: FontWeight.w600))),
+        Flexible(child: Text(text, style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 13, fontWeight: FontWeight.w600))),
       ]),
     );
   }

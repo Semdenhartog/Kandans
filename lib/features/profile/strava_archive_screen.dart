@@ -290,7 +290,7 @@ class _StravaArchiveScreenState extends ConsumerState<StravaArchiveScreen> {
                 child: Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Text('$_added',
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 46, fontWeight: FontWeight.w500, height: 1, color: RwColors.text, letterSpacing: -1.8)),
+                        style: TextStyle(fontFamily: RwFonts.display, fontSize: 46, fontWeight: FontWeight.w500, height: 1, color: RwColors.text, letterSpacing: -1.8)),
                     Text('runs toegevoegd', style: TextStyle(color: RwColors.muted, fontSize: 13)),
                   ]),
                 ),

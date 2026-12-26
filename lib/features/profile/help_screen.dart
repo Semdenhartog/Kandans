@@ -87,7 +87,7 @@ class HelpScreen extends StatelessWidget {
         children: [
           Text(calmCase('VEELGESTELDE VRAGEN'), style: RwText.overline),
           const SizedBox(height: 8),
-          Card(
+          FlatCard(
             child: Column(children: [
               for (final (q, a) in helpFaq)
                 ExpansionTile(
@@ -127,7 +127,7 @@ class HelpScreen extends StatelessWidget {
           const SizedBox(height: 20),
           Text(calmCase('WOORDENLIJST'), style: RwText.overline),
           const SizedBox(height: 8),
-          Card(
+          FlatCard(
             child: Column(children: [
               for (final (w, a) in helpGlossary)
                 ListTile(

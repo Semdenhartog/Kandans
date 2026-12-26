@@ -58,7 +58,7 @@ class _ConnectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
         color: RwColors.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m), side: BorderSide(color: RwColors.hairline)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m), side: BorderSide.none),
         child: InkWell(
           borderRadius: BorderRadius.circular(RwRadius.m),
           onTap: onTap,
@@ -93,7 +93,6 @@ class DateTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: RwColors.background,
         borderRadius: BorderRadius.circular(RwRadius.s),
-        border: Border.all(color: RwColors.hairline),
       ),
       clipBehavior: Clip.antiAlias,
       // Schaalt mee omlaag bij grote letters, zodat de tegel altijd past.
@@ -105,7 +104,7 @@ class DateTile extends StatelessWidget {
           color: RwColors.accent,
           padding: const EdgeInsets.symmetric(vertical: 3),
           alignment: Alignment.center,
-          child: Text(month, style: SectionLabel.style(color: const Color(0xFF1A1410)).copyWith(fontWeight: FontWeight.w700)),
+          child: Text(month, style: SectionLabel.style(color: const Color(0xFF1A1A19)).copyWith(fontWeight: FontWeight.w700)),
         ),
         Padding(
           padding: const EdgeInsets.only(top: 2),
@@ -137,7 +136,7 @@ class ClubEventCard extends StatelessWidget {
     ].join(' · ');
     return Material(
       color: RwColors.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m), side: BorderSide(color: RwColors.hairline)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m), side: BorderSide.none),
       child: InkWell(
         borderRadius: BorderRadius.circular(RwRadius.m),
         onTap: onTap,

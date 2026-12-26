@@ -25,7 +25,7 @@ class ZonesDonut extends StatelessWidget {
         builder: (_, t, child) => CustomPaint(painter: _DonutPainter(seconds, colors, t), child: child),
         child: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(center, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 20, height: 1.1, letterSpacing: -0.8)),
+            Text(center, style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, height: 1.1, letterSpacing: -0.8)),
             Text(caption, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ]),
         ),

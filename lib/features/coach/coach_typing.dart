@@ -43,7 +43,6 @@ class _CoachTypingState extends State<CoachTyping> with SingleTickerProviderStat
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
               color: RwColors.surface,
-              border: Border.all(color: RwColors.hairline),
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(RwRadius.m),
                 topRight: Radius.circular(RwRadius.m),

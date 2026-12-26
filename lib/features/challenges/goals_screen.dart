@@ -42,7 +42,7 @@ class GoalsScreen extends ConsumerWidget {
             const SizedBox(height: 12),
             const BingoCardView(),
             const SizedBox(height: 12),
-            Card(
+            FlatCard(
               child: Column(children: [
                 ListTile(
                   leading: TileIcon(Icons.emoji_events_outlined),

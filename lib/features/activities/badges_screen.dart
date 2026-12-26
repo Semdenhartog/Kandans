@@ -70,7 +70,7 @@ class BadgesScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text('$earned van ${all.length} verdiend',
-              style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w500, letterSpacing: -1.0)),
+              style: const TextStyle(fontFamily: RwFonts.display, fontSize: 24, fontWeight: FontWeight.w500, letterSpacing: -1.0)),
           const SizedBox(height: 4),
           Text('Tik op een badge voor meer uitleg.', style: TextStyle(color: RwColors.subtle)),
           const SizedBox(height: 10),
@@ -88,7 +88,7 @@ class BadgesScreen extends ConsumerWidget {
               Expanded(child: Text(calmCase(cat.title), style: RwText.overline)),
               Text(
                 '${all.where((b) => b.category == cat && b.earned).length}/${all.where((b) => b.category == cat).length}',
-                style: TextStyle(color: RwColors.subtle, fontSize: 13, fontFeatures: rwTnum),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13),
               ),
             ]),
             if (cat.subtitle != null) ...[
@@ -142,7 +142,7 @@ class BadgeTile extends StatelessWidget {
               children: [
                 _MedalShowcase(badge: b, color: color),
                 const SizedBox(height: 8),
-                Text(b.title, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
+                Text(b.title, style: const TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
                 const SizedBox(height: 4),
                 Text(b.description, textAlign: TextAlign.center, style: TextStyle(color: RwColors.muted)),
                 const SizedBox(height: 8),
@@ -237,7 +237,6 @@ class _MedalState extends State<_Medal> with SingleTickerProviderStateMixin {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: RwColors.bar.withValues(alpha: 0.4),
-              border: Border.all(color: RwColors.border, width: 1.5),
             ),
             child: Icon(badgeIcon(b.icon), size: size * 0.42, color: RwColors.subtle),
           ),
@@ -504,9 +503,9 @@ class _RibbonPainter extends CustomPainter {
 
 /// Metaalkleur per niveau: brons, zilver, goud, platina.
 Color tierColor(bd.BadgeTier t) => switch (t) {
-      bd.BadgeTier.bronze => const Color(0xFFB0703C),
+      bd.BadgeTier.bronze => const Color(0xFFFFFFFF),
       bd.BadgeTier.silver => const Color(0xFFA9B0B7),
-      bd.BadgeTier.gold => const Color(0xFFD6AE4E),
+      bd.BadgeTier.gold => const Color(0xFFFFFFFF),
       bd.BadgeTier.platinum => const Color(0xFF8DB9CB),
     };
 

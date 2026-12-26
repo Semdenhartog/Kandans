@@ -95,7 +95,7 @@ class _HeartRateScreenState extends State<HeartRateScreen> {
                           Icon(Icons.favorite, color: bpm == null ? RwColors.subtle : RwColors.danger, size: 36),
                           const SizedBox(width: 12),
                           Text(bpm == null ? '–' : '$bpm',
-                              style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 48, fontWeight: FontWeight.w500, letterSpacing: -1.9)),
+                              style: const TextStyle(fontFamily: RwFonts.display, fontSize: 48, fontWeight: FontWeight.w500, letterSpacing: -1.9)),
                           const SizedBox(width: 6),
                           Text('bpm', style: TextStyle(color: RwColors.muted)),
                           const Spacer(),
@@ -158,7 +158,7 @@ class _HeartRateScreenState extends State<HeartRateScreen> {
                     style: TextStyle(color: RwColors.muted)),
               ),
             for (final d in _found.values)
-              Card(
+              FlatCard(
                 child: ListTile(
                   leading: TileIcon(Icons.monitor_heart_outlined, color: RwColors.accent),
                   title: Text(d.name.isEmpty ? 'Onbekende band' : d.name),
@@ -280,7 +280,7 @@ class _StrideSensorCardState extends State<_StrideSensorCard> {
                 Icon(Icons.directions_run, color: cad == null ? RwColors.subtle : RwColors.accent, size: 32),
                 const SizedBox(width: 12),
                 Text(cad == null ? '–' : '$cad',
-                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 40, fontWeight: FontWeight.w500, letterSpacing: -1.6)),
+                    style: const TextStyle(fontFamily: RwFonts.display, fontSize: 40, fontWeight: FontWeight.w500, letterSpacing: -1.6)),
                 const SizedBox(width: 6),
                 Text(tr('stappen/min'), style: TextStyle(color: RwColors.muted)),
               ]),

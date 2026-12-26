@@ -202,7 +202,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(tr('Wat ga je lopen?'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
+                  Text(tr('Wat ga je lopen?'), style: TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
                   SizedBox(height: 12),
                   _TypePicker(
                     value: _type,
@@ -283,7 +283,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                         index: 0,
                         child: Text(
                           greeting,
-                          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1, fontFamily: RwFonts.display, fontFeatures: rwTnum),
+                          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1, fontFamily: RwFonts.display),
                         ),
                       ),
                     ),

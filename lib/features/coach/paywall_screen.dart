@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/i18n.dart';
 import '../../core/supabase.dart';
 import '../../core/theme.dart';
+import '../../shared/film.dart';
 import '../../data/repositories/repositories.dart';
 import '../../data/services/billing_service.dart';
 import '../../shared/widgets.dart';
@@ -91,270 +92,76 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final premium = serverPremium || storePremium;
 
     return Scaffold(
-      backgroundColor: Colors.black,
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(backgroundColor: Colors.transparent, surfaceTintColor: Colors.transparent, foregroundColor: RwColors.text),
-      // Altijd donker en goud, ook als de app licht staat.
-      body: DefaultTextStyle.merge(style: TextStyle(color: RwColors.text), child: Stack(children: [
-        const Positioned.fill(child: _GoldBackdrop()),
-        ListView(
-        padding: EdgeInsets.fromLTRB(22, MediaQuery.paddingOf(context).top + kToolbarHeight, 22, 32),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 32),
         children: [
-          const _Crest(),
-          const SizedBox(height: 18),
-          const Center(
-            child: Text('L I D M A A T S C H A P',
-                style: TextStyle(color: _gold, fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 0)),
+          FilmHero(
+            film: Film.baannacht,
+            height: 420,
+            size: 54,
+            title: tr('Een coach die je kent.'),
+            sub: tr('Vraag alles over je training, elke dag tot 30 keer.'),
+            top: Row(children: [
+              const BackButton(),
+              Expanded(child: Text(tr('Kadans Premium'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600))),
+            ]),
           ),
-          const SizedBox(height: 8),
-          const _GoldText(
-            'Kadans Premium',
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, height: 1.05, letterSpacing: -1.3),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Je eigen AI-hardloopcoach',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: RwColors.text),
-          ),
-          const SizedBox(height: 22),
-          const PremiumExample(gold: _gold),
-          const SizedBox(height: 22),
-          const _GoldRule(),
-          const SizedBox(height: 10),
-          const _Benefit(icon: Icons.chat_bubble_outline, text: 'Elke dag tot 30 vragen aan je coach'),
-          const _Benefit(icon: Icons.calendar_month_outlined, text: 'Trainingsweken op maat van je doel'),
-          const _Benefit(icon: Icons.flag_outlined, text: 'Wedstrijdplan: tempo, kleding en drinken'),
-          const _Benefit(icon: Icons.insights_outlined, text: 'Na elke run een persoonlijke analyse'),
-          const _Benefit(icon: Icons.auto_awesome_outlined, text: 'Luxe-posterstijlen en gouden deelkaart inbegrepen'),
-          const SizedBox(height: 10),
-          const _GoldRule(),
-          const SizedBox(height: 22),
-          if (!billing.isAvailable)
-            _DarkNote(
-              text: billing.isTestStoreKey
-                  ? tr('Deze versie gebruikt de testsleutel van RevenueCat. Die werkt alleen in een testversie van de app, '
-                      'niet in deze APK. Abonnementen zijn hier daarom nog niet beschikbaar.')
-                  : 'Abonnementen zijn binnenkort beschikbaar. Zodra de app in de Play Store staat, '
-                      'kun je hier je gratis proefmaand starten.',
-            )
-          else if (premium) ...[
-            _DarkNote(text: tr('Je hebt Kadans Premium. Bedankt voor je steun!')),
-            const SizedBox(height: 16),
-            _GoldButton(
-              onPressed: _busy ? null : _openCustomerCenter,
-              child: _busy
-                  ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: _ink))
-                  : Text(tr('Abonnement beheren'),
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: _ink, letterSpacing: 0)),
-            ),
-          ] else ...[
-            _GoldButton(
-              onPressed: _busy ? null : _openPaywall,
-              child: _busy
-                  ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: _ink))
-                  : Text(tr('Kies je lidmaatschap'),
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: _ink, letterSpacing: 0)),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              tr('Per maand, per jaar of één keer voor altijd. Abonnementen verlengen automatisch; '
-                  'opzeggen kan altijd in Google Play.'),
-              textAlign: TextAlign.center,
-              style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.5),
-            ),
-            const SizedBox(height: 14),
-            const _Promise(),
-          ],
-          const SizedBox(height: 16),
-          if (billing.isAvailable && !premium)
-            TextButton(
-              style: TextButton.styleFrom(foregroundColor: _gold),
-              onPressed: _busy ? null : _restore,
-              child: Text(tr('Aankoop terugzetten')),
-            ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: _gold),
-            onPressed: () => openPrivacy(context),
-            child: const Text('Privacyverklaring'),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              FilmRow(title: tr('Trainingsweken op maat'), sub: tr('Past zich aan als je een dag mist')),
+              FilmRow(title: tr('Wedstrijdplan'), sub: tr('Tempo, kleding en drinken')),
+              FilmRow(title: tr('Uitleg na elke run'), sub: tr('Wat ging goed, wat kan beter')),
+              FilmRow(title: tr('Alle posterstijlen'), sub: tr('En een extra deelkaart')),
+              const SizedBox(height: 24),
+              const PremiumExample(),
+              const SizedBox(height: 24),
+              if (!billing.isAvailable)
+                _Note(
+                  billing.isTestStoreKey
+                      ? tr('Deze versie gebruikt de testsleutel van RevenueCat. Die werkt alleen in een testversie van de app, '
+                          'niet in deze APK. Abonnementen zijn hier daarom nog niet beschikbaar.')
+                      : tr('Abonnementen zijn binnenkort beschikbaar. Zodra de app in de Play Store staat, '
+                          'kun je hier je gratis proefmaand starten.'),
+                )
+              else if (premium) ...[
+                _Note(tr('Je hebt Kadans Premium. Bedankt voor je steun.')),
+                const SizedBox(height: 16),
+                FilledButton(onPressed: _busy ? null : _openCustomerCenter, child: _label(tr('Abonnement beheren'))),
+              ] else ...[
+                FilledButton(onPressed: _busy ? null : _openPaywall, child: _label(tr('Kies je lidmaatschap'))),
+                const SizedBox(height: 10),
+                Text(
+                  tr('Per maand, per jaar of één keer voor altijd. Abonnementen verlengen automatisch; '
+                      'opzeggen kan altijd in Google Play.'),
+                  style: TextStyle(color: RwColors.subtle, fontSize: 15, height: 1.45),
+                ),
+                const SizedBox(height: 22),
+                for (final text in [
+                  tr('Wat gratis is, blijft gratis. We zetten nooit iets achter de betaalmuur dat je nu gratis hebt.'),
+                  tr('Gaat de prijs ooit omhoog, dan hoor je dat ruim van tevoren in de app.'),
+                  tr('Je runs zijn van jou: alles exporteren kan altijd, ook zonder Premium.'),
+                ])
+                  Padding(padding: const EdgeInsets.only(bottom: 12), child: _Note(text)),
+              ],
+              const SizedBox(height: 8),
+              if (billing.isAvailable && !premium) TextButton(onPressed: _busy ? null : _restore, child: Text(tr('Aankoop terugzetten'))),
+              TextButton(onPressed: () => openPrivacy(context), child: Text(tr('Privacyverklaring'))),
+            ]),
           ),
         ],
       ),
-      ])),
     );
   }
+
+  Widget _label(String text) =>
+      _busy ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: RwColors.accentDark)) : Text(text);
 }
 
-const _gold = Color(0xFFD9B45A);
-const _goldLight = Color(0xFFF6E3A1);
-const _goldDeep = Color(0xFF9C7A2A);
-const _ink = Color(0xFF1C1405);
-const _goldGradient = LinearGradient(
-  begin: Alignment.topLeft,
-  end: Alignment.bottomRight,
-  colors: [_goldLight, _gold, _goldDeep, _gold],
-  stops: [0, 0.38, 0.72, 1],
-);
-
-/// Zwart met een warme gouden gloed bovenin en een vleugje korrel.
-class _GoldBackdrop extends StatelessWidget {
-  const _GoldBackdrop();
-
-  @override
-  Widget build(BuildContext context) => const IgnorePointer(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, -1.05),
-              radius: 1.1,
-              colors: [Color(0x40D9B45A), Color(0x0FD9B45A), Color(0x00000000)],
-              stops: [0, 0.45, 1],
-            ),
-          ),
-        ),
-      );
-}
-
-/// Een gouden embleem dat zacht oplicht.
-class _Crest extends StatelessWidget {
-  const _Crest();
-
-  @override
-  Widget build(BuildContext context) => Center(
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0.85, end: 1),
-          duration: const Duration(milliseconds: 900),
-          curve: Curves.easeOutBack,
-          builder: (_, t, child) => Transform.scale(scale: t, child: child),
-          child: Container(
-            width: 92,
-            height: 92,
-            padding: const EdgeInsets.all(2.2),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: const SweepGradient(colors: [_goldLight, _gold, _goldDeep, _gold, _goldLight]),
-              boxShadow: [BoxShadow(color: _gold.withValues(alpha: 0.35), blurRadius: 40, spreadRadius: 2)],
-            ),
-            child: Container(
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(center: Alignment(-0.3, -0.4), colors: [Color(0xFF231B0B), Color(0xFF0A0804)]),
-              ),
-              child: ShaderMask(
-                shaderCallback: (r) => _goldGradient.createShader(r),
-                child: const Icon(Icons.auto_awesome, size: 40, color: Colors.white),
-              ),
-            ),
-          ),
-        ),
-      );
-}
-
-class _GoldText extends StatelessWidget {
-  const _GoldText(this.text, {required this.style});
-  final String text;
-  final TextStyle style;
-
-  @override
-  Widget build(BuildContext context) => ShaderMask(
-        shaderCallback: (r) => _goldGradient.createShader(r),
-        child: Text(text, textAlign: TextAlign.center, style: style.copyWith(color: Colors.white)),
-      );
-}
-
-class _GoldRule extends StatelessWidget {
-  const _GoldRule();
-
-  @override
-  Widget build(BuildContext context) => Container(
-        height: 1,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(colors: [_gold.withValues(alpha: 0), _gold.withValues(alpha: 0.55), _gold.withValues(alpha: 0)]),
-        ),
-      );
-}
-
-class _GoldButton extends StatelessWidget {
-  const _GoldButton({required this.onPressed, required this.child});
-  final VoidCallback? onPressed;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: _goldGradient,
-          // Blok, net als de andere knoppen (12-11).
-          borderRadius: BorderRadius.circular(RwRadius.s),
-          boxShadow: [BoxShadow(color: _gold.withValues(alpha: 0.35), blurRadius: 24, offset: const Offset(0, 8))],
-        ),
-        child: FilledButton(
-          onPressed: onPressed,
-          style: FilledButton.styleFrom(
-            backgroundColor: Colors.transparent,
-            disabledBackgroundColor: Colors.transparent,
-            shadowColor: Colors.transparent,
-            foregroundColor: _ink,
-            minimumSize: const Size.fromHeight(56),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.s)),
-          ),
-          child: child,
-        ),
-      );
-}
-
-class _Benefit extends StatelessWidget {
-  const _Benefit({required this.icon, required this.text});
-  final IconData icon;
+class _Note extends StatelessWidget {
+  const _Note(this.text);
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(
-          children: [
-            Icon(icon, color: _gold, size: 20),
-            const SizedBox(width: 12),
-            Expanded(child: Text(text, style: const TextStyle(height: 1.4))),
-          ],
-        ),
-      );
-}
-
-/// Onze belofte (antwoord op de grootste ergernis bij andere loopapps: gratis functies die achter een betaalmuur verdwijnen).
-class _Promise extends StatelessWidget {
-  const _Promise();
-
-  @override
-  Widget build(BuildContext context) => Column(children: [
-        for (final (icon, text) in [
-          (Icons.lock_open, 'Wat gratis is, blijft gratis. We zetten nooit iets achter de betaalmuur dat je nu gratis hebt.'),
-          (Icons.notifications_active_outlined, 'Gaat de prijs ooit omhoog, dan hoor je dat ruim van tevoren in de app.'),
-          (Icons.download_outlined, 'Je runs zijn van jou: alles exporteren kan altijd, ook zonder Premium.'),
-        ])
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(icon, size: 16, color: _gold),
-              const SizedBox(width: 10),
-              Expanded(child: Text(text, style: TextStyle(color: RwColors.muted, fontSize: 13, height: 1.45))),
-            ]),
-          ),
-      ]);
-}
-
-/// Mededeling in de donker-gouden stijl van Premium (ook als de app licht staat).
-class _DarkNote extends StatelessWidget {
-  const _DarkNote({required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: RwColors.surface,
-          borderRadius: BorderRadius.circular(RwRadius.m),
-          border: Border.all(color: _gold.withValues(alpha: 0.45)),
-        ),
-        child: Text(text, style: TextStyle(color: RwColors.muted, height: 1.5)),
-      );
+  Widget build(BuildContext context) => Text(text, style: TextStyle(color: RwColors.muted, fontSize: 17, height: 1.45));
 }

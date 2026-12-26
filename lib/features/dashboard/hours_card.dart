@@ -111,7 +111,7 @@ class _Readout extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: Text(value, maxLines: 1,
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 20, height: 1.1, letterSpacing: -0.8))),
+                      style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, height: 1.1, letterSpacing: -0.8))),
             ),
             Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ]),

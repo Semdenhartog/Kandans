@@ -86,24 +86,8 @@ class ProfileScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        leading: const BackToTabButton(),
-        title: Text(tr('Ik')),
-        actions: [
-          IconButton(
-            tooltip: tr('Zoeken in Ik'),
-            icon: Icon(Icons.search),
-            onPressed: () => showSettingsSearch(context),
-          ),
-          IconButton(
-            tooltip: tr('Hulp'),
-            icon: Icon(Icons.help_outline),
-            onPressed: () => openHelp(context),
-          ),
-        ],
-      ),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: const EdgeInsets.only(bottom: 32),
         children: [
           Consumer(builder: (context, ref, _) {
             final runs = ref.watch(activitiesProvider).value ?? <Activity>[];
@@ -115,28 +99,28 @@ class ProfileScreen extends ConsumerWidget {
             }
             final p = profile.value;
             final name = (p?.fullName?.trim().isNotEmpty ?? false) ? p!.fullName!.trim() : (p?.displayName ?? '');
-            return Padding(
-              padding: EdgeInsets.only(top: 4, bottom: 4),
-              child: MemberCard(
+            return MemberCard(
+                top: Row(children: [
+                  const BackToTabButton(),
+                  const Spacer(),
+                  IconButton(tooltip: tr('Zoeken in Ik'), icon: const Icon(Icons.search), onPressed: () => showSettingsSearch(context)),
+                  IconButton(tooltip: tr('Hulp'), icon: const Icon(Icons.help_outline), onPressed: () => openHelp(context)),
+                ]),
                 name: name,
-                email: user?.email ?? '',
                 runs: runs.length,
                 km: km,
                 badges: badges,
                 since: since?.toLocal(),
                 premium: p?.isPremium ?? false,
                 onBadges: () => openBadges(context),
-              ),
-            );
+              );
           }),
           Padding(
-            padding: EdgeInsets.only(top: 10, left: 4),
-            child: Text(user?.email ?? '', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
-          ),
-          SizedBox(height: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           ShopTile(),
           const _SectionTitle('INSTELLINGEN'),
-          Card(
+          FlatCard(
             child: Column(
               children: [
                 Consumer(builder: (context, ref, _) {
@@ -149,7 +133,7 @@ class ProfileScreen extends ConsumerWidget {
                     onTap: () => _pickRain(context, ref),
                   );
                 }),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 // Je doel (uit de rondleiding), later aan te passen. Gaat mee naar de coach.
                 ValueListenableBuilder<RunGoal?>(
                   valueListenable: runGoalNotifier,
@@ -173,7 +157,7 @@ class ProfileScreen extends ConsumerWidget {
                     },
                   ),
                 ),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 Consumer(builder: (context, ref, _) {
                   final feel = ref.watch(clothingFeelProvider);
                   return ListTile(
@@ -192,7 +176,7 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                   );
                 }),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 Consumer(builder: (context, ref, _) {
                   final pollen = ref.watch(pollenSensitivityProvider);
                   return ListTile(
@@ -211,7 +195,7 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                   );
                 }),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 Consumer(builder: (context, ref, _) {
                   final dog = ref.watch(dogModeProvider);
                   return SwitchListTile(
@@ -230,7 +214,7 @@ class ProfileScreen extends ConsumerWidget {
           const _SectionTitle('KOPPELINGEN'),
           ConnectionsCard(),
           SizedBox(height: 8),
-          Card(
+          FlatCard(
             child: ListTile(
               leading: TileIcon(Icons.monitor_heart_outlined),
               title: Text(tr('Hartslagband en loopsensor')),
@@ -240,25 +224,25 @@ class ProfileScreen extends ConsumerWidget {
             ),
           ),
           const _SectionTitle('VEILIGHEID EN MELDINGEN'),
-          Card(
+          FlatCard(
             child: Column(
               children: [
                 ReminderTile(),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 RunPauseTile(),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 EmergencyContactTile(),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 FingerprintTile(),
               ],
             ),
           ),
           const _SectionTitle('ACCOUNT'),
-          Card(
+          FlatCard(
             child: Column(
               children: [
                 AppearanceTile(),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 ListTile(
                   leading: TileIcon(Icons.help_outline),
                   title: Text(tr('Hulp en veelgestelde vragen')),
@@ -266,7 +250,7 @@ class ProfileScreen extends ConsumerWidget {
                   trailing: Icon(Icons.chevron_right),
                   onTap: () => openHelp(context),
                 ),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 ListTile(
                   leading: TileIcon(Icons.workspace_premium_outlined, color: RwColors.accent),
                   title: Text(tr('Kadans Premium')),
@@ -276,7 +260,7 @@ class ProfileScreen extends ConsumerWidget {
                   trailing: Icon(Icons.chevron_right),
                   onTap: () => context.push('/premium'),
                 ),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 ListTile(
                   leading: TileIcon(Icons.favorite_border, color: RwColors.accent),
                   title: Text(tr('Vertel een vriend over Kadans')),
@@ -292,30 +276,31 @@ class ProfileScreen extends ConsumerWidget {
                     openShareApp(context, name: p == null || p.displayName == 'loper' ? '' : p.displayName, friendCode: code);
                   },
                 ),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 ListTile(
                   leading: TileIcon(Icons.privacy_tip_outlined),
                   title: Text(tr('Privacyverklaring')),
                   onTap: () => openPrivacy(context),
                 ),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 const HealthConsentTile(),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 ListTile(
                   leading: TileIcon(Icons.description_outlined),
                   title: Text(tr('Algemene voorwaarden')),
                   onTap: () => launchUrl(Uri.parse('${AppConfig.siteUrl}/voorwaarden.html'), mode: LaunchMode.externalApplication).catchError((_) => false),
                 ),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 ListTile(
                   leading: TileIcon(Icons.download_outlined),
                   title: Text(tr('Mijn gegevens kopiëren')),
                   subtitle: Text(tr('Al je gegevens als tekst (AVG)')),
                   onTap: () => _export(context, ref),
                 ),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 ListTile(
                   leading: TileIcon(Icons.logout),
+                  subtitle: user?.email == null ? null : Text(user!.email!),
                   title: Text(tr('Uitloggen')),
                   onTap: () async {
                     await OfflineCache.clear();
@@ -323,7 +308,7 @@ class ProfileScreen extends ConsumerWidget {
                     await ref.read(supabaseProvider).auth.signOut();
                   },
                 ),
-                Divider(height: 1, indent: 56),
+                Divider(height: 1),
                 ListTile(
                   leading: TileIcon(Icons.delete_forever_outlined, color: RwColors.danger),
                   title: Text(tr('Account verwijderen'), style: TextStyle(color: RwColors.danger)),
@@ -337,8 +322,10 @@ class ProfileScreen extends ConsumerWidget {
             child: TextButton(
               style: TextButton.styleFrom(foregroundColor: RwColors.subtle, textStyle: TextStyle(fontSize: 13)),
               onPressed: () => openSources(context),
-              child: Text(tr('Kadans · bronnen en licenties')),
+              child: Text(tr('Bronnen en licenties')),
             ),
+          ),
+            ]),
           ),
         ],
       ),
@@ -460,8 +447,7 @@ class _BucketChart extends StatelessWidget {
                     // Hoeveel sneller dan bij je langzaamste temperatuur.
                     Text(
                       speeds[k] / minS - 1 < 0.005 ? '–' : '+${((speeds[k] / minS - 1) * 100).round()}%',
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, fontFeatures: rwTnum,
-                          color: speeds[k] == maxS ? RwColors.accent : RwColors.subtle),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700,                           color: speeds[k] == maxS ? RwColors.accent : RwColors.subtle),
                     ),
                     SizedBox(height: 3),
                     Flexible(
@@ -518,7 +504,7 @@ Future<void> _pickRain(BuildContext context, WidgetRef ref) async {
             Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Text(tr('Hoe erg vind je regen?'),
-                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
+                  style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
             ),
             for (final r in RainPreference.values)
               ListTile(
@@ -563,7 +549,7 @@ Future<void> _pickOption<T>(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
             padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Text(tr(title), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
+            child: Text(tr(title), style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
           ),
           for (final v in values)
             ListTile(

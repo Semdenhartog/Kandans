@@ -116,7 +116,7 @@ class _Cell extends StatelessWidget {
               Text(label, style: TextStyle(fontSize: 13, color: RwColors.subtle)),
               const SizedBox(height: 4),
               Text(value,
-                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w500, color: color, letterSpacing: -1.0)),
+                  style: TextStyle(fontFamily: RwFonts.display, fontSize: 24, fontWeight: FontWeight.w500, color: color, letterSpacing: -1.0)),
               Text(sub, style: TextStyle(fontSize: 13, color: RwColors.muted)),
             ],
           ),
@@ -193,7 +193,7 @@ class _AgeGradeCard extends ConsumerWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Text('${top.$2.toStringAsFixed(1).replaceAll('.', ',')}%',
-              style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 34, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.4)),
+              style: TextStyle(fontFamily: RwFonts.display, fontSize: 34, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.4)),
           const SizedBox(width: 10),
           Expanded(
             child: Padding(

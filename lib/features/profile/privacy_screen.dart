@@ -73,7 +73,6 @@ class PrivacyScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: RwColors.surface,
                     borderRadius: BorderRadius.circular(RwRadius.m),
-                    border: Border.all(color: RwColors.border),
                   ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(b.text, style: const TextStyle(fontWeight: FontWeight.w700, height: 1.35)),

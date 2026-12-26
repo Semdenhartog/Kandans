@@ -124,7 +124,6 @@ class _PhotosCardState extends ConsumerState<PhotosCard> {
                     width: 110,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(RwRadius.m),
-                      border: Border.all(color: RwColors.border, width: 1.5),
                     ),
                     alignment: Alignment.center,
                     child: _busy

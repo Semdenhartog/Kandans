@@ -152,7 +152,7 @@ class _ShareRunScreenState extends ConsumerState<ShareRunScreen> {
                           ? BoxDecoration(
                               borderRadius: BorderRadius.circular(RwRadius.m),
                               gradient: LinearGradient(
-                                colors: [Color(0xFF2E3A46), Color(0xFF4A3A2E)],
+                                colors: [Color(0xFF2A2A28), Color(0xFF2A2A28)],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                               ),
@@ -335,12 +335,12 @@ class RunShareCard extends StatelessWidget {
                   ? LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [Color(0xFF1E170B), Color(0xFF0A0806), Color(0xFF15100A)],
+                      colors: [Color(0xFF1A1A19), Color(0xFF0A0A0A), Color(0xFF1A1A19)],
                     )
               : LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xFF17171B), RwColors.background],
+                  colors: [Color(0xFF1A1A19), RwColors.background],
                 ),
         ),
         child: Stack(
@@ -355,7 +355,7 @@ class RunShareCard extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0xCC09090B), Color(0x0009090B), Color(0x0009090B), Color(0xF209090B)],
+                        colors: [Color(0xCC0A0A0A), Color(0x000A0A0A), Color(0x000A0A0A), Color(0xF20A0A0A)],
                         stops: [0, 0.2, 0.5, 0.78],
                       ),
                     ),
@@ -376,7 +376,7 @@ class RunShareCard extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Color(0x99000000), Color(0x33000000), Color(0xE6000000)],
+                      colors: [Color(0x990A0A0A), Color(0x330A0A0A), Color(0xE60A0A0A)],
                     ),
                   ),
                 ),
@@ -413,7 +413,7 @@ class RunShareCard extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(24, 22, 24, 20),
               child: DefaultTextStyle.merge(
                 // Sticker: zachte schaduw, zodat de tekst op elke foto leesbaar is.
-                style: TextStyle(shadows: sticker ? [Shadow(color: Color(0x99000000), blurRadius: 8, offset: Offset(0, 1))] : null),
+                style: TextStyle(shadows: sticker ? [Shadow(color: Color(0x990A0A0A), blurRadius: 8, offset: Offset(0, 1))] : null),
                 child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -478,8 +478,7 @@ class RunShareCard extends StatelessWidget {
                       _goldIf(gold, Text(
                         km,
                         style: TextStyle(
-                          fontFamily: RwFonts.display, fontFeatures: rwTnum,
-                          fontSize: 76,
+                          fontFamily: RwFonts.display,                           fontSize: 76,
                           fontWeight: FontWeight.w500,
                           height: 1,
                           color: fg,
@@ -488,7 +487,7 @@ class RunShareCard extends StatelessWidget {
                       )),
                       const SizedBox(width: 6),
                       Text(tr('km'),
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w500, color: fg, letterSpacing: -1.0),
+                        style: TextStyle(fontFamily: RwFonts.display, fontSize: 26, fontWeight: FontWeight.w500, color: fg, letterSpacing: -1.0),
                       ),
                     ],
                   ),
@@ -536,7 +535,7 @@ class RunShareCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.fade,
               softWrap: false,
-              style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, color: fg, letterSpacing: -0.8),
+              style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, color: fg, letterSpacing: -0.8),
             ),
           ],
         ),
@@ -654,7 +653,7 @@ class _ShareMap extends StatelessWidget {
           baseTileLayer(false),
           PolylineLayer(polylines: [
             Polyline(points: pts, strokeWidth: 12, color: RwColors.accent.withValues(alpha: 0.25)),
-            Polyline(points: pts, strokeWidth: 4.5, color: RwColors.accent, borderStrokeWidth: 1.5, borderColor: Color(0xFF7A3300)),
+            Polyline(points: pts, strokeWidth: 4.5, color: RwColors.accent, borderStrokeWidth: 1.5, borderColor: Color(0xFF2A2A28)),
           ]),
           CircleLayer(circles: [
             CircleMarker(point: pts.last, radius: 6, color: Colors.white, borderColor: RwColors.accent, borderStrokeWidth: 3),
@@ -673,7 +672,7 @@ Widget _goldIf(bool on, Widget child) => !on
         shaderCallback: (r) => LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFF3DC95), luxeGold, Color(0xFF9C7A2E), Color(0xFFE8C977)],
+          colors: [Color(0xFFFFFFFF), luxeGold, Color(0xFFADADA8), Color(0xFFFFFFFF)],
           stops: [0, 0.4, 0.75, 1],
         ).createShader(r),
         child: child,

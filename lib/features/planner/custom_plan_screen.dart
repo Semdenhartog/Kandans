@@ -26,16 +26,16 @@ void openCustomPlan(BuildContext context, {PlanWishes? wishes}) {
 const _wishesKey = 'custom_plan_wishes';
 
 // Altijd donker-goud (luxe), ook als de app op licht staat.
-const _bg = Color(0xFF13110E);
-const _surface = Color(0xFF1C1814);
-const _surfaceHigh = Color(0xFF25201B);
-const _line = Color(0xFF352E26);
-const _gold = Color(0xFFD9BF92);
-const _goldDeep = Color(0xFFB8955F);
-const _text = Color(0xFFF1E9DC);
-const _muted = Color(0xFFBDB1A0);
-const _subtle = Color(0xFF94897A);
-const _onGold = Color(0xFF1A1510);
+const _bg = Color(0xFF1A1A19);
+const _surface = Color(0xFF1A1A19);
+const _surfaceHigh = Color(0xFF1A1A19);
+const _line = Color(0xFF2A2A28);
+const _gold = Color(0xFFFFFFFF);
+const _goldDeep = Color(0xFFFFFFFF);
+const _text = Color(0xFFFFFFFF);
+const _muted = Color(0xFFFFFFFF);
+const _subtle = Color(0xFFFFFFFF);
+const _onGold = Color(0xFF1A1A19);
 
 const _dayShort = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
 const _dayLong = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag'];
@@ -47,14 +47,14 @@ String _hours(int minutes) => minutes >= 60 ? '${minutes ~/ 60}u${(minutes % 60)
 Color kindColor(SessionKind k) => switch (k) {
       SessionKind.easy => const Color(0xFF8CC99A),
       SessionKind.long => const Color(0xFF8FB3D9),
-      SessionKind.tempo => const Color(0xFFE6C16A),
+      SessionKind.tempo => const Color(0xFFFFFFFF),
       SessionKind.interval => _gold,
       SessionKind.race => const Color(0xFFEF7F78),
     };
 
 Color phaseColor(PlanPhase p) => switch (p) {
       PlanPhase.start || PlanPhase.basis => const Color(0xFF6E7F63),
-      PlanPhase.opbouw => const Color(0xFF8C7652),
+      PlanPhase.opbouw => const Color(0xFFFFFFFF),
       PlanPhase.piek => _gold,
       PlanPhase.afbouw => const Color(0xFF8FB3D9),
       PlanPhase.herstel => const Color(0xFF8CC99A),
@@ -371,7 +371,7 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(child: Text(label, style: const TextStyle(color: _text, fontWeight: FontWeight.w600))),
-          Text(shown(value), style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, color: _gold, fontFeatures: rwTnum, letterSpacing: -0.8)),
+          Text(shown(value), style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, color: _gold, letterSpacing: -0.8)),
         ]),
         Slider(
           value: value.clamp(min, max),
@@ -445,7 +445,7 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
         Padding(
           padding: const EdgeInsets.only(top: 8),
           child: Text(trf('Let op: {n} weken is kort voor een {doel}. Het schema bouwt voorzichtig op.', {'n': '$weeks', 'doel': tr(g.label)}),
-              style: const TextStyle(color: Color(0xFFE6C16A), fontSize: 13)),
+              style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 13)),
         ),
     ]);
   }
@@ -457,7 +457,7 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
           child: TextField(
             controller: c,
             keyboardType: TextInputType.datetime,
-            style: const TextStyle(color: _text, fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, fontFeatures: rwTnum, letterSpacing: -0.8),
+            style: const TextStyle(color: _text, fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, letterSpacing: -0.8),
             decoration: InputDecoration(
               labelText: label,
               hintText: hint,
@@ -676,7 +676,7 @@ class _Hero extends StatelessWidget {
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
-                  child: Text(s.$1, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 24, color: _text, fontFeatures: rwTnum, letterSpacing: -1.0)),
+                  child: Text(s.$1, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 24, color: _text, letterSpacing: -1.0)),
                 ),
                 Text(s.$2, maxLines: 2, style: const TextStyle(fontSize: 13, color: _subtle, height: 1.2)),
               ]),
@@ -702,12 +702,12 @@ class _Warning extends StatelessWidget {
         margin: const EdgeInsets.only(top: 10),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: const Color(0xFF2A2116),
+          color: const Color(0xFF1A1A19),
           borderRadius: BorderRadius.circular(RwRadius.m),
-          border: Border.all(color: const Color(0xFF6B5320)),
+          border: Border.all(color: const Color(0xFF3A3A37)),
         ),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.info_outline, color: Color(0xFFE6C16A), size: 18),
+          const Icon(Icons.info_outline, color: Color(0xFFFFFFFF), size: 18),
           const SizedBox(width: 10),
           Expanded(child: Text(tr(text), style: const TextStyle(color: _text, fontSize: 13, height: 1.45))),
         ]),
@@ -822,7 +822,7 @@ class _PaceTable extends StatelessWidget {
         for (final (i, z) in plan.paces.indexed) ...[
           if (i > 0) const Divider(height: 18, color: _line),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: 4, height: 34, color: [const Color(0xFF8CC99A), const Color(0xFF8FB3D9), const Color(0xFFE6C16A), _gold, const Color(0xFFEF7F78)][i]),
+            Container(width: 4, height: 34, color: [const Color(0xFF8CC99A), const Color(0xFF8FB3D9), const Color(0xFFFFFFFF), _gold, const Color(0xFFEF7F78)][i]),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -833,7 +833,7 @@ class _PaceTable extends StatelessWidget {
             const SizedBox(width: 8),
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Text('${fmtPace(z.from)}–${fmtPace(z.to)}',
-                  style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 17, color: _gold, fontFeatures: rwTnum)),
+                  style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 17, color: _gold)),
               Text(trf('/km · zwaarte {r}', {'r': z.rpe}), style: const TextStyle(color: _subtle, fontSize: 13)),
             ]),
           ]),
@@ -869,7 +869,7 @@ class _WeekCard extends StatelessWidget {
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
           title: Row(children: [
             Text(week.number.toString().padLeft(2, '0'),
-                style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 22, color: _gold, fontFeatures: rwTnum, letterSpacing: -0.9)),
+                style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 22, color: _gold, letterSpacing: -0.9)),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -954,7 +954,7 @@ class _RunRow extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('${item.minutes}′', style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, color: _text, fontFeatures: rwTnum)),
+            Text('${item.minutes}′', style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, color: _text)),
             Text('${item.rpe}/10', style: TextStyle(color: c, fontSize: 13, fontWeight: FontWeight.w600)),
           ]),
         ]),

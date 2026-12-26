@@ -72,7 +72,7 @@ const _sandMap = ColorFilter.matrix(<double>[
 ColorFilter mapFilter({bool photo = false}) => photo ? _dimPhoto : (RwColors.isDark ? _darkMap : _sandMap);
 
 /// Ondergrond terwijl de kaart laadt.
-Color get mapBackground => RwColors.isDark ? const Color(0xFF161D2A) : const Color(0xFFE4DCCD);
+Color get mapBackground => RwColors.isDark ? const Color(0xFF1A1A19) : const Color(0xFFFFFFFF);
 
 /// Rand om de routelijn, zodat hij loskomt van de kaart.
 Color get routeHalo => RwColors.isDark ? Colors.black.withValues(alpha: 0.8) : Colors.white.withValues(alpha: 0.9);
@@ -284,7 +284,7 @@ class _RouteMapState extends State<RouteMap> with SingleTickerProviderStateMixin
                 padding: EdgeInsets.fromLTRB(32, 32 + pad.top, 32, 40 + pad.bottom),
                 maxZoom: 17,
               ),
-              backgroundColor: photo ? const Color(0xFF1B1D1A) : mapBackground,
+              backgroundColor: photo ? const Color(0xFF1A1A19) : mapBackground,
               minZoom: 6,
               maxZoom: 19,
               interactionOptions: InteractionOptions(
@@ -489,8 +489,7 @@ class _KmBadge extends StatelessWidget {
         child: Text(
           '$km',
           style: TextStyle(
-            fontFamily: RwFonts.display, fontFeatures: rwTnum,
-            fontWeight: FontWeight.w500,
+            fontFamily: RwFonts.display,             fontWeight: FontWeight.w500,
             fontSize: 13,
             color: RwColors.text,
             height: 1,
@@ -541,7 +540,7 @@ class _RoundButton extends StatelessWidget {
         message: tooltip,
         child: Material(
           color: RwColors.background.withValues(alpha: 0.88),
-          shape: CircleBorder(side: BorderSide(color: RwColors.border)),
+          shape: CircleBorder(side: BorderSide.none),
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: onTap,
@@ -594,7 +593,6 @@ class _LayerToggle extends StatelessWidget {
       decoration: BoxDecoration(
         color: RwColors.background.withValues(alpha: 0.88),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: RwColors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -620,7 +618,6 @@ class _WindBadge extends StatelessWidget {
         decoration: BoxDecoration(
           color: RwColors.background.withValues(alpha: 0.88),
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: RwColors.border),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -669,7 +666,6 @@ class _Legend extends StatelessWidget {
         decoration: BoxDecoration(
           color: RwColors.background.withValues(alpha: 0.88),
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: RwColors.border),
         ),
         child: Wrap(spacing: 9, children: items),
       ),
@@ -871,12 +867,12 @@ class _GhostRunner extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: const RadialGradient(colors: [Color(0xFFF6E7C1), Color(0xFFC9A15A), Color(0xFF7A5A2A)], stops: [0, 0.6, 1]),
+            gradient: const RadialGradient(colors: [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFADADA8)], stops: [0, 0.6, 1]),
             border: Border.all(color: Colors.white, width: 2),
-            boxShadow: [BoxShadow(color: const Color(0xFFC9A15A).withValues(alpha: 0.6), blurRadius: 12)],
+            boxShadow: [BoxShadow(color: const Color(0xFFFFFFFF).withValues(alpha: 0.6), blurRadius: 12)],
           ),
           alignment: Alignment.center,
-          child: const Icon(Icons.emoji_events, size: 16, color: Color(0xFF3A2A12)),
+          child: const Icon(Icons.emoji_events, size: 16, color: Color(0xFF2A2A28)),
         ),
       );
 }

@@ -15,8 +15,8 @@ class SurfaceBar extends StatelessWidget {
   static const order = ['verhard', 'klinkers', 'halfverhard', 'onverhard', 'onbekend'];
   static const colors = {
     'verhard': Color(0xFF8D8D98),
-    'klinkers': Color(0xFFC77D4A),
-    'halfverhard': Color(0xFFD9B44A),
+    'klinkers': Color(0xFFFFFFFF),
+    'halfverhard': Color(0xFFFFFFFF),
     'onverhard': Color(0xFF5BAE6B),
     'onbekend': Color(0xFF4A4A55),
   };

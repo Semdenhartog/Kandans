@@ -26,7 +26,7 @@ Future<Uint8List> paceBandPng({
     final tp = TextPainter(
       text: TextSpan(
         text: s,
-        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: size, color: color ?? RwColors.text, fontWeight: weight),
+        style: TextStyle(fontFamily: RwFonts.display, fontSize: size, color: color ?? RwColors.text, fontWeight: weight),
       ),
       textDirection: TextDirection.ltr,
       textAlign: align,

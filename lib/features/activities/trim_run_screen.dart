@@ -226,7 +226,7 @@ class _Stat extends StatelessWidget {
       children: [
         Text(label, style: TextStyle(color: RwColors.muted, fontSize: 13)),
         Text(value,
-            style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
+            style: const TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
         Text('was $was', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
       ],
     );

@@ -151,6 +151,9 @@ ThemeData buildTheme() {
       titleTextStyle: _t(18, FontWeight.w600, color: white),
     ),
     listTileTheme: ListTileThemeData(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+      horizontalTitleGap: 14,
+      minVerticalPadding: 10,
       iconColor: white,
       textColor: white,
       selectedColor: white,

@@ -113,7 +113,7 @@ class FactRow extends StatelessWidget {
                 Text(value,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 19, fontWeight: FontWeight.w500, color: RwColors.text, letterSpacing: -0.8)),
+                    style: TextStyle(fontFamily: RwFonts.display, fontSize: 19, fontWeight: FontWeight.w500, color: RwColors.text, letterSpacing: -0.8)),
               ]),
             ),
         ]),

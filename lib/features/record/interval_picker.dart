@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
 import '../../domain/intervals.dart';
+import '../../shared/widgets.dart';
 
 /// Kies een gewone run, een standaard intervaltraining of stel er zelf een samen.
 /// Geeft null terug als je annuleert; `plan: null` betekent een gewone run.
@@ -79,7 +80,7 @@ class _PickerSheetState extends State<_PickerSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('Soort training', style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
+              const Text('Soort training', style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
               const SizedBox(height: 4),
               Text(
                 'Bij intervallen zegt de stem wanneer je snel moet en wanneer je mag herstellen, ook met je scherm uit.',
@@ -87,7 +88,7 @@ class _PickerSheetState extends State<_PickerSheet> {
               ),
               const SizedBox(height: 12),
               if (!_custom) ...[
-                Card(
+                FlatCard(
                   child: ListTile(
                     leading: Icon(Icons.directions_run, color: RwColors.accent),
                     title: const Text('Gewone run'),
@@ -97,7 +98,7 @@ class _PickerSheetState extends State<_PickerSheet> {
                   ),
                 ),
                 for (final p in IntervalPlan.presets)
-                  Card(
+                  FlatCard(
                     child: ListTile(
                       leading: Icon(Icons.timer_outlined, color: RwColors.accent),
                       title: Text(p.name),

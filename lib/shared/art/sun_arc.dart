@@ -38,7 +38,7 @@ class SunArc extends StatelessWidget {
             now: DateTime.now(),
             line: RwColors.subtle,
             accent: RwColors.accent,
-            sun: const Color(0xFFFFB547),
+            sun: const Color(0xFFFFFFFF),
             text: RwColors.subtle,
             riseLabel: Fmt.time(rise),
             setLabel: Fmt.time(set),

@@ -70,7 +70,7 @@ class _RecordLayoutScreenState extends State<RecordLayoutScreen> {
             ),
             const SizedBox(height: 12),
             for (final (i, l) in _layouts.indexed)
-              Card(
+              FlatCard(
                 child: ListTile(
                   leading: Icon(i == _selected ? Icons.radio_button_checked : Icons.radio_button_off,
                       color: i == _selected ? RwColors.accent : RwColors.subtle),

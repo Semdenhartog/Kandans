@@ -52,8 +52,7 @@ class AuthScaffold extends StatelessWidget {
                     tr(title),
                     style: TextStyle(
                       fontSize: 32,
-                      fontFamily: RwFonts.display, fontFeatures: rwTnum,
-                      fontWeight: FontWeight.w500,
+                      fontFamily: RwFonts.display,                       fontWeight: FontWeight.w500,
                       height: 1.1,
                       letterSpacing: -1.3,
                     ),

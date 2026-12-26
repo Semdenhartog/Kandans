@@ -47,7 +47,7 @@ class MiniArc extends StatelessWidget {
             child: Text(time,
                 textScaler: TextScaler.noScaling,
                 style: TextStyle(
-                    fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: height * 0.36, fontWeight: FontWeight.w500, height: 1, letterSpacing: -1, color: color)),
+                    fontFamily: RwFonts.display, fontSize: height * 0.36, fontWeight: FontWeight.w500, height: 1, letterSpacing: -1, color: color)),
           ),
         ]),
       ),

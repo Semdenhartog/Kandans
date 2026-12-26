@@ -166,7 +166,7 @@ class _StravaHistoryScreenState extends ConsumerState<StravaHistoryScreen> {
               child: Center(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Text('$_total',
-                      style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 46, fontWeight: FontWeight.w500, height: 1, letterSpacing: -1.8)),
+                      style: const TextStyle(fontFamily: RwFonts.display, fontSize: 46, fontWeight: FontWeight.w500, height: 1, letterSpacing: -1.8)),
                   Text('runs opgehaald', style: TextStyle(color: RwColors.muted, fontSize: 13)),
                 ]),
               ),

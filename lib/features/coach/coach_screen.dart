@@ -333,8 +333,8 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                 Expanded(
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF13110E),
-                      foregroundColor: const Color(0xFFD9BF92),
+                      backgroundColor: const Color(0xFF1A1A19),
+                      foregroundColor: const Color(0xFFFFFFFF),
                       minimumSize: const Size.fromHeight(50),
                     ),
                     onPressed: () => openCustomPlan(context, wishes: _planReady!.wishes),
@@ -356,8 +356,8 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
               child: FilledButton.icon(
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF13110E),
-                  foregroundColor: const Color(0xFFD9BF92),
+                  backgroundColor: const Color(0xFF1A1A19),
+                  foregroundColor: const Color(0xFFFFFFFF),
                   minimumSize: const Size.fromHeight(50),
                 ),
                 onPressed: () => openCustomPlan(context),
@@ -439,7 +439,7 @@ class _Intro extends StatelessWidget {
         const Center(child: CoachMark(size: 64)),
         const SizedBox(height: 16),
         const Text('Je persoonlijke hardloopcoach',
-            textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -0.9)),
+            textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, letterSpacing: -0.9)),
         const SizedBox(height: 8),
         Text(
           'De coach kijkt mee naar je runs, je wedstrijden en het weer. '
@@ -497,7 +497,7 @@ class _Bubble extends StatelessWidget {
             ? LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: RwColors.isDark ? const [Color(0xFF4A3A22), Color(0xFF2E2416)] : const [Color(0xFFE9DCC5), Color(0xFFE1D1B6)],
+                colors: RwColors.isDark ? const [Color(0xFF2A2A28), Color(0xFF2A2A28)] : const [Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
               )
             : LinearGradient(
                 begin: Alignment.topCenter,
@@ -622,13 +622,13 @@ class _GoldPill extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(RwRadius.m),
-              gradient: const LinearGradient(colors: [Color(0xFFF6E3A1), Color(0xFFD9B45A), Color(0xFF9C7A2A)]),
+              gradient: const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFADADA8)]),
               boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12)],
             ),
             child: const Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.workspace_premium, size: 16, color: Color(0xFF1C1405)),
+              Icon(Icons.workspace_premium, size: 16, color: Color(0xFF1A1A19)),
               SizedBox(width: 4),
-              Text('Premium', style: TextStyle(color: Color(0xFF1C1405), fontWeight: FontWeight.w600, fontSize: 13)),
+              Text('Premium', style: TextStyle(color: Color(0xFF1A1A19), fontWeight: FontWeight.w600, fontSize: 13)),
             ]),
           ),
         ),
@@ -672,7 +672,7 @@ class _RichReply extends StatelessWidget {
         children.add(Padding(
           padding: const EdgeInsets.only(top: 4, bottom: 2),
           child: Text(t.substring(heading.end).replaceAll('**', ''),
-              style: base.copyWith(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w600, fontSize: 17)),
+              style: base.copyWith(fontFamily: RwFonts.display, fontWeight: FontWeight.w600, fontSize: 17)),
         ));
       } else if (bullet != null || number != null) {
         final m = (bullet ?? number)!;

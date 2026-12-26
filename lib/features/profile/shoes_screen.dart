@@ -168,7 +168,7 @@ class _ShoeCard extends StatelessWidget {
                   child: Center(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                       Text('${((1 - v) * 100).round()}%',
-                          style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, color: color, letterSpacing: -0.8)),
+                          style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, color: color, letterSpacing: -0.8)),
                       Text('over', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                     ]),
                   ),
@@ -181,7 +181,7 @@ class _ShoeCard extends StatelessWidget {
                 Text.rich(TextSpan(children: [
                   TextSpan(
                     text: '${km.round()}',
-                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1),
+                    style: const TextStyle(fontFamily: RwFonts.display, fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1),
                   ),
                   TextSpan(text: ' / ${shoe.limitKm} km', style: TextStyle(color: RwColors.muted)),
                 ])),
@@ -235,7 +235,7 @@ class _ShoeSheetState extends State<_ShoeSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('Schoen toevoegen', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -0.8)),
+          const Text('Schoen toevoegen', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, letterSpacing: -0.8)),
           const SizedBox(height: 14),
           TextField(
             controller: _name,

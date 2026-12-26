@@ -22,7 +22,7 @@ enum _Design { moment, year, invite }
 enum _Format { post, story }
 
 // Vaste kleuren: deelkaarten zijn altijd donker-goud (huisstijl), los van licht/donker in de app.
-const _bg = Color(0xFF16120D);
+const _bg = Color(0xFF1A1A19);
 
 /// Kadans aanraden met een mooie kaart in plaats van een kale link: drie ontwerpen, als bericht (4:5) of
 /// verhaal (9:16, voor Instagram/WhatsApp-status), met je eigen cijfers en een eigen tekstje.
@@ -191,7 +191,7 @@ class _Card extends StatelessWidget {
   final String? code;
 
   TextStyle _display(double size, {Color color = shareText, FontWeight weight = FontWeight.w600}) =>
-      TextStyle(fontFamily: RwFonts.display, fontSize: size, height: 1.05, color: color, fontWeight: weight, fontFeatures: rwTnum);
+      TextStyle(fontFamily: RwFonts.display, fontSize: size, height: 1.05, color: color, fontWeight: weight);
 
   TextStyle _body(double size, {Color color = shareMuted}) => TextStyle(fontFamily: RwFonts.body, fontSize: size, height: 1.35, color: color);
 
@@ -214,7 +214,7 @@ class _Card extends StatelessWidget {
     return DecoratedBox(
       decoration: const BoxDecoration(
         color: _bg,
-        gradient: RadialGradient(center: Alignment(0, -0.45), radius: 0.9, colors: [Color(0xFF3A2F22), _bg]),
+        gradient: RadialGradient(center: Alignment(0, -0.45), radius: 0.9, colors: [Color(0xFF2A2A28), _bg]),
       ),
       child: Stack(children: [
         // Dunne gouden routelijn onderin, zoals op de andere Kadans-kaarten.

@@ -29,8 +29,8 @@ class Season {
   /// Kleur van de boomkruinen.
   Color get crown => switch (month) {
         9 => const Color(0xFF8A9A4A),
-        10 => const Color(0xFFC9772E),
-        11 => const Color(0xFFA9622F),
+        10 => const Color(0xFFFFFFFF),
+        11 => const Color(0xFFFFFFFF),
         4 || 5 => const Color(0xFF7FA55A),
         _ => const Color(0xFF5E8A4E),
       };
@@ -41,7 +41,7 @@ class Season {
         3 || 4 || 5 => const Color(0xFF7DAA5C),
         6 || 7 => const Color(0xFF6C9A50),
         8 || 9 => const Color(0xFF8C7A9E),
-        _ => const Color(0xFF9A8A5A),
+        _ => const Color(0xFFFFFFFF),
       };
 }
 
@@ -222,7 +222,7 @@ class LandscapePainter extends CustomPainter {
             final a = _r(i * 10 + k) * math.pi * 2;
             final d = _r(i * 10 + k + 5) * r;
             canvas.drawCircle(top + Offset(math.cos(a) * d, r * 0.4 + math.sin(a) * d), 1.4,
-                Paint()..color = _c(const Color(0xFFF4C6D2), 0.7));
+                Paint()..color = _c(const Color(0xFFFFFFFF), 0.7));
           }
         }
       }
@@ -288,8 +288,8 @@ class LandscapePainter extends CustomPainter {
     }
     if (season.spring) {
       final colors = season.tulips
-          ? const [Color(0xFFE5484D), Color(0xFFF2C14E), Color(0xFFE77FB0)]
-          : const [Color(0xFFF2E6A8), Color(0xFFFFFFFF), Color(0xFFC8B6F0)];
+          ? const [Color(0xFFE5484D), Color(0xFFFFFFFF), Color(0xFFE77FB0)]
+          : const [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFC8B6F0)];
       for (var i = 0; i < 26; i++) {
         final x = _r(i + 500) * w;
         final y = nearY(x) + near.dy + 6 + _r(i + 600) * (h - nearY(x)) * 0.7;
@@ -310,7 +310,7 @@ class LandscapePainter extends CustomPainter {
         canvas.translate(x, y);
         canvas.rotate((t * 6 + i) * math.pi);
         canvas.drawOval(Rect.fromCenter(center: Offset.zero, width: 6, height: 3.2),
-            Paint()..color = _c(i.isEven ? const Color(0xFFC9772E) : const Color(0xFF9A5A2A), 0.55));
+            Paint()..color = _c(i.isEven ? const Color(0xFFFFFFFF) : const Color(0xFFADADA8), 0.55));
         canvas.restore();
       }
     }
@@ -326,7 +326,7 @@ class LandscapePainter extends CustomPainter {
       for (var i = 0; i < 4; i++) {
         final x = (_r(i + 1400) + t * 0.2 * (i.isEven ? 1 : -1)) % 1.0 * w;
         final y = h * 0.78 + math.sin((t * 6 + i) * math.pi) * 8;
-        canvas.drawCircle(Offset(x, y), 1.5, Paint()..color = _c(const Color(0xFFF2C14E), 0.5));
+        canvas.drawCircle(Offset(x, y), 1.5, Paint()..color = _c(const Color(0xFFFFFFFF), 0.5));
       }
     }
     if (night) {
@@ -336,7 +336,7 @@ class LandscapePainter extends CustomPainter {
         final twinkle = 0.5 + 0.5 * math.sin((t * 2 + _r(i + 1700)) * math.pi * 2);
         canvas.drawCircle(Offset(x + far.dx, y), 0.8 + _r(i + 1800), Paint()..color = _c(Colors.white, 0.18 + 0.22 * twinkle));
       }
-      canvas.drawCircle(Offset(w * 0.82 + far.dx, h * 0.16), h * 0.05, Paint()..color = _c(const Color(0xFFF3E7C9), 0.55));
+      canvas.drawCircle(Offset(w * 0.82 + far.dx, h * 0.16), h * 0.05, Paint()..color = _c(const Color(0xFFFFFFFF), 0.55));
     }
     if (rain >= 0.35) {
       final slant = (wind / 25).clamp(0.1, 0.9);

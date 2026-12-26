@@ -77,7 +77,7 @@ class _RunChartState extends State<RunChart> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(value,
                 maxLines: 1,
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 17, color: color, height: 1.1)),
+                style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 17, color: color, height: 1.1)),
             Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ]),
         );

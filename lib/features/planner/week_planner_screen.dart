@@ -239,7 +239,7 @@ class _DayCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(Fmt.time(e.start),
-                    style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.0)),
+                    style: TextStyle(fontFamily: RwFonts.display, fontSize: 24, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.0)),
                 Text('score ${e.score}', style: TextStyle(color: _color(e.score), fontSize: 13, fontWeight: FontWeight.w700)),
               ],
             ),
@@ -319,7 +319,7 @@ class _AvailabilityScreenState extends State<AvailabilityScreen> {
           ]),
           const SizedBox(height: 12),
           for (var d = 1; d <= 7; d++)
-            Card(
+            FlatCard(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 6, 8, 6),
                 child: Row(

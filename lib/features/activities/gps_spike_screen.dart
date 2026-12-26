@@ -186,7 +186,7 @@ class _GpsSpikeScreenState extends ConsumerState<GpsSpikeScreen> {
                   ],
                   const SizedBox(height: 14),
                   for (final (i, s) in spikes.indexed)
-                    Card(
+                    FlatCard(
                       child: CheckboxListTile(
                         value: _chosen!.contains(i),
                         onChanged: _saving

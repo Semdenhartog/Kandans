@@ -168,7 +168,7 @@ class _StepsContestScreenState extends ConsumerState<StepsContestScreen> {
                     style: RwText.label.copyWith(letterSpacing: 0)),
                 const SizedBox(height: 6),
                 Text(shownSteps == null ? '–' : formatSteps(shownSteps),
-                    style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 44, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.8)),
+                    style: TextStyle(fontFamily: RwFonts.display, fontSize: 44, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.8)),
                 Text(tr('stappen'), style: TextStyle(color: RwColors.muted)),
                 const SizedBox(height: 10),
                 Wrap(spacing: 16, runSpacing: 6, children: [
@@ -289,7 +289,7 @@ class _Row extends StatelessWidget {
   final StepEntry entry;
   final int leader;
 
-  static const _medals = [Color(0xFFD9A441), Color(0xFFB8BEC6), Color(0xFFC0814A)];
+  static const _medals = [Color(0xFFFFFFFF), Color(0xFFB8BEC6), Color(0xFFFFFFFF)];
 
   @override
   Widget build(BuildContext context) {

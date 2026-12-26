@@ -15,7 +15,7 @@ import '../../shared/widgets.dart';
 import '../routes/poster_design.dart';
 import 'package:runwise/core/error_reporter.dart';
 
-const luxeGold = Color(0xFFD9B45A);
+const luxeGold = Color(0xFFFFFFFF);
 
 /// Een grillig rondje als voorbeeld in het verkoopvenster.
 final String _samplePolyline = encodePolyline([
@@ -26,7 +26,7 @@ final String _samplePolyline = encodePolyline([
       return LatLng(52.15 + 0.012 * r * math.sin(t), 5.59 + 0.019 * r * math.cos(t));
     }(),
 ]);
-const _ink = Color(0xFF1C1405);
+const _ink = Color(0xFF1A1A19);
 const _cacheKey = 'luxe_owned';
 
 /// Mag deze gebruiker de Luxe-ontwerpen gebruiken? Premium: altijd. Anders: gekocht via RevenueCat.
@@ -87,7 +87,7 @@ Future<bool> showLuxeSheet(BuildContext context, WidgetRef ref) async {
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    backgroundColor: const Color(0xFF0D0B08),
+    backgroundColor: const Color(0xFF0A0A0A),
     // Altijd donker en goud, ook als de app licht staat.
     builder: (_) => DefaultTextStyle.merge(
       style: TextStyle(color: RwColors.text),
@@ -176,7 +176,7 @@ class _LuxeSheetState extends ConsumerState<_LuxeSheet> {
           children: [
             ShaderMask(
               blendMode: BlendMode.srcIn,
-              shaderCallback: (r) => const LinearGradient(colors: [Color(0xFFF3DC95), luxeGold, Color(0xFF9C7A2E)]).createShader(r),
+              shaderCallback: (r) => const LinearGradient(colors: [Color(0xFFFFFFFF), luxeGold, Color(0xFFADADA8)]).createShader(r),
               child: const Text('Luxe-ontwerpen',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontFamily: RwFonts.display, fontSize: 30, fontWeight: FontWeight.w500, letterSpacing: -1.2)),

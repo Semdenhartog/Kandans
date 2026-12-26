@@ -28,8 +28,8 @@ final shoeShopProvider = FutureProvider<ShoeShop>((ref) async {
   }
 });
 
-const _gold = Color(0xFFD9B45A);
-const _goldDeep = Color(0xFF8A6A22);
+const _gold = Color(0xFFFFFFFF);
+const _goldDeep = Color(0xFFADADA8);
 
 /// Luxe kaart "Tijd voor nieuwe schoenen": hoeveel km erop zit, en meteen een nieuw paar bekijken
 /// bij de hardloopwinkel, afschrijven of later herinneren.
@@ -126,7 +126,7 @@ class _ShoeReplaceCardState extends ConsumerState<ShoeReplaceCard> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: RwColors.isDark ? [const Color(0xFF241B0C), const Color(0xFF15120D), RwColors.surface] : [const Color(0xFFF0E2C2), const Color(0xFFF5ECDB), RwColors.surface],
+            colors: RwColors.isDark ? [const Color(0xFF1A1A19), const Color(0xFF1A1A19), RwColors.surface] : [const Color(0xFFFFFFFF), const Color(0xFFFFFFFF), RwColors.surface],
           ),
           boxShadow: [BoxShadow(color: _gold.withValues(alpha: 0.12), blurRadius: 24, spreadRadius: -6)],
         ),
@@ -151,7 +151,7 @@ class _ShoeReplaceCardState extends ConsumerState<ShoeReplaceCard> {
                           style: const TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w500, height: 1.1, letterSpacing: -0.9)),
                       const SizedBox(height: 2),
                       Text('${pick.km.round()} van ${s.limitKm} km',
-                          style: TextStyle(color: RwColors.muted, fontFeatures: rwTnum)),
+                          style: TextStyle(color: RwColors.muted)),
                     ],
                   ),
                 ),
@@ -169,7 +169,7 @@ class _ShoeReplaceCardState extends ConsumerState<ShoeReplaceCard> {
             FilledButton.icon(
               style: FilledButton.styleFrom(
                 backgroundColor: _gold,
-                foregroundColor: const Color(0xFF1C1405),
+                foregroundColor: const Color(0xFF1A1A19),
                 minimumSize: const Size.fromHeight(50),
                 textStyle: const TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w700, fontSize: 16),
               ),
@@ -222,7 +222,7 @@ class _WearRing extends StatelessWidget {
               const Icon(Icons.directions_run, size: 18, color: _gold),
               FittedBox(
                 child: Text(label,
-                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 15)),
+                    style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 15)),
               ),
             ]),
           ),
@@ -252,7 +252,7 @@ class _RingPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 6
         ..strokeCap = StrokeCap.round
-        ..shader = const SweepGradient(colors: [_goldDeep, _gold, Color(0xFFF3DC95)], startAngle: 0, endAngle: math.pi * 2)
+        ..shader = const SweepGradient(colors: [_goldDeep, _gold, Color(0xFFFFFFFF)], startAngle: 0, endAngle: math.pi * 2)
             .createShader(rect),
     );
   }

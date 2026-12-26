@@ -21,7 +21,9 @@ import '../../data/services/sync_service.dart';
 import 'photo_wall_screen.dart';
 import '../../shared/segmented.dart';
 import '../../shared/first_tips.dart';
+import '../../shared/film.dart';
 import '../../shared/widgets.dart';
+import 'runs_hub.dart';
 import '../../data/services/weather_service.dart';
 import '../../domain/best_efforts.dart';
 import '../../domain/geo.dart';
@@ -226,9 +228,10 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
     final active = _filter.activeCount;
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        title: _searching
-            ? TextField(
+      appBar: _searching
+          ? AppBar(
+              automaticallyImplyLeading: false,
+              title: TextField(
                 autofocus: true,
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
@@ -239,99 +242,27 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
                   focusedBorder: InputBorder.none,
                   contentPadding: EdgeInsets.zero,
                 ),
-                style: TextStyle(fontSize: 17),
+                style: const TextStyle(fontSize: 17),
                 onChanged: (v) => setState(() => _query = v),
-              )
-            : FittedBox(fit: BoxFit.scaleDown, child: Text(tr('Logboek'))),
-        actions: [
-          IconButton(
-            tooltip: _searching ? 'Zoeken sluiten' : 'Zoeken',
-            icon: Icon(_searching ? Icons.close : Icons.search),
-            onPressed: () => setState(() {
-              _searching = !_searching;
-              if (!_searching) _query = '';
-            }),
-          ),
-          if (!_searching)
-          IconButton(
-            tooltip: active == 0 ? 'Runs filteren' : 'Filters ($active aan)',
-            icon: Badge(
-              isLabelVisible: active > 0,
-              label: Text('$active'),
-              child: Icon(Icons.filter_list),
-            ),
-            onPressed: _openFilter,
-          ),
-          PopupMenuButton<String>(
-            tooltip: tr('Meer'),
-            onSelected: (v) {
-              switch (v) {
-                case 'coach':
-                  context.go('/coach');
-                case 'goals':
-                  openGoals(context);
-                case 'form':
-                  openFitness(context);
-                case 'records':
-                  context.go('/runs/records');
-                case 'shoes':
-                  context.go('/me/shoes');
-                case 'pain':
-                  openPainScreen(context);
-                case 'strength':
-                  openStrength(context);
-                case 'new':
-                  context.go('/runs/new');
-                case 'import':
-                  _import();
-                case 'archive':
-                  openStravaArchive(context);
-                case 'calendar':
-                  openCalendar(context);
-                case 'heatmap':
-                  openHeatmap(context);
-                case 'photos':
-                  openPhotoWall(context);
-                case 'year':
-                  final now = DateTime.now();
-                  openYearStory(context, year: now.month == 1 ? now.year - 1 : now.year);
-                case 'csv':
-                  _export(false);
-                case 'gpx':
-                  _export(true);
-              }
-            },
-            itemBuilder: (_) {
-              // Ontgrendelen: vorm en records na 5 runs, heatmap en jaaroverzicht na 20.
-              final n = ref.read(activitiesProvider).value?.length ?? 0;
-              return [
-              PopupMenuItem(value: 'coach', child: ListTile(leading: Icon(Icons.auto_awesome_outlined), title: Text(tr('Vraag de coach')))),
-              PopupMenuDivider(),
-              PopupMenuItem(value: 'goals', child: ListTile(leading: Icon(Icons.emoji_events_outlined), title: Text(tr('Doelen, badges en records')))),
-              if (n >= 5) PopupMenuItem(value: 'form', child: ListTile(leading: Icon(Icons.monitor_heart_outlined), title: Text(tr('Vorm')))),
-              if (n >= 5) PopupMenuItem(value: 'records', child: ListTile(leading: Icon(Icons.timer_outlined), title: Text(tr('Mijn records')))),
-              PopupMenuItem(value: 'shoes', child: ListTile(leading: Icon(Icons.directions_run), title: Text(tr('Mijn schoenen')))),
-              PopupMenuItem(value: 'pain', child: ListTile(leading: Icon(Icons.healing_outlined), title: Text(tr('Pijntjes')))),
-              PopupMenuItem(value: 'strength', child: ListTile(leading: Icon(Icons.fitness_center), title: Text(tr('Kracht en mobiliteit')))),
-              PopupMenuDivider(),
-              PopupMenuItem(value: 'calendar', child: ListTile(leading: Icon(Icons.calendar_month_outlined), title: Text(tr('Kalender')))),
-              if (n >= 20) PopupMenuItem(value: 'heatmap', child: ListTile(leading: Icon(Icons.map_outlined), title: Text(tr('Mijn heatmap')))),
-              PopupMenuItem(value: 'photos', child: ListTile(leading: Icon(Icons.photo_library_outlined), title: Text(tr('Fotomuur')))),
-              if (n >= 20) PopupMenuItem(value: 'year', child: ListTile(leading: Icon(Icons.insights), title: Text(tr('Jaaroverzicht')))),
-              PopupMenuDivider(),
-              PopupMenuItem(value: 'new', child: ListTile(leading: Icon(Icons.edit_note), title: Text(tr('Run met de hand toevoegen')))),
-              PopupMenuItem(value: 'import', child: ListTile(leading: Icon(Icons.file_open_outlined), title: Text(tr('Run importeren (GPX/TCX/FIT)')))),
-              PopupMenuItem(value: 'archive', child: ListTile(leading: Icon(Icons.folder_zip_outlined), title: Text(tr('Strava-archief importeren')))),
-              PopupMenuItem(value: 'csv', child: ListTile(leading: Icon(Icons.table_view_outlined), title: Text(tr('Exporteer runs (CSV)')))),
-              PopupMenuItem(value: 'gpx', child: ListTile(leading: Icon(Icons.route_outlined), title: Text(tr('Exporteer GPS-sporen (GPX)')))),
-            ];
-            },
-          ),
-          MeButton(),
-        ],
-      ),
+              ),
+              actions: [
+                IconButton(
+                  tooltip: active == 0 ? tr('Runs filteren') : trf('Filters ({n} aan)', {'n': '$active'}),
+                  icon: Badge(isLabelVisible: active > 0, label: Text('$active'), child: const Icon(Icons.tune)),
+                  onPressed: _openFilter,
+                ),
+                IconButton(
+                  tooltip: tr('Zoeken sluiten'),
+                  icon: const Icon(Icons.close),
+                  onPressed: () => setState(() {
+                    _searching = false;
+                    _query = '';
+                  }),
+                ),
+              ],
+            )
+          : null,
       body: Column(children: [
-        FirstTip(id: 'runs', icon: Icons.directions_run, text: 'Hier staan al je runs. Tik op een run voor kaart, tussentijden en weer. Houd een run ingedrukt om hem te delen of te verwijderen.'),
         Expanded(child: FabScrollWatcher(
         extended: _fabExtended,
         child: activities.when(
@@ -344,8 +275,9 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
           if (list.isEmpty) {
             return EmptyState(
               icon: Icons.directions_run,
-              title: tr('Nog geen runs'),
-              message: tr('Neem een run op met de ronde knop onderin, voeg er een met de hand toe of koppel je horloge of Strava (Ik, rechtsboven). Na 8 runs leert Kadans bij welk weer jij het snelst loopt.'),
+              film: Film.donker,
+              title: tr('Hier komt je eerste run.'),
+              message: tr('Tik op de ronde knop om te starten, of koppel je horloge of Strava bij Ik. Na acht runs weet Kadans bij welk weer jij het snelst bent.'),
               actionLabel: tr('Eerste run toevoegen'),
               onAction: () => context.go('/runs/new'),
             );
@@ -393,22 +325,35 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
             child: ListView.separated(
               controller: _listCtrl,
               physics: AlwaysScrollableScrollPhysics(),
-              padding: EdgeInsets.fromLTRB(16, 8, 16, 100),
+              padding: EdgeInsets.only(bottom: 40),
               itemCount: rows.length + 2,
-              separatorBuilder: (_, _) => SizedBox(height: 8),
+              separatorBuilder: (_, _) => SizedBox.shrink(),
               itemBuilder: (context, i) => StaggerIn(index: i, since: _since, child: Builder(builder: (context) {
-                if (i == 0) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_Overview(activities: list), LogKpiGrid(activities: list)]);
+                if (i == 0) {
+                  if (_searching) return SizedBox.shrink();
+                  return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    _Overview(
+                      activities: list,
+                      top: Row(children: [
+                        Expanded(child: Text(tr('Logboek'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600))),
+                        IconButton(tooltip: tr('Zoeken en filteren'), icon: Badge(isLabelVisible: active > 0, label: Text('$active'), child: Icon(Icons.search)), onPressed: () => setState(() => _searching = true)),
+                        IconButton(tooltip: tr('Run toevoegen'), icon: Icon(Icons.add), onPressed: () => context.go('/runs/new')),
+                        MeButton(),
+                      ]),
+                      onAll: () => openRunsHub(context, onImport: _import, onExport: _export),
+                    ),
+                    FirstTip(id: 'runs', icon: Icons.directions_run, text: tr('Tik op een run voor kaart, tussentijden en weer. Houd een run ingedrukt om hem te delen of te verwijderen.')),
+                  ]);
+                }
                 if (i == 1) {
                   if (_filter.isEmpty) return SizedBox.shrink();
                   return Padding(
-                    padding: EdgeInsets.only(top: 6),
+                    padding: EdgeInsets.fromLTRB(20, 6, 8, 0),
                     child: Row(
                       children: [
                         Expanded(
                           child: Text(
-                            _filter.isEmpty
-                                ? 'ALLE RUNS · ${list.length}'
-                                : '${shown.length} VAN ${list.length} RUNS · ${Fmt.km(km, decimals: 0)}',
+                            '${shown.length} van ${list.length} runs, ${Fmt.km(km, decimals: 0)}',
                             style: RwText.overline,
                           ),
                         ),
@@ -446,8 +391,10 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
 
 /// Bovenaan Runs: de week in bolletjes (zoals Runna) en totalen per week, maand of jaar.
 class _Overview extends ConsumerStatefulWidget {
-  const _Overview({required this.activities});
+  const _Overview({required this.activities, required this.top, required this.onAll});
   final List<Activity> activities;
+  final Widget top;
+  final VoidCallback onAll;
 
   @override
   ConsumerState<_Overview> createState() => _OverviewState();
@@ -491,7 +438,7 @@ class _OverviewState extends ConsumerState<_Overview> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   IconButton(tooltip: tr('1 kilometer minder'), onPressed: () => set(() => km = (km - 1).clamp(1, 300)), icon: Icon(Icons.remove_circle_outline)),
-                  Text('$km km', style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 30, fontWeight: FontWeight.w500, letterSpacing: -1.2)),
+                  Text('$km km', style: TextStyle(fontFamily: RwFonts.display, fontSize: 30, fontWeight: FontWeight.w500, letterSpacing: -1.2)),
                   IconButton(tooltip: tr('1 kilometer meer'), onPressed: () => set(() => km = (km + 1).clamp(1, 300)), icon: Icon(Icons.add_circle_outline)),
                 ],
               ),
@@ -551,160 +498,69 @@ class _OverviewState extends ConsumerState<_Overview> {
     final weekKm = strip.fold<double>(0, (s, d) => s + d.km);
     final msg = check.message;
     final periodWord = switch (_period) { Period.week => 'deze week', Period.month => 'deze maand', Period.year => 'dit jaar' };
-    return RwCard(
+    final goal = _goalKm;
+    String num1(double v) => v.toStringAsFixed(1).replaceAll('.', ',');
+    final hero = FilmHero(
+      film: Film.bos,
+      height: 330,
+      size: 100,
+      top: widget.top,
+      title: num1(weekKm),
+      sub: goal == null
+          ? tr('kilometer deze week.')
+          : weekKm >= goal
+              ? trf('kilometer deze week. Je doel van {km} km is gehaald.', {'km': '${goal.round()}'})
+              : trf('kilometer deze week. Nog {km} tot je doel.', {'km': num1(goal - weekKm)}),
+    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      hero,
+      Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(calmCase(tr('DEZE WEEK')), style: RwText.overline),
-              ),
-              Text(Fmt.km(weekKm * 1000, decimals: 1), style: TextStyle(fontWeight: FontWeight.w700, color: RwColors.accent)),
-            ],
+          if (goal != null) LinearProgressIndicator(value: (weekKm / goal).clamp(0, 1).toDouble(), color: RwColors.spark),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(style: TextButton.styleFrom(padding: EdgeInsets.zero), onPressed: _setGoal, child: Text(goal == null ? tr('Stel een weekdoel in') : tr('Weekdoel wijzigen'))),
           ),
-          SizedBox(height: 10),
           Semantics(
-            label: 'Deze week: ${[for (final d in strip) if (d.runs > 0) '${_days[d.date.weekday - 1]} ${d.km.toStringAsFixed(1)} km'].join(', ')}.',
+            label: 'Deze week: ${[for (final d in strip) if (d.runs > 0) '${_days[d.date.weekday - 1]} ${num1(d.km)} km'].join(', ')}.',
             excludeSemantics: true,
-            child: Row(
-              children: [
-                for (final d in strip)
-                  Expanded(
-                    child: Column(
-                      children: [
-                        Text(_days[d.date.weekday - 1],
-                            style: TextStyle(
-                                fontSize: 13,
-                                color: d.isToday ? RwColors.text : RwColors.subtle,
-                                fontWeight: d.isToday ? FontWeight.w700 : FontWeight.w400)),
-                        SizedBox(height: 5),
-                        Container(
-                          width: 38,
-                          height: 38,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: d.runs > 0 ? null : (d.isFuture ? Colors.transparent : RwColors.surfaceHigh),
-                            // Gelopen dagen als kleine oranje munten met gloed; vandaag met een lichtrand.
-                            gradient: d.runs > 0
-                                ? LinearGradient(
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                    colors: [RwColors.accent, RwColors.accent],
-                                  )
-                                : null,
-                            boxShadow: d.runs > 0
-                                ? [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 10, spreadRadius: -2)]
-                                : (d.isToday ? [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12)] : null),
-                            border: Border.all(
-                              color: d.isToday ? (d.runs > 0 ? RwColors.text : RwColors.accent) : (d.runs > 0 ? RwColors.text.withValues(alpha: 0.25) : RwColors.border),
-                              width: d.isToday ? 2 : 1,
-                            ),
-                          ),
-                          child: d.runs > 0
-                              ? Text(d.km >= 10 ? d.km.round().toString() : d.km.toStringAsFixed(1).replaceAll('.', ','),
-                                  style: TextStyle(color: RwColors.accentDark, fontWeight: FontWeight.w600, fontSize: 13))
-                              : null,
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          SizedBox(height: 12),
-          if (_goalKm == null)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                onPressed: _setGoal,
-                icon: Icon(Icons.flag_outlined, size: 18),
-                label: Text(tr('Stel een weekdoel in')),
-              ),
-            )
-          else
-            InkWell(
-              onTap: _setGoal,
-              borderRadius: BorderRadius.circular(RwRadius.s),
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            weekKm >= _goalKm!
-                                ? 'Weekdoel gehaald! ${Fmt.km(weekKm * 1000, decimals: 1)} van ${_goalKm!.round()} km'
-                                : 'Weekdoel: ${Fmt.km(weekKm * 1000, decimals: 1)} van ${_goalKm!.round()} km',
-                            style: TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                        Text(
-                          weekKm >= _goalKm! ? '🎉' : 'nog ${(_goalKm! - weekKm).toStringAsFixed(1).replaceAll('.', ',')} km',
-                          style: TextStyle(color: RwColors.muted),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 6),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(RwRadius.s),
-                      child: LinearProgressIndicator(
-                        value: (weekKm / _goalKm!).clamp(0, 1).toDouble(),
-                        minHeight: 8,
-                        color: weekKm >= _goalKm! ? RwColors.good : RwColors.accent,
-                        backgroundColor: RwColors.bar,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          if (streak >= 2) ...[
-            SizedBox(height: 12),
-            Row(
-              children: [
-                Icon(Icons.local_fire_department, color: RwColors.accent, size: 20),
-                SizedBox(width: 8),
+            child: Row(children: [
+              for (final d in strip)
                 Expanded(
-                  child: Text(
-                      '$streak weken op rij gelopen${pausedNow ? '. Je reeks staat stil tijdens je pauze.' : strip.every((d) => d.runs == 0) ? '. Loop deze week om je reeks te houden.' : '.'}',
-                      style: TextStyle(fontWeight: FontWeight.w600)),
+                  child: Column(children: [
+                    Text(_days[d.date.weekday - 1],
+                        style: TextStyle(fontSize: 14, color: d.isToday ? RwColors.text : RwColors.subtle, fontWeight: d.isToday ? FontWeight.w700 : FontWeight.w400)),
+                    const SizedBox(height: 4),
+                    FittedBox(
+                      child: Text(d.runs > 0 ? num1(d.km) : (d.isFuture ? ' ' : '–'),
+                          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: d.runs > 0 ? RwColors.text : RwColors.bar)),
+                    ),
+                  ]),
                 ),
-              ],
-            ),
-          ],
-          if (msg != null) ...[
-            SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(check.tooFast ? Icons.warning_amber_rounded : Icons.info_outline,
-                    color: check.tooFast ? RwColors.warning : RwColors.muted, size: 20),
-                SizedBox(width: 8),
-                Expanded(child: Text(msg, style: TextStyle(color: RwColors.muted, height: 1.4))),
-              ],
-            ),
-          ],
-          SizedBox(height: 4),
-          // Slanke doorklikregel i.p.v. een grote knop: rustiger in de weekkaart.
-          InkWell(
-            borderRadius: BorderRadius.circular(RwRadius.m),
-            onTap: () => openFitness(context),
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 10),
-              child: Row(children: [
-                Icon(Icons.show_chart, color: RwColors.accent, size: 20),
-                SizedBox(width: 10),
-                Expanded(child: Text(tr('Fitheid en vorm'), style: TextStyle(fontWeight: FontWeight.w600))),
-                Icon(Icons.chevron_right, color: RwColors.subtle),
-              ]),
-            ),
+            ]),
           ),
+          const SizedBox(height: 14),
+          if (msg != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Text(msg, style: TextStyle(fontSize: 16, height: 1.42, color: check.tooFast ? RwColors.warning : RwColors.muted)),
+            )
+          else if (streak >= 2)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Text(
+                  pausedNow
+                      ? trf('{n} weken op rij gelopen. Dat blijft staan tijdens je pauze.', {'n': '$streak'})
+                      : trf('{n} weken op rij gelopen.', {'n': '$streak'}),
+                  style: TextStyle(fontSize: 16, color: RwColors.muted)),
+            ),
+          Divider(height: 1),
+          FilmRow(title: tr('Alles over je runs'), sub: tr('Records, fitheid, foto\'s en meer'), onTap: widget.onAll),
           KadansEffectRow(),
-          Divider(height: 20),
+          const SizedBox(height: 22),
           RwSegmented<Period>(
             items: [
               (value: Period.week, label: tr('Week'), icon: null),
@@ -733,7 +589,7 @@ class _OverviewState extends ConsumerState<_Overview> {
             excludeSemantics: true,
             child: SizedBox(
               // Meegroeien met grotere letters, anders vallen de labels eraf.
-              height: 60 + 36 * MediaQuery.textScalerOf(context).scale(10) / 10,
+              height: 70 + 40 * MediaQuery.textScalerOf(context).scale(10) / 10,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -748,7 +604,7 @@ class _OverviewState extends ConsumerState<_Overview> {
                               child: Text(w.km < 0.5 ? '' : '${w.km.round()}',
                                   style: TextStyle(
                                       fontSize: 13,
-                                      color: i == totals.length - 1 ? RwColors.accent : RwColors.subtle,
+                                      color: i == totals.length - 1 ? RwColors.text : RwColors.subtle,
                                       fontWeight: FontWeight.w600)),
                             ),
                             SizedBox(height: 3),
@@ -760,19 +616,7 @@ class _OverviewState extends ConsumerState<_Overview> {
                               curve: Curves.easeOutCubic,
                               builder: (_, h, _) => Container(
                                 height: h,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    colors: i == totals.length - 1
-                                        ? [RwColors.accent, RwColors.accent]
-                                        : [RwColors.accent.withValues(alpha: 0.55), RwColors.accent.withValues(alpha: 0.35)],
-                                  ),
-                                  boxShadow: i == totals.length - 1 && w.km > 0
-                                      ? [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 10, spreadRadius: -2)]
-                                      : null,
-                                  borderRadius: BorderRadius.circular(RwRadius.s),
-                                ),
+                                color: i == totals.length - 1 ? RwColors.spark : RwColors.bar,
                               ),
                             ),
                             SizedBox(height: 4),
@@ -790,7 +634,8 @@ class _OverviewState extends ConsumerState<_Overview> {
           ),
         ],
       ),
-    );
+      ),
+    ]);
   }
 }
 
@@ -829,7 +674,7 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(tr('Runs filteren'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
+              Text(tr('Runs filteren'), style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
               _label('AFSTAND'),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (final b in DistanceBand.values)
@@ -965,105 +810,48 @@ class _ActivityTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final a = activity;
-    final weather = [
-      if (a.temperatureCelsius != null) Fmt.temp(a.temperatureCelsius),
-      if (a.windSpeedKmh != null) 'wind ${Fmt.wind(a.windSpeedKmh)}',
-    ].join(' · ');
     final sourceIcon = switch (a.source) {
       'strava' => Icons.sync,
       'health_connect' => Icons.watch_outlined,
       'runwise' => Icons.gps_fixed,
       _ => Icons.edit_note,
     };
-    return Card(
-      child: InkWell(
-        onTap: onTap,
-        onLongPress: () => _menu(context),
-        child: Padding(
-          padding: EdgeInsets.all(12),
-          child: Row(
-            children: [
-              Container(
-                width: 64,
-                height: 64,
-                padding: EdgeInsets.all(8),
-                decoration: BoxDecoration(color: RwColors.surfaceHigh, borderRadius: BorderRadius.circular(RwRadius.m)),
-                child: a.hasTrack
-                    ? RouteShape(polyline: a.trackPolyline!, strokeWidth: 2.2)
-                    : Icon(sourceIcon, color: RwColors.accent, size: 28),
-              ),
-              SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(runTitle(a, routeName: routeName),
-                              maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                        ),
-                        if (a.feel != null)
-                          Icon(
-                            switch (a.feel) { 1 => Icons.sentiment_dissatisfied, 3 => Icons.sentiment_very_satisfied, _ => Icons.sentiment_neutral },
-                            size: 18,
-                            color: switch (a.feel) { 1 => RwColors.warning, 3 => RwColors.good, _ => RwColors.subtle },
-                          ),
-                      ],
-                    ),
-                    Text('${Fmt.date(a.startedAt)} · ${Fmt.time(a.startedAt)}${weather.isEmpty ? '' : ' · $weather'}',
-                        maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
-                    SizedBox(height: 6),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Row(
-                        children: [
-                          _TileStat(Fmt.km(a.distanceMeters).replaceAll(' km', ''), 'km'),
-                          _TileStat(Fmt.pace(a.paceSecondsPerKm).replaceAll(' /km', ''), '/km'),
-                          _TileStat(Fmt.duration(a.movingTimeSeconds), ''),
-                        ],
-                      ),
-                    ),
-                    // Eerlijk vergelijken: wat dit tempo bij ideaal weer was geweest (alleen als het weer echt uitmaakte).
-                    if (a.distanceMeters >= 1000 && weatherCost(a).matters)
-                      Padding(
-                        padding: EdgeInsets.only(top: 2),
-                        child: Text(
-                          '≈ ${Fmt.pace(correctedSeconds(a) / (a.distanceMeters / 1000))} bij ideaal weer',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: RwColors.subtle, fontSize: 13),
-                        ),
-                      ),
-                    if (badges.isNotEmpty) ...[
-                      SizedBox(height: 6),
-                      Wrap(spacing: 6, runSpacing: 4, children: [for (final b in badges.take(2)) RecordBadge(b, small: true)]),
-                    ],
-                  ],
-                ),
-              ),
-            ],
+    final sub = [
+      '${Fmt.date(a.startedAt)}, ${Fmt.pace(a.paceSecondsPerKm)}',
+      if (a.temperatureCelsius != null) Fmt.temp(a.temperatureCelsius),
+    ].join(', ');
+    return InkWell(
+      onTap: onTap,
+      onLongPress: () => _menu(context),
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: RwColors.border))),
+        child: Row(children: [
+          SizedBox(
+            width: 56,
+            height: 56,
+            child: a.hasTrack ? RouteShape(polyline: a.trackPolyline!, strokeWidth: 2.4) : Icon(sourceIcon, size: 28),
           ),
-        ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(runTitle(a, routeName: routeName), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 3),
+              Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, color: RwColors.subtle)),
+              if (badges.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(badges.take(2).join(', '), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: RwColors.spark)),
+                ),
+            ]),
+          ),
+          const SizedBox(width: 12),
+          Text(Fmt.km(a.distanceMeters, decimals: 1).replaceAll(' km', ''), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
+        ]),
       ),
     );
   }
-}
-
-class _TileStat extends StatelessWidget {
-  const _TileStat(this.value, this.unit);
-  final String value;
-  final String unit;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: EdgeInsets.only(right: 14),
-        child: Text.rich(TextSpan(children: [
-          TextSpan(text: value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 18, letterSpacing: -0.7)),
-          if (unit.isNotEmpty) TextSpan(text: ' $unit', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
-        ])),
-      );
 }
 
 /// Kopje boven de runs van één week.
@@ -1079,14 +867,14 @@ class _WeekHeader extends StatelessWidget {
     final diff = (thisWeek.difference(start).inHours / 24 / 7).round();
     final label = diff == 0 ? 'DEZE WEEK' : (diff == 1 ? 'VORIGE WEEK' : 'WEEK VAN ${Fmt.date(start).toUpperCase()}');
     return Padding(
-      padding: EdgeInsets.fromLTRB(4, 10, 4, 0),
+      padding: EdgeInsets.fromLTRB(20, 28, 20, 4),
       child: Row(
         children: [
           Expanded(
             child: Text(calmCase(label), style: RwText.overline),
           ),
-          Text('${km.toStringAsFixed(1).replaceAll('.', ',')} km · $runs ${runs == 1 ? 'run' : 'runs'}',
-              style: TextStyle(fontSize: 13, color: RwColors.subtle)),
+          Text('${km.toStringAsFixed(1).replaceAll('.', ',')} km',
+              style: TextStyle(fontSize: 15, color: RwColors.subtle)),
         ],
       ),
     );

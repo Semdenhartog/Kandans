@@ -69,7 +69,7 @@ class _HrrDialogState extends State<_HrrDialog> {
                 valueListenable: _hr.bpm,
                 builder: (_, bpm, _) => Column(mainAxisSize: MainAxisSize.min, children: [
                   Text(bpm?.toString() ?? '–',
-                      style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 34, fontWeight: FontWeight.w500, letterSpacing: -1.4)),
+                      style: const TextStyle(fontFamily: RwFonts.display, fontSize: 34, fontWeight: FontWeight.w500, letterSpacing: -1.4)),
                   Text('$_left s', style: TextStyle(color: RwColors.subtle)),
                 ]),
               ),

@@ -159,7 +159,7 @@ class _AddRaceScreenState extends ConsumerState<AddRaceScreen> {
                   ActionChip(
                     label: Text(e.key),
                     backgroundColor: RwColors.surfaceHigh,
-                    side: BorderSide(color: RwColors.border),
+                    side: BorderSide.none,
                     onPressed: () => setState(() =>
                         _distance.text = (e.value / 1000).toString().replaceAll('.', ',')),
                   ),

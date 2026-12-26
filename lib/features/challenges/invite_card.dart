@@ -30,7 +30,7 @@ String? friendCodeFrom(String text) {
 Future<Uint8List> inviteCardPng({String? code, required String name}) async {
   const w = 1080.0, h = 1350.0;
   final pal = RwColors.palette;
-  const gold = Color(0xFFD9BF92), goldDeep = Color(0xFFB8955F), goldLight = Color(0xFFF0DDB6);
+  const gold = Color(0xFFFFFFFF), goldDeep = Color(0xFFFFFFFF), goldLight = Color(0xFFFFFFFF);
   final rec = ui.PictureRecorder();
   final c = Canvas(rec, const Rect.fromLTWH(0, 0, w, h));
 
@@ -41,7 +41,7 @@ Future<Uint8List> inviteCardPng({String? code, required String name}) async {
     520,
     Paint()
       ..shader = ui.Gradient.radial(const Offset(w / 2, 430), 520, [
-        const Color(0xFF3A2F22),
+        const Color(0xFF2A2A28),
         pal.background,
       ]),
   );

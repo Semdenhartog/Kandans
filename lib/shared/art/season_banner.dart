@@ -40,7 +40,6 @@ class SeasonBanner extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: [RwColors.accent.withValues(alpha: 0.16), RwColors.surface],
           ),
-          border: Border.all(color: RwColors.border),
           borderRadius: BorderRadius.circular(RwRadius.m),
         ),
         child: Stack(children: [

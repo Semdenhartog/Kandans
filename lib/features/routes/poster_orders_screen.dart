@@ -98,7 +98,7 @@ class _Banner extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 14),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: const Color(0xFF1E180C),
+          color: const Color(0xFF1A1A19),
           borderRadius: BorderRadius.circular(RwRadius.m),
           border: Border.all(color: luxeGold.withValues(alpha: 0.6)),
         ),
@@ -142,7 +142,7 @@ class _OrderCard extends StatelessWidget {
         Row(children: [
           Expanded(child: Text(order.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
           Text('€ ${(order.priceCents / 100).toStringAsFixed(2).replaceAll('.', ',')}',
-              style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500)),
+              style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500)),
         ]),
         const SizedBox(height: 2),
         Text('${order.productId.replaceAll('x', ' × ')} cm · ${Fmt.date(order.createdAt)}',

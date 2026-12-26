@@ -148,7 +148,7 @@ class RoutePhotosCard extends ConsumerWidget {
                                     gradient: LinearGradient(
                                       begin: Alignment.topCenter,
                                       end: Alignment.bottomCenter,
-                                      colors: [Colors.transparent, Colors.transparent, Color(0xCC000000)],
+                                      colors: [Colors.transparent, Colors.transparent, Color(0xCC0A0A0A)],
                                     ),
                                   ),
                                 ),

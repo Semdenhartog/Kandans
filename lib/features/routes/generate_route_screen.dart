@@ -314,7 +314,7 @@ class _GenerateRouteScreenState extends ConsumerState<GenerateRouteScreen> {
                 const SizedBox(height: 16),
                 Text(
                   _byTime ? Fmt.duration(_minutes * 60) : '${_km.toStringAsFixed(_km % 1 == 0 ? 0 : 1).replaceAll('.', ',')} km',
-                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 40, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.6),
+                  style: TextStyle(fontFamily: RwFonts.display, fontSize: 40, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.6),
                 ),
                 Text(
                   _byTime

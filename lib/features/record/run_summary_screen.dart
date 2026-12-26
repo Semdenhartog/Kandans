@@ -102,7 +102,7 @@ class RunSummaryScreen extends StatelessWidget {
           ListView(
           padding: EdgeInsets.fromLTRB(20, 4, 20, 32),
           children: [
-            Text(greeting, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1)),
+            Text(greeting, style: TextStyle(fontFamily: RwFonts.display, fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1)),
             Text('${Fmt.dateLong(a.startedAt)} · ${Fmt.time(a.startedAt)}', style: TextStyle(color: RwColors.subtle)),
             SizedBox(height: 16),
             // Kilometers tellen op tot je afstand.
@@ -113,8 +113,7 @@ class RunSummaryScreen extends StatelessWidget {
               builder: (_, v, _) => Text(
                 v.toStringAsFixed(2).replaceAll('.', ','),
                 style: TextStyle(
-                  fontFamily: RwFonts.display, fontFeatures: rwTnum,
-                  fontSize: 72,
+                  fontFamily: RwFonts.display,                   fontSize: 72,
                   fontWeight: FontWeight.w500,
                   color: RwColors.accent,
                   height: 1, letterSpacing: -2.9),
@@ -508,11 +507,11 @@ class _RecordPlaque extends StatelessWidget {
   const _RecordPlaque({required this.records});
   final List<({String label, num seconds})> records;
 
-  static const _gold = Color(0xFFD9B45A);
+  static const _gold = Color(0xFFFFFFFF);
   static const _goldGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFF6E3A1), Color(0xFFD9B45A), Color(0xFF9C7A2A), Color(0xFFE9CF7A)],
+    colors: [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFADADA8), Color(0xFFFFFFFF)],
   );
 
   @override
@@ -530,7 +529,7 @@ class _RecordPlaque extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFF221A0B), Color(0xFF110D06)],
+              colors: [Color(0xFF1A1A19), Color(0xFF0A0A0A)],
             ),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -539,7 +538,7 @@ class _RecordPlaque extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(shape: BoxShape.circle, gradient: _goldGradient),
-                child: Icon(Icons.emoji_events, color: Color(0xFF1C1405), size: 24),
+                child: Icon(Icons.emoji_events, color: Color(0xFF1A1A19), size: 24),
               ),
               SizedBox(width: 12),
               Expanded(
@@ -559,7 +558,7 @@ class _RecordPlaque extends StatelessWidget {
                   // Altijd donker-goud: tekst expliciet licht (anders onleesbaar als de app licht staat).
                   Expanded(child: Text(r.label, style: TextStyle(fontWeight: FontWeight.w600, color: RwColors.text))),
                   Text(Fmt.duration(r.seconds),
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 18, fontWeight: FontWeight.w500, color: Color(0xFFF2D892), letterSpacing: -0.7)),
+                      style: TextStyle(fontFamily: RwFonts.display, fontSize: 18, fontWeight: FontWeight.w500, color: Color(0xFFFFFFFF), letterSpacing: -0.7)),
                 ]),
               ),
             ],
@@ -671,8 +670,7 @@ class _LapsCard extends StatelessWidget {
                 child: Text(Fmt.duration(l.seconds.round()),
                     style: TextStyle(
                       fontFamily: RwFonts.display,
-                      fontFeatures: rwTnum,
-                      fontWeight: FontWeight.w500,
+                                            fontWeight: FontWeight.w500,
                       fontSize: 17,
                       color: l.seconds == fastest ? RwColors.accent : RwColors.text,
                     )),
@@ -683,7 +681,7 @@ class _LapsCard extends StatelessWidget {
                 SizedBox(
                   width: 64,
                   child: Text('${Fmt.pace(l.seconds / (l.meters / 1000))}/km',
-                      textAlign: TextAlign.right, style: TextStyle(color: RwColors.muted, fontFeatures: rwTnum)),
+                      textAlign: TextAlign.right, style: TextStyle(color: RwColors.muted)),
                 ),
               ],
             ]),

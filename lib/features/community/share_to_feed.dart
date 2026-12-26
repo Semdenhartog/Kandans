@@ -217,7 +217,6 @@ class _ShareToFeedSheetState extends ConsumerState<ShareToFeedSheet> {
               decoration: BoxDecoration(
                 color: RwColors.surfaceHigh,
                 borderRadius: BorderRadius.circular(RwRadius.m),
-                border: Border.all(color: RwColors.hairline),
               ),
               child: trimmed == null
                   ? Center(

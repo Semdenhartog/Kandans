@@ -57,7 +57,7 @@ class _AnimatedWeatherIconState extends State<AnimatedWeatherIcon> with SingleTi
               painter: WeatherGlyphPainter(
                 glyph: glyphFor(widget.code, day: widget.day),
                 t: _still ? 0.25 : _c.value,
-                sun: const Color(0xFFFFB547),
+                sun: const Color(0xFFFFFFFF),
                 cloud: RwColors.text,
                 drop: const Color(0xFF5AA9FF),
               ),
@@ -165,7 +165,7 @@ class WeatherGlyphPainter extends CustomPainter {
       Path()..addOval(Rect.fromCircle(center: c, radius: r)),
       Path()..addOval(Rect.fromCircle(center: c + Offset(r * 0.55, -r * 0.35), radius: r * 0.85)),
     );
-    canvas.drawPath(moon, Paint()..color = const Color(0xFFE8D9A8));
+    canvas.drawPath(moon, Paint()..color = const Color(0xFFFFFFFF));
     for (var i = 0; i < 2; i++) {
       final tw = 0.4 + 0.6 * (0.5 + 0.5 * math.sin(a * 2 + i * 2));
       canvas.drawCircle(c + Offset(r * (1.1 + i * 0.3), -r * (0.9 - i * 1.3)), r * 0.09, Paint()..color = cloud.withValues(alpha: tw));

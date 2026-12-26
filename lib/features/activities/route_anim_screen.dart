@@ -296,7 +296,7 @@ class _RouteAnimScreenState extends ConsumerState<RouteAnimScreen> with SingleTi
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(RwRadius.m),
                             child: data == null
-                                ? const ColoredBox(color: Color(0xFF1A1410))
+                                ? const ColoredBox(color: Color(0xFF1A1A19))
                                 : LayoutBuilder(builder: (_, box) {
                                     final k = routeAnimDesign.width / box.maxWidth;
                                     return GestureDetector(

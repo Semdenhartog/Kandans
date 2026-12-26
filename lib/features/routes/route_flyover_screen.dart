@@ -226,7 +226,7 @@ class _RouteFlyoverScreenState extends State<RouteFlyoverScreen> with SingleTick
                     '${Fmt.km(done, decimals: 1)} / ${Fmt.km(r.distanceMeters, decimals: 1)}',
                     if (ele != null) '${ele.round()} m',
                   ].join(' · '),
-                  style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontFeatures: rwTnum),
+                  style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500),
                 ),
               ),
             ),

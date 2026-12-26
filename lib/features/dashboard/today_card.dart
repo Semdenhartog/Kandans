@@ -221,7 +221,7 @@ class _ReadinessRow extends ConsumerWidget {
                       backgroundColor: RwColors.bar,
                     ),
                   ),
-                  Text('${v.round()}', style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, color: color, fontSize: 17)),
+                  Text('${v.round()}', style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, color: color, fontSize: 17)),
                 ],
               ),
             ),
@@ -259,7 +259,7 @@ class _ReadinessSheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Klaar-score ${ready.score}', style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
+            Text('Klaar-score ${ready.score}', style: const TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
             Text(ready.title, style: TextStyle(color: _scoreColor(ready.score), fontWeight: FontWeight.w600)),
             const SizedBox(height: 12),
             for (final f in ready.factors)
@@ -447,7 +447,7 @@ class _Stat extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: OdometerIn(value, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 20, letterSpacing: -0.8)),
+            child: OdometerIn(value, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, letterSpacing: -0.8)),
           ),
         ],
       );
@@ -557,7 +557,7 @@ class YearStoryCard extends ConsumerWidget {
               const SizedBox(width: 14),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Jouw $year in runs', style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 20, color: Colors.black, letterSpacing: -0.8)),
+                  Text('Jouw $year in runs', style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, color: Colors.black, letterSpacing: -0.8)),
                   Text('$n runs. Bekijk je jaar als verhaal.', style: const TextStyle(color: Colors.black87)),
                 ]),
               ),
