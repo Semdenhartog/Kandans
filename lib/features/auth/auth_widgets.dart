@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
-import '../../shared/aura.dart';
-import '../../shared/route_backdrop.dart';
+import '../../shared/film.dart';
 import '../../core/appearance.dart';
 import '../../core/i18n.dart';
 import '../../shared/language_picker.dart';
@@ -11,13 +10,11 @@ import '../../shared/language_picker.dart';
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
-    required this.eyebrow,
     required this.title,
     required this.subtitle,
     required this.children,
   });
 
-  final String eyebrow;
   final String title;
   final String subtitle;
   final List<Widget> children;
@@ -26,85 +23,34 @@ class AuthScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(children: [
-        Positioned.fill(child: RwAura()),
-        const Positioned.fill(child: Opacity(opacity: 0.35, child: DrawnRoute(top: true))),
-        SafeArea(
-        child: Center(
+        Positioned.fill(
           child: SingleChildScrollView(
-            padding: EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 440),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const _GlowLogo(),
-                  SizedBox(height: 40),
-                  Text(
-                    tr(eyebrow),
-                    style: TextStyle(
-                      color: RwColors.accent,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 15,
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    tr(title),
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontFamily: RwFonts.display,                       fontWeight: FontWeight.w500,
-                      height: 1.1,
-                      letterSpacing: -1.3,
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  Text(tr(subtitle), style: TextStyle(color: RwColors.muted, height: 1.5)),
-                  SizedBox(height: 28),
-                  ...children,
-                ],
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              FilmHero(
+                film: Film.mist,
+                height: 330,
+                size: 48,
+                title: tr(title),
+                sub: tr(subtitle),
+                top: const Align(alignment: Alignment.centerLeft, child: RunWiseLogo(height: 30)),
               ),
-            ),
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 440),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(20, 14, 20, 24 + MediaQuery.paddingOf(context).bottom),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+                  ),
+                ),
+              ),
+            ]),
           ),
         ),
-      ),
         // Taal kiezen, meteen op het beginscherm. Bovenop de scrollende inhoud, anders vangt die de tik af.
         const SafeArea(child: Align(alignment: Alignment.topRight, child: Padding(padding: EdgeInsets.all(8), child: LanguageButton()))),
       ]),
     );
   }
-}
-
-/// Logo dat bij openen zacht invaagt, met een lichtkrans erachter.
-class _GlowLogo extends StatelessWidget {
-  const _GlowLogo();
-
-  @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
-        duration: Duration(milliseconds: 900),
-        curve: Curves.easeOutCubic,
-        builder: (_, t, child) => Opacity(
-          opacity: t,
-          child: Transform.translate(offset: Offset(0, 10 * (1 - t)), child: child),
-        ),
-        child: Stack(clipBehavior: Clip.none, alignment: Alignment.centerLeft, children: [
-          Positioned(
-            left: -50,
-            top: -50,
-            child: IgnorePointer(
-              child: Container(
-                width: 140,
-                height: 140,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(colors: [RwColors.accent.withValues(alpha: 0.28), RwColors.accent.withValues(alpha: 0)]),
-                ),
-              ),
-            ),
-          ),
-          RunWiseLogo(height: 38),
-        ]),
-      );
 }
 
 class RunWiseLogo extends StatelessWidget {

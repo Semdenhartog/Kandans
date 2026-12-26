@@ -406,8 +406,6 @@ class _Bullet extends StatelessWidget {
       );
 }
 
-const _silver = Color(0xFFC7CBD1);
-const _bronze = Color(0xFFFFFFFF);
 
 class _RankRow extends StatelessWidget {
   const _RankRow({required this.row, required this.unit});
@@ -422,35 +420,23 @@ class _RankRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final medal = switch (row.rank) { 1 => challengeGold, 2 => _silver, 3 => _bronze, _ => null };
     return Semantics(
       label: 'Plek ${row.rank}: ${row.me ? 'jij, ' : ''}${row.nickname}, $_value',
       excludeSemantics: true,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 6),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: row.me ? RwColors.accent.withValues(alpha: 0.14) : RwColors.surface,
-          borderRadius: BorderRadius.circular(RwRadius.m),
-          border: Border.all(color: row.me ? RwColors.accent.withValues(alpha: 0.6) : RwColors.border),
-        ),
+        constraints: const BoxConstraints(minHeight: 56),
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: RwColors.border))),
         child: Row(children: [
           SizedBox(
             width: 34,
-            child: medal != null
-                ? CircleAvatar(
-                    radius: 13,
-                    backgroundColor: medal,
-                    child: Text('${row.rank}', style: TextStyle(color: RwColors.background, fontWeight: FontWeight.w600, fontSize: 13)),
-                  )
-                : Text('${row.rank}', textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontWeight: FontWeight.w700)),
+            child: Text('${row.rank}', style: TextStyle(color: row.me ? RwColors.spark : RwColors.subtle, fontSize: 17, fontWeight: FontWeight.w600)),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Row(children: [
               Flexible(
                 child: Text(row.me ? '${row.nickname} (jij)' : row.nickname,
-                    overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: row.me ? FontWeight.w600 : FontWeight.w600)),
+                    overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: row.me ? RwColors.spark : RwColors.text)),
               ),
               if (row.friend) ...[
                 const SizedBox(width: 6),
@@ -459,7 +445,7 @@ class _RankRow extends StatelessWidget {
             ]),
           ),
           const SizedBox(width: 8),
-          Text(_value, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500)),
+          Text(_value, style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.5, color: row.me ? RwColors.spark : RwColors.text)),
         ]),
       ),
     );

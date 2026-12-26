@@ -493,18 +493,7 @@ class _Bubble extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
       constraints: BoxConstraints(maxWidth: maxW),
       decoration: BoxDecoration(
-        gradient: user
-            ? LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: RwColors.isDark ? const [Color(0xFF2A2A28), Color(0xFF2A2A28)] : const [Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
-              )
-            : LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [RwColors.surface, RwColors.surface],
-              ),
-        border: Border.all(color: user ? RwColors.accent.withValues(alpha: 0.35) : RwColors.hairline),
+        color: user ? RwColors.surfaceHigh : RwColors.surface,
         borderRadius: BorderRadius.only(
           topLeft: const Radius.circular(RwRadius.m),
           topRight: const Radius.circular(RwRadius.m),

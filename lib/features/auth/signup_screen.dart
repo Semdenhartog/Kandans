@@ -77,7 +77,6 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return AuthScaffold(
-      eyebrow: tr('Start met Kadans'),
       title: tr('Jouw beste loopmoment begint hier.'),
       subtitle: tr('Maak een gratis account. We vragen alleen wat nodig is.'),
       children: [

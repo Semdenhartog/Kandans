@@ -21,7 +21,6 @@ import '../../shared/widgets.dart';
 import '../dashboard/dashboard_providers.dart';
 import '../planner/availability_provider.dart';
 import '../planner/roster_screen.dart' show openRosterScreen;
-import '../profile/member_card.dart';
 import 'package:runwise/core/error_reporter.dart';
 import 'package:runwise/core/motion.dart';
 
@@ -66,10 +65,8 @@ Future<OnboardingNext?> showOnboardingIfNeeded(BuildContext context) async {
 // Vaste donker-goud kleuren: welkom en ledenkaart zijn altijd donker, ook als de app licht staat
 // (net als Premium, de ledenkaart en de voet van kadans.fit).
 const _ink = Color(0xFF0A0A0A);
-const _inkHigh = Color(0xFF2A2A28);
 const _cream = Color(0xFFFFFFFF);
 const _creamSoft = Color(0xFFFFFFFF);
-const _gold = Color(0xFFFFFFFF);
 
 /// Rondleiding bij de eerste keer openen, in de stijl van kadans.fit:
 /// welkom (donker-goud) → drie korte vragen → coachstem → je eerste advies, live → je ledenkaart.

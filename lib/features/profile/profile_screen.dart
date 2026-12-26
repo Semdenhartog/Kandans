@@ -25,7 +25,6 @@ import 'emergency_contact.dart';
 import 'fingerprint_tile.dart';
 import 'privacy_screen.dart';
 import 'heart_rate_screen.dart';
-import '../../domain/pain_log.dart';
 import 'help_screen.dart';
 import 'member_card.dart';
 import 'reminder_tile.dart';

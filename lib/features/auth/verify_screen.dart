@@ -66,7 +66,6 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
   @override
   Widget build(BuildContext context) {
     return AuthScaffold(
-      eyebrow: tr('Nog één stap'),
       title: tr('Bevestig je e-mailadres.'),
       subtitle: 'We hebben een e-mail gestuurd naar ${widget.email}. '
           'Staat er een link in? Klik erop (krijg je daarna een foutpagina, dan is dat niet erg) en log hier in. '

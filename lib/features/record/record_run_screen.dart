@@ -2619,7 +2619,7 @@ class _GpsPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = ready ? RwColors.good : RwColors.warning;
+    final color = ready ? RwColors.text : RwColors.warning;
     final text = ready
         ? tr('GPS-signaal opgevangen')
         : accuracy == null
@@ -2685,7 +2685,7 @@ class _GpsRadarState extends State<_GpsRadar> with SingleTickerProviderStateMixi
   @override
   Widget build(BuildContext context) {
     final ready = widget.ready;
-    final color = ready ? RwColors.good : RwColors.accent;
+    final color = ready ? RwColors.spark : RwColors.accent;
     return Column(mainAxisSize: MainAxisSize.min, children: [
       SizedBox(
         width: 150,

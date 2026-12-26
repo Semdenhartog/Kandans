@@ -376,8 +376,7 @@ class ChallengeMedal extends StatelessWidget {
             height: size * 0.72,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: const RadialGradient(colors: [Color(0xFFFFFFFF), challengeGold, Color(0xFFADADA8)], stops: [0, 0.6, 1]),
-              boxShadow: [BoxShadow(color: challengeGold.withValues(alpha: 0.35), blurRadius: 16, spreadRadius: -4)],
+              color: RwColors.button,
             ),
             child: Icon(badgeIcon(c.icon), color: const Color(0xFF1A1A19), size: size * 0.32),
           ),

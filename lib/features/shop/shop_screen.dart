@@ -66,9 +66,7 @@ class ShopScreen extends ConsumerWidget {
           body: ListView(
             padding: EdgeInsets.fromLTRB(16, 4, 16, 40),
             children: [
-              Text(tr('KADANS SHOP'), style: TextStyle(color: _gold, letterSpacing: 0, fontWeight: FontWeight.w600, fontSize: 13)),
-              SizedBox(height: 6),
-              Text(tr('Jouw rondjes, mooi gemaakt'), style: RwText.title.copyWith(color: pal.text)),
+              Text(tr('Jouw rondjes, mooi gemaakt'), style: RwText.big(44, color: pal.text)),
               SizedBox(height: 6),
               Text(tr('Laat een route drukken als poster, ontgrendel de Luxe-ontwerpen of vind nieuwe schoenen.'), style: body),
               SizedBox(height: 22),
@@ -146,13 +144,10 @@ class ShopScreen extends ConsumerWidget {
                   ),
                 ),
               SizedBox(height: 12),
-              Wrap(spacing: 8, runSpacing: 8, children: [
-                _Feature(icon: Icons.straighten, text: tr('30 × 40 of 50 × 70 cm')),
-                _Feature(icon: Icons.texture, text: tr('Mat papier, 200 g/m²')),
-                _Feature(icon: Icons.map_outlined, text: tr('Stratenkaart van je buurt')),
-                _Feature(icon: Icons.terrain_outlined, text: tr('Hoogteprofiel en kilometers')),
-                _Feature(icon: Icons.edit_outlined, text: tr('Eigen titel en tekst')),
-              ]),
+              Text(
+                [tr('30 × 40 of 50 × 70 cm'), tr('Mat papier, 200 g/m²'), tr('Stratenkaart van je buurt'), tr('Hoogteprofiel en kilometers'), tr('Eigen titel en tekst')].join('. '),
+                style: body,
+              ),
               SizedBox(height: 8),
               Row(children: [
                 Expanded(
@@ -327,21 +322,12 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(children: [
-        Icon(icon, size: 20, color: ShopScreen._gold),
-        SizedBox(width: 8),
         Expanded(
           child: Text(title,
-              style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 19, color: RwColors.text, letterSpacing: -0.8)),
+              style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 24, color: RwColors.text, letterSpacing: -0.8)),
         ),
         if (trailing != null)
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: ShopScreen._goldDeep),
-            ),
-            child: Text(trailing!, style: TextStyle(color: ShopScreen._goldLight, fontSize: 13, fontWeight: FontWeight.w700)),
-          ),
+          Text(trailing!, style: TextStyle(color: RwColors.subtle, fontSize: 15)),
       ]);
 }
 
@@ -355,7 +341,6 @@ class _Panel extends StatelessWidget {
         decoration: BoxDecoration(
           color: RwColors.surface,
           borderRadius: BorderRadius.circular(RwRadius.m),
-          border: Border.all(color: ShopScreen._goldDeep.withValues(alpha: 0.45)),
         ),
         child: child,
       );
@@ -437,28 +422,6 @@ class _FramedPoster extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _Feature extends StatelessWidget {
-  const _Feature({required this.icon, required this.text});
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        border: Border.all(color: const Color(0x55FFFFFF)),
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 14, color: const Color(0xFFFFFFFF)),
-        const SizedBox(width: 6),
-        Flexible(child: Text(text, style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 13, fontWeight: FontWeight.w600))),
-      ]),
     );
   }
 }

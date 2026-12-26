@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/theme.dart';
+import '../core/motion.dart';
 
 /// Tabs van Filmrol: alleen woorden, met een gele lijn onder de gekozen tab.
 class FilmTabs<T> extends StatelessWidget {

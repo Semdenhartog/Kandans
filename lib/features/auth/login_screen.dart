@@ -80,7 +80,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return AuthScaffold(
-      eyebrow: tr('Welkom terug'),
       title: tr('Log in op Kadans.'),
       subtitle: tr('Loop niet zomaar. Loop op het beste moment.'),
       children: [

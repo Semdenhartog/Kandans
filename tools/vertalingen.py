@@ -1755,4 +1755,9 @@ T.update({
     'Toon op de kaart': ('Show on the map', 'Auf der Karte zeigen', 'Voir sur la carte', 'Ver en el mapa'),
     'Toon als lijst': ('Show as a list', 'Als Liste zeigen', 'Voir en liste', 'Ver como lista'),
     'Geen routes gevonden. Pas je zoekopdracht of filter aan.': ('No routes found. Change your search or filter.', 'Keine Routen gefunden. Ändere Suche oder Filter.', 'Aucun parcours trouvé. Modifie ta recherche ou ton filtre.', 'No hay rutas. Cambia la búsqueda o el filtro.'),
+    '{n} van {totaal}': ('{n} of {totaal}', '{n} von {totaal}', '{n} sur {totaal}', '{n} de {totaal}'),
+    'Je eerste badge komt na je eerste run.': ('Your first badge comes after your first run.', 'Dein erstes Abzeichen kommt nach deinem ersten Lauf.', 'Ton premier badge arrive après ta première course.', 'Tu primera insignia llega tras tu primera carrera.'),
+    'Wat je al deed.': ('What you already did.', 'Was du schon geschafft hast.', 'Ce que tu as déjà fait.', 'Lo que ya has hecho.'),
+    'Hierna': ('Next', 'Als Nächstes', 'Ensuite', 'Siguiente'),
+    'Badges': ('Badges', 'Abzeichen', 'Badges', 'Insignias'),
 })
