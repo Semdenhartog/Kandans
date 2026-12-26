@@ -38,7 +38,7 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 | 6 | 25-12 18:30 | Nog licht genoeg? | #7 Droog vertrekken? (28-11) | geplaatst 18:30 ([link](https://www.instagram.com/p/DhYUYWwIbIp/)) |
 | 7 | 26-12 17:30 | Even checken. | #6 Zondag: rustig vertrekken? (29-11) | geplaatst 17:31 ([link](https://www.instagram.com/p/DhayVxZlP3F/)) |
 | 8 | 26-12 18:00 | Nu, of straks? | #4 Droog vertrekken? (29-11) | geplaatst 18:00 ([link](https://www.instagram.com/p/Dha1vu1lEMa/)) |
-| 9 | 26-12 18:30 | Het licht komt door. | #3 Maandag: start schoon (30-11) | gepland |
+| 9 | 26-12 18:30 | Het licht komt door. | #3 Maandag: start schoon (30-11) | geplaatst 18:30 ([link](https://www.instagram.com/p/Dha5KqkFJEw/)) |
 | 10 | 27-12 17:30 | Wanneer ga je? | #2 Maandag: wanneer ga je? (30-11) | gepland |
 | 11 | 27-12 18:00 | Blijft het droog? | #1 Maandag, droog? (30-11) | gepland |
 - Instagram-bio aanpassen (Sem, op telefoon of via de pc-sessie in Chrome): "Voor lopers in Nederland · start 7 januari" i.p.v. "start 1 december".
