@@ -295,7 +295,7 @@ class _BetCard extends StatelessWidget {
         if (!b.open) ...[
           const SizedBox(height: 12),
           ClipRRect(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(RwRadius.s),
             child: SizedBox(
               height: 10,
               child: Row(children: [

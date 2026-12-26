@@ -168,7 +168,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                             decoration: BoxDecoration(
                               color: RwColors.background.withValues(alpha: 0.88),
-                              borderRadius: BorderRadius.circular(999),
+                              borderRadius: BorderRadius.circular(RwRadius.s),
                             ),
                             child: Text(
                               '${d.title} · ${Fmt.km(d.distanceMeters, decimals: 1)}',

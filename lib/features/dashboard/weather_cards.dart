@@ -86,7 +86,7 @@ class ClothingCard extends StatelessWidget {
                   padding: EdgeInsets.fromLTRB(8, 6, 12, 6),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(colors: [RwColors.surface, RwColors.surfaceHigh]),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(RwRadius.s),
                   ),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Icon(clothingIcon(item), size: 16, color: RwColors.accentLight),

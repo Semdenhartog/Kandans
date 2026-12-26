@@ -459,7 +459,7 @@ class RunShareCard extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                       decoration: BoxDecoration(
                         color: orange ? RwColors.accentDark : (gold ? luxeGold : RwColors.accent),
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: BorderRadius.circular(RwRadius.s),
                       ),
                       child: Text(
                         headline,

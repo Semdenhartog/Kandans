@@ -140,7 +140,7 @@ class _ShoeCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: RwColors.accent.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(RwRadius.s),
                   ),
                   child: Text('Standaard', style: TextStyle(color: RwColors.accent, fontSize: 13, fontWeight: FontWeight.w700)),
                 ),

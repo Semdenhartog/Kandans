@@ -1760,4 +1760,5 @@ T.update({
     'Wat je al deed.': ('What you already did.', 'Was du schon geschafft hast.', 'Ce que tu as déjà fait.', 'Lo que ya has hecho.'),
     'Hierna': ('Next', 'Als Nächstes', 'Ensuite', 'Siguiente'),
     'Badges': ('Badges', 'Abzeichen', 'Badges', 'Insignias'),
+    'Abonnementen zijn binnenkort beschikbaar. Zodra de app in de Play Store staat, kun je hier je gratis proefmaand starten.': ('Subscriptions are coming soon. Once the app is in the Play Store, you can start your free trial month here.', 'Abos sind bald verfügbar. Sobald die App im Play Store ist, kannst du hier deinen Gratis-Probemonat starten.', "Les abonnements arrivent bientôt. Dès que l'app sera sur le Play Store, tu pourras commencer ici ton mois d'essai gratuit.", 'Las suscripciones llegan pronto. Cuando la app esté en Play Store, podrás empezar aquí tu mes de prueba gratis.'),
 })

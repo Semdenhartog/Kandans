@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import '../shared/glass_page.dart';
 import 'theme.dart';
 
+part 'film_theme_pickers.dart';
+
 const _corner = BorderRadius.all(Radius.circular(RwRadius.s));
 const _square = RoundedRectangleBorder(borderRadius: _corner);
 
@@ -278,57 +280,9 @@ ThemeData buildTheme() {
       dragHandleSize: const Size(40, 4),
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(RwRadius.s))),
     ),
-    dialogTheme: DialogThemeData(
-      backgroundColor: RwColors.surface,
-      surfaceTintColor: Colors.transparent,
-      barrierColor: Colors.black.withValues(alpha: 0.72),
-      elevation: 0,
-      shape: _square,
-      iconColor: white,
-      titleTextStyle: RwText.title.copyWith(fontSize: 26, color: white),
-      contentTextStyle: _t(17, FontWeight.w400, color: RwColors.muted, height: 1.45),
-      actionsPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-    ),
-    datePickerTheme: DatePickerThemeData(
-      backgroundColor: RwColors.surface,
-      surfaceTintColor: Colors.transparent,
-      headerBackgroundColor: RwColors.surface,
-      headerForegroundColor: white,
-      dividerColor: RwColors.border,
-      shape: _square,
-      elevation: 0,
-      dayShape: const WidgetStatePropertyAll(_square),
-      dayForegroundColor:
-          WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? ink : (s.contains(WidgetState.disabled) ? RwColors.bar : white)),
-      dayBackgroundColor: _pick(white, Colors.transparent),
-      todayForegroundColor: _pick(ink, RwColors.spark),
-      todayBackgroundColor: _pick(white, Colors.transparent),
-      todayBorder: BorderSide(color: RwColors.spark),
-      yearForegroundColor: _pick(ink, white),
-      yearBackgroundColor: _pick(white, Colors.transparent),
-      weekdayStyle: _t(14, FontWeight.w500, color: RwColors.subtle),
-      rangeSelectionBackgroundColor: RwColors.surfaceHigh,
-      cancelButtonStyle: plain,
-      confirmButtonStyle: plain,
-    ),
-    timePickerTheme: TimePickerThemeData(
-      backgroundColor: RwColors.surface,
-      elevation: 0,
-      shape: _square,
-      hourMinuteShape: _square,
-      hourMinuteColor: _pickColor(white, RwColors.surfaceHigh),
-      hourMinuteTextColor: _pickColor(ink, white),
-      dialBackgroundColor: RwColors.surfaceHigh,
-      dialHandColor: white,
-      dialTextColor: _pickColor(ink, white),
-      dayPeriodShape: _square,
-      dayPeriodColor: _pickColor(white, RwColors.surfaceHigh),
-      dayPeriodTextColor: _pickColor(ink, white),
-      entryModeIconColor: RwColors.muted,
-      helpTextStyle: _t(15, FontWeight.w500, color: RwColors.subtle),
-      cancelButtonStyle: plain,
-      confirmButtonStyle: plain,
-    ),
+    dialogTheme: _dialog(white),
+    datePickerTheme: _datePicker(white, ink, plain),
+    timePickerTheme: _timePicker(white, ink, plain),
     tooltipTheme: TooltipThemeData(
       decoration: BoxDecoration(color: white, borderRadius: _corner),
       textStyle: _t(14, FontWeight.w600, color: ink),

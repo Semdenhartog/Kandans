@@ -157,7 +157,7 @@ class RoutePhotosCard extends ConsumerWidget {
                                   top: 8,
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                    decoration: BoxDecoration(color: RwColors.background.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(999)),
+                                    decoration: BoxDecoration(color: RwColors.background.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(RwRadius.s)),
                                     child: Text(_km(p.meters), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                                   ),
                                 ),

@@ -537,7 +537,7 @@ class RecordBadge extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: small ? 7 : 10, vertical: small ? 2 : 5),
       decoration: BoxDecoration(
         color: (weather ? RwColors.good : RwColors.accent).withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(RwRadius.s),
         border: Border.all(color: (weather ? RwColors.good : RwColors.accent).withValues(alpha: 0.6)),
       ),
       child: Row(

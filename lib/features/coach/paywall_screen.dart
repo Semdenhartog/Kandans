@@ -121,8 +121,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   billing.isTestStoreKey
                       ? tr('Deze versie gebruikt de testsleutel van RevenueCat. Die werkt alleen in een testversie van de app, '
                           'niet in deze APK. Abonnementen zijn hier daarom nog niet beschikbaar.')
-                      : tr('Abonnementen zijn binnenkort beschikbaar. Zodra de app in de Play Store staat, '
-                          'kun je hier je gratis proefmaand starten.'),
+                      : tr('Abonnementen zijn binnenkort beschikbaar. Zodra de app in de Play Store staat, kun je hier je gratis proefmaand starten.'),
                 )
               else if (premium) ...[
                 _Note(tr('Je hebt Kadans Premium. Bedankt voor je steun.')),

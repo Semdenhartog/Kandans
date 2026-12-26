@@ -75,7 +75,7 @@ class SimilarWeatherTable extends ConsumerWidget {
               : Container(
                   margin: const EdgeInsets.only(left: 8),
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+                  decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(RwRadius.s)),
                   child: Text(label, style: TextStyle(color: fg, fontSize: 13, fontWeight: FontWeight.w700)),
                 ),
         ),

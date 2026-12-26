@@ -227,7 +227,7 @@ class _RunCalendarScreenState extends ConsumerState<RunCalendarScreen> {
                     label: '$d ${_months[_month.month - 1]}${runs == null ? '' : ', ${Fmt.km(m, decimals: 1)}'}',
                     excludeSemantics: true,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(RwRadius.s),
                       onTap: runs == null ? null : () => _openDay(context, runs),
                       child: Container(
                         alignment: Alignment.center,

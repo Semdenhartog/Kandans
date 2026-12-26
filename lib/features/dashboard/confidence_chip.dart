@@ -70,13 +70,13 @@ class _ConfidenceChipState extends ConsumerState<ConfidenceChip> {
         button: true,
         label: text,
         child: InkWell(
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(RwRadius.s),
           onTap: () => _sheet(context, c),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(RwRadius.s),
               border: Border.all(color: color.withValues(alpha: 0.35)),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [

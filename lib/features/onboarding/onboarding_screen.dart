@@ -179,8 +179,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       _QuestionPage(
         number: 3, onNext: _next, // er staat altijd al een stem gekozen
         title: tr('Kies je coachstem'),
-        text: tr('Deze stem praat tijdens het lopen: tempo, afstand en afslagen. Tik op de afspeelknop voor een kort voorbeeld. '
-            'Je wisselt later altijd bij Opnemen → Stem.'),
+        text: tr('Deze stem praat tijdens het lopen: tempo, afstand en afslagen. Tik op de afspeelknop voor een kort voorbeeld. Je wisselt later altijd bij Opnemen → Stem.'),
         children: [
           const KadansVoiceChooser(),
         ],

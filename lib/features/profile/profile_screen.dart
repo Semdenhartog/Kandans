@@ -353,8 +353,7 @@ class _InsightsCard extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
             SizedBox(height: 6),
-            Text(tr('Na 8 runs berekent Kadans bij welke temperatuur en wind jij het snelst loopt. '
-              'Tot die tijd gaan we uit van 8–16°C als ideaal.'),
+            Text(tr('Na 8 runs berekent Kadans bij welke temperatuur en wind jij het snelst loopt. Tot die tijd gaan we uit van 8–16°C als ideaal.'),
               style: TextStyle(color: RwColors.muted, height: 1.5),
             ),
             SizedBox(height: 12),

@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Elke tekst die via `tr('…')`/`trf('…')` loopt moet in `i18n_strings.dart` staan, anders blijft hij
 /// in andere talen gewoon Nederlands. De paar bekende uitzonderingen (samengestelde teksten) staan in `_baseline`;
 /// het aantal mag alleen dalen. Nieuwe tekst? `tools/vertalingen.py` aanvullen en `python3 tools/maak_vertalingen.py`.
-const _baseline = 7;
+const _baseline = 5;
 
 void main() {
   test('tr()-teksten hebben een vertaling', () {
