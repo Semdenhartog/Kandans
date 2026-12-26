@@ -608,7 +608,7 @@ class _FeelCardState extends ConsumerState<_FeelCard> {
     final shoes = (ref.watch(shoesProvider).value ?? <Shoe>[]).where((s) => !s.retired).toList();
     final current = shoeFor(widget.activity, shoes);
     Widget chip(int v, String label, IconData icon) => ChoiceChip(
-          avatar: Icon(icon, size: 18),
+          avatar: Icon(icon, size: 18, color: (_feel == v) ? RwColors.accentDark : null),
           label: Text(label),
           selected: _feel == v,
           onSelected: (on) => on ? _save(feel: v) : _save(clearFeel: true),

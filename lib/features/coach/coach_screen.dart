@@ -410,7 +410,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  IconButton.filled(
+                  IconButton.filled(color: RwColors.accentDark,
                     tooltip: 'Versturen',
                     onPressed: _sending ? null : _send,
                     icon: const Icon(Icons.arrow_upward),

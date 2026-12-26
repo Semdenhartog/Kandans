@@ -47,7 +47,7 @@ class AgainCard extends ConsumerWidget {
           ]),
         ),
         const SizedBox(width: 8),
-        IconButton.filled(
+        IconButton.filled(color: RwColors.accentDark,
           tooltip: 'Loop ${last.route.name} nog een keer',
           onPressed: () => openRecorder(context, route: last.route),
           icon: const Icon(Icons.play_arrow),

@@ -136,7 +136,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> with SingleTickerProv
                           style: const TextStyle(
                               fontFamily: RwFonts.display, fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1)),
                       const SizedBox(width: 4),
-                      IconButton.filled(
+                      IconButton.filled(color: RwColors.accentDark,
                         tooltip: _c.isAnimating ? 'Pauze' : 'Afspelen',
                         onPressed: _toggle,
                         icon: Icon(_c.isAnimating ? Icons.pause : (_c.isCompleted ? Icons.replay : Icons.play_arrow)),

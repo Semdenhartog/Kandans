@@ -208,7 +208,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                     icon: Icon(Icons.close, color: RwColors.subtle),
                     onPressed: () => _act(() => _svc.answer(p.nickname, accept: false)),
                   ),
-                  IconButton.filled(
+                  IconButton.filled(color: RwColors.accentDark,
                     tooltip: tr('Goedkeuren'),
                     icon: Icon(Icons.check),
                     onPressed: () => _act(() => _svc.answer(p.nickname, accept: true), done: trf('{naam} volgt je nu.', {'naam': p.nickname})),

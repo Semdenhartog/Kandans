@@ -91,7 +91,7 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
           child: Row(
             children: [
               FilterChip(
-                avatar: const Icon(Icons.star_outline, size: 18),
+                avatar: Icon(Icons.star_outline, size: 18, color: _favOnly ? RwColors.accentDark : null),
                 label: Text(tr('Favorieten')),
                 selected: _favOnly,
                 onSelected: (v) => setState(() => _favOnly = v),

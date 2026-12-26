@@ -1756,7 +1756,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                     runSpacing: 8,
                     children: [
                       FilterChip(
-                        avatar: Icon(Icons.record_voice_over_outlined, size: 18),
+                        avatar: Icon(Icons.record_voice_over_outlined, size: 18, color: (_voice || _plan != null) ? RwColors.accentDark : null),
                         label: Text(tr('Stemcoach')),
                         tooltip: tr('Elke kilometer je tijd en tempo, ook met je scherm uit. Muziek gaat even zachter.'),
                         selected: _voice || _plan != null,
@@ -1764,7 +1764,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                       ),
                       if (!_indoor && _plan == null && _guided == null)
                         FilterChip(
-                          avatar: Icon(Icons.bolt_outlined, size: 18),
+                          avatar: Icon(Icons.bolt_outlined, size: 18, color: _quests ? RwColors.accentDark : null),
                           label: Text(tr('Live opdrachten')),
                           tooltip: tr('Na het inlopen af en toe een korte opdracht: sprint 20 s, een snelle minuut of een km op tempo. Op jouw tempo, met de uitslag via je oortjes en je horloge.'),
                           selected: _quests,
@@ -1774,7 +1774,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                           },
                         ),
                       FilterChip(
-                        avatar: Icon(Icons.music_note_outlined, size: 18),
+                        avatar: Icon(Icons.music_note_outlined, size: 18, color: _sounds ? RwColors.accentDark : null),
                         label: Text(tr('Geluidjes')),
                         tooltip: tr('Een zacht belletje bij de start, elke km en intervalwissels'),
                         selected: _sounds,
@@ -1786,7 +1786,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                       ),
                       if (_moreOpts)
                       FilterChip(
-                        avatar: Icon(Icons.lock_clock_outlined, size: 18),
+                        avatar: Icon(Icons.lock_clock_outlined, size: 18, color: _lockScreen ? RwColors.accentDark : null),
                         label: Text(tr('Op vergrendelscherm')),
                         tooltip: tr('Druk tijdens de run op de aan/uit-knop: je ziet tijd, afstand en tempo zonder te ontgrendelen'),
                         selected: _lockScreen,
@@ -1797,7 +1797,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                         },
                       ),
                       FilterChip(
-                        avatar: Icon(Icons.vibration, size: 18),
+                        avatar: Icon(Icons.vibration, size: 18, color: _haptics ? RwColors.accentDark : null),
                         label: Text(tr('Trillen')),
                         tooltip: tr('Bij elke kilometer en bij intervalwissels'),
                         selected: _haptics,
@@ -1808,7 +1808,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                       ),
                       if (_moreOpts || _cadence != null)
                       FilterChip(
-                        avatar: Icon(Icons.graphic_eq, size: 18),
+                        avatar: Icon(Icons.graphic_eq, size: 18, color: (_cadence != null) ? RwColors.accentDark : null),
                         label: Text(_cadence == null ? 'Cadans-tik' : 'Cadans $_cadence'),
                         tooltip: tr('Een zachte tik op je stappen per minuut. Helpt je kortere, lichtere passen te maken.'),
                         selected: _cadence != null,
@@ -1816,7 +1816,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                       ),
                       if (!_indoor && _route != null)
                         FilterChip(
-                          avatar: Icon(Icons.turn_right, size: 18),
+                          avatar: Icon(Icons.turn_right, size: 18, color: _turnByTurn ? RwColors.accentDark : null),
                           label: Text(tr('Afslagen melden')),
                           tooltip: tr('Stem, trillen en een melding op je horloge bij elke afslag. Links: twee tikken, rechts: één lange.'),
                           selected: _turnByTurn,
@@ -1827,7 +1827,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                         ),
                       if (!_indoor && (_moreOpts || _share))
                         FilterChip(
-                          avatar: Icon(Icons.share_location_outlined, size: 18),
+                          avatar: Icon(Icons.share_location_outlined, size: 18, color: _share ? RwColors.accentDark : null),
                           label: Text(tr('Live delen')),
                           tooltip: tr('Iemand thuis kan meekijken via een link'),
                           selected: _share,
@@ -1861,7 +1861,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                         ),
                       if (_moreOpts || _screenOn)
                         FilterChip(
-                          avatar: Icon(Icons.screen_lock_portrait_outlined, size: 18),
+                          avatar: Icon(Icons.screen_lock_portrait_outlined, size: 18, color: _screenOn ? RwColors.accentDark : null),
                           label: Text(tr('Scherm aan')),
                           tooltip: tr('Het scherm blijft aan tijdens je run (handig op een armband; kost meer accu)'),
                           selected: _screenOn,
@@ -1872,7 +1872,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                         ),
                       if (_moreOpts)
                         FilterChip(
-                          avatar: Icon(Icons.flag_outlined, size: 18),
+                          avatar: Icon(Icons.flag_outlined, size: 18, color: _lapButton ? RwColors.accentDark : null),
                           label: Text(tr('Ronde-knop')),
                           tooltip: tr('Een knop naast Pauze en Stop voor je eigen rondetijden'),
                           selected: _lapButton,
@@ -1890,7 +1890,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                         ),
                       if (_moreOpts || _sunMode)
                       FilterChip(
-                        avatar: Icon(Icons.wb_sunny_outlined, size: 18),
+                        avatar: Icon(Icons.wb_sunny_outlined, size: 18, color: _sunMode ? RwColors.accentDark : null),
                         label: Text(tr('Zonmodus')),
                         tooltip: tr('Pikzwart, volle helderheid en grotere cijfers: leesbaar in fel zonlicht'),
                         selected: _sunMode,
@@ -1898,7 +1898,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                       ),
                       if (_moreOpts || _nightMode)
                       FilterChip(
-                        avatar: Icon(Icons.nightlight_outlined, size: 18),
+                        avatar: Icon(Icons.nightlight_outlined, size: 18, color: _nightMode ? RwColors.accentDark : null),
                         label: Text(tr('Nachtmodus')),
                         tooltip: tr('Rood en gedimd beeld: je ogen blijven aan het donker gewend en je verblindt niemand'),
                         selected: _nightMode,
@@ -1928,7 +1928,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                         ),
                       if (!_indoor && _route != null && _ghost != null)
                         FilterChip(
-                          avatar: Icon(Icons.flag_outlined, size: 18),
+                          avatar: Icon(Icons.flag_outlined, size: 18, color: _raceGhost ? RwColors.accentDark : null),
                           label: Text('Race tegen record${_ghostTime == null ? '' : ' (${Fmt.duration(_ghostTime!)})'}'),
                           tooltip: tr('De stem zegt elke km of je voor of achter ligt op je snelste run hier'),
                           selected: _raceGhost,
