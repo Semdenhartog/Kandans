@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 import '../../core/format.dart';
 import '../../core/i18n.dart';
 import '../../core/theme.dart';
@@ -9,6 +8,8 @@ import '../../shared/alarm.dart';
 import '../../domain/run_helpers.dart';
 import '../../shared/calendar.dart';
 import '../../shared/glass.dart';
+import '../../shared/score_ring.dart';
+import '../profile/share_app_screen.dart';
 import '../../shared/art/sun_arc.dart';
 import '../../shared/art/weather_icon.dart';
 import '../../shared/widgets.dart';
@@ -64,7 +65,8 @@ class HeroCard extends StatelessWidget {
     final shownText = isBest ? v.detail.toLowerCase() : '';
     final extraReasons = [
       for (final r in s.reasons)
-        if (!r.startsWith('Prima') && !shownText.contains(r.toLowerCase())) r,
+        // Wind en regenkans staan al groot in de cijfers; hier alleen wat nieuw is.
+        if (!r.startsWith('Prima') && !r.startsWith('Wind (') && !r.startsWith('Kans op regen') && !shownText.contains(r.toLowerCase())) r,
     ];
     return Semantics(
       container: true,
@@ -83,31 +85,27 @@ class HeroCard extends StatelessWidget {
                 children: [
                   Expanded(child: SectionLabel(isBest ? label : tr('Gekozen moment'), number: 1, color: color)),
                   IconButton(
-                    tooltip: tr('Nodig iemand uit om mee te lopen'),
-                    visualDensity: VisualDensity.compact,
-                    icon: Icon(Icons.group_add_outlined, size: 20, color: RwColors.muted),
+                    tooltip: tr('Deel dit moment'),
+                    icon: Icon(Icons.ios_share, size: 21, color: RwColors.accent),
                     onPressed: () {
-                      final when = goNowShown ? 'nu meteen' : '${dayLabel(s.start).toLowerCase()} om ${Fmt.time(s.start)}';
-                      SharePlus.instance.share(ShareParams(
-                        text: 'Zin om mee te lopen? Volgens Kadans is $when het beste moment: '
-                            '${Fmt.temp(w.feelsLike ?? w.temperature)} gevoel, wind ${Fmt.wind(w.windSpeed)}'
-                            '${(w.precipitationProbability ?? 0) < 20 ? ', droog' : ', regenkans ${Fmt.pct(w.precipitationProbability)}'}. Doe je mee?',
-                      )).ignore();
+                      final day = dayLabel(s.start), time = Fmt.time(s.start);
+                      openShareApp(
+                        context,
+                        name: '',
+                        note: trf('Zin om mee te lopen? {dag} om {tijd} is het beste moment.', {'dag': day, 'tijd': time}),
+                        moment: ShareMoment(day: day, time: time, temp: Fmt.temp(w.feelsLike ?? w.temperature), wind: Fmt.wind(w.windSpeed), score: s.score),
+                      );
                     },
                   ),
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0, end: s.score.toDouble()),
-                    duration: Duration(milliseconds: 900),
-                    curve: Curves.easeOutCubic,
-                    builder: (_, v, _) => Text('${v.round()}',
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: 22, color: scoreColor(s.score))),
-                  ),
-                  SizedBox(width: 4),
-                  Text(s.verdict, style: TextStyle(color: scoreColor(s.score), fontWeight: FontWeight.w600)),
+                  SizedBox(width: 2),
+                  Column(mainAxisSize: MainAxisSize.min, children: [
+                    ScoreRing(score: s.score, color: scoreColor(s.score), track: scoreColor(s.score).withValues(alpha: 0.16)),
+                    SizedBox(height: 3),
+                    Text(s.verdict, style: TextStyle(color: scoreColor(s.score), fontSize: 12, fontWeight: FontWeight.w700)),
+                  ]),
                 ],
               ),
             ),
-            SizedBox(height: 10),
             ExcludeSemantics(
               // Wrap: met grote letters gaat "Morgen / bewolkt" netjes onder de tijd in plaats van letter voor letter.
               child: Wrap(
@@ -119,7 +117,7 @@ class HeroCard extends StatelessWidget {
                     time: goNowShown ? null : s.start,
                     style: TextStyle(
                       fontFamily: RwFonts.display, fontFeatures: rwTnum,
-                      fontSize: 68,
+                      fontSize: 76,
                       fontWeight: FontWeight.w800,
                       color: RwColors.text,
                       height: 1,
@@ -172,8 +170,7 @@ class HeroCard extends StatelessWidget {
               final start = goNowShown ? DateTime.now() : s.start;
               final back = start.add(Duration(minutes: durationMinutes));
               final dark = darkWarning(start, Duration(minutes: durationMinutes), lat, lon);
-              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [
+              final home = Row(children: [
                   Icon(Icons.home_outlined, size: 16, color: RwColors.subtle),
                   SizedBox(width: 6),
                   Expanded(
@@ -182,7 +179,8 @@ class HeroCard extends StatelessWidget {
                       style: TextStyle(color: RwColors.muted, fontSize: 13),
                     ),
                   ),
-                ]),
+                ]);
+              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 if (dark != null)
                   Padding(
                     padding: EdgeInsets.only(top: 4),
@@ -192,10 +190,10 @@ class HeroCard extends StatelessWidget {
                       Expanded(child: Text(dark, style: TextStyle(color: RwColors.warning, fontSize: 13, height: 1.35))),
                     ]),
                   ),
+                MoreDetails(child: Column(children: [home, SizedBox(height: 10), SunArc(start: s.start, minutes: durationMinutes, lat: lat, lon: lon)])),
               ]);
             }),
-            MoreDetails(child: SunArc(start: s.start, minutes: durationMinutes, lat: lat, lon: lon)),
-            SizedBox(height: 12),
+            SizedBox(height: 10),
             Row(
               children: [
                 if (goNowShown)
@@ -226,7 +224,7 @@ class HeroCard extends StatelessWidget {
                   IconButton.outlined(
                     tooltip: tr('In je agenda zetten'),
                     style: IconButton.styleFrom(
-                      minimumSize: Size(52, 52),
+                      minimumSize: Size(56, 56),
                       side: BorderSide(color: RwColors.hairline),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.s)),
                     ),

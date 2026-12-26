@@ -776,7 +776,7 @@ class _KadansButtonState extends State<KadansButton> {
               child: Row(children: [
                 Expanded(
                   child: Container(
-                    constraints: BoxConstraints(minHeight: 52),
+                    constraints: BoxConstraints(minHeight: 56),
                     alignment: Alignment.center,
                     padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     decoration: BoxDecoration(color: block, borderRadius: BorderRadius.circular(RwRadius.s)),
@@ -789,8 +789,8 @@ class _KadansButtonState extends State<KadansButton> {
                 ),
                 SizedBox(width: 6),
                 Container(
-                  width: 52,
-                  height: 52,
+                  width: 56,
+                  height: 56,
                   decoration: BoxDecoration(color: gold, borderRadius: BorderRadius.circular(RwRadius.s)),
                   child: Icon(widget.icon, color: Color(0xFF211A14), size: 22),
                 ),

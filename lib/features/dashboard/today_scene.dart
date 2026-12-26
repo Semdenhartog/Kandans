@@ -225,8 +225,8 @@ class MoreDetailsState extends State<MoreDetails> {
           child: TextButton.icon(
             style: TextButton.styleFrom(visualDensity: VisualDensity.compact, foregroundColor: RwColors.muted, padding: EdgeInsets.zero),
             onPressed: () => setState(() => _open = !_open),
-            icon: Icon(_open ? Icons.expand_less : Icons.wb_twilight_outlined, size: 18),
-            label: Text(_open ? 'Minder' : 'Zon en licht'),
+            icon: Icon(_open ? Icons.expand_less : Icons.expand_more, size: 18),
+            label: Text(_open ? tr('Minder') : tr('Meer over dit moment')),
           ),
         ),
         AnimatedSize(

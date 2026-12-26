@@ -32,12 +32,12 @@ class TogetherChips extends StatelessWidget {
   const TogetherChips({super.key});
 
   @override
-  Widget build(BuildContext context) => Wrap(spacing: 8, runSpacing: 6, children: [
+  Widget build(BuildContext context) => SingleChildScrollView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16), child: Row(spacing: 8, children: [
         ActionChip(avatar: const Icon(Icons.people_alt_outlined, size: 18), label: Text(tr('Loopmaatjes')), onPressed: () => openBuddies(context)),
         ActionChip(avatar: const Icon(Icons.handshake_outlined, size: 18), label: Text(tr('Weddenschappen')), onPressed: () => openBets(context)),
         ActionChip(avatar: const Icon(Icons.groups_outlined, size: 18), label: Text(tr('Loopgroepen')), onPressed: () => openGroups(context)),
         ActionChip(avatar: const Icon(Icons.directions_walk, size: 18), label: Text(tr('Stappen van de maand')), onPressed: () => openStepsContest(context)),
-      ]);
+      ]));
 }
 
 // ---------------------------------------------------------------------------

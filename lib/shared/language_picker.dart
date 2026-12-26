@@ -43,7 +43,8 @@ const _beta = {
 
 /// Knopje met wereldbol en taalcode (bijv. rechtsboven op het beginscherm).
 class LanguageButton extends StatelessWidget {
-  const LanguageButton({super.key});
+  const LanguageButton({super.key, this.color});
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -52,7 +53,7 @@ class LanguageButton extends StatelessWidget {
           onPressed: () => showLanguagePicker(context),
           icon: const Icon(Icons.language, size: 18),
           label: Text(LanguageController.instance.lang.code.toUpperCase()),
-          style: TextButton.styleFrom(foregroundColor: RwColors.muted),
+          style: TextButton.styleFrom(foregroundColor: color ?? RwColors.muted),
         ),
       );
 }
