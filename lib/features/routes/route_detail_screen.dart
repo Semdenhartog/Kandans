@@ -20,10 +20,12 @@ import '../../domain/records.dart';
 import '../../domain/route_geometry.dart';
 import '../../domain/route_reverse.dart';
 import '../../domain/start_time_scoring.dart';
+import '../../shared/film.dart';
 import '../../shared/widgets.dart';
 import '../dashboard/dashboard_providers.dart' show routeBestProvider;
 import '../record/record_run_screen.dart';
 import 'elevation_profile.dart';
+import 'route_detail_parts.dart';
 import 'route_flyover_screen.dart';
 import 'route_map.dart';
 import 'route_photos_strip.dart';
@@ -105,14 +107,11 @@ class RouteDetailScreen extends ConsumerWidget {
         final advice = w == null ? null : adviseDirection(track, w.windSpeed, w.windDirection);
 
         return Scaffold(
-          floatingActionButton: FloatingActionButton.extended(
-            heroTag: 'run-route',
-            onPressed: () => openRecorder(context, route: r),
-            icon: Icon(Icons.play_arrow),
-            label: Text(tr('Loop deze route')),
+          bottomNavigationBar: RouteDetailButtons(
+            onRun: () => openRecorder(context, route: r),
+            onWatch: () => sendRouteToWatch(context, r, onRunWithPhone: () => openRecorder(context, route: r)),
           ),
           appBar: AppBar(
-            title: Text(r.name, overflow: TextOverflow.ellipsis),
             actions: [
               IconButton(
                 tooltip: r.isFavorite ? 'Geen favoriet meer' : 'Favoriet maken',
@@ -130,11 +129,6 @@ class RouteDetailScreen extends ConsumerWidget {
                 },
               ),
               IconButton(
-                tooltip: tr('Naar je horloge'),
-                icon: Icon(Icons.watch_outlined),
-                onPressed: () => sendRouteToWatch(context, r, onRunWithPhone: () => openRecorder(context, route: r)),
-              ),
-              IconButton(
                 tooltip: tr('Verwijderen'),
                 icon: Icon(Icons.delete_outline),
                 onPressed: () => deleteRouteWithUndo(context, r),
@@ -142,78 +136,20 @@ class RouteDetailScreen extends ConsumerWidget {
             ],
           ),
           body: ListView(
-            padding: EdgeInsets.fromLTRB(16, 8, 16, 96),
+            padding: EdgeInsets.only(bottom: 32),
             children: [
-              if (isNew) ...[
-                _NewRouteCard(route: r),
-                SizedBox(height: 14),
-              ],
-              Row(
-                children: [
-                  Expanded(child: StatTile(label: tr('Afstand'), value: Fmt.km(r.distanceMeters))),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: StatTile(
-                      label: tr('Hoogtemeters'),
-                      value: r.elevationGainMeters == null ? '–' : '${r.elevationGainMeters!.round()} m',
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: StatTile(
-                      label: tr('Verwacht'),
-                      value: r.estimatedDurationSeconds == null
-                          ? '–'
-                          : Fmt.duration(r.estimatedDurationSeconds!),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 12),
-              _WatchButton(route: r),
-              Wrap(alignment: WrapAlignment.center, children: [
-              TextButton.icon(
-                onPressed: () {
-                  final best = ref.read(routeBestProvider).value?[r.id];
-                  inviteRunBuddy(
-                    context,
-                    r,
-                    when: best?.start,
-                    weather: best == null
-                        ? null
-                        : '${Fmt.temp(best.weather.feelsLike ?? best.weather.temperature)}, wind ${Fmt.wind(best.weather.windSpeed)}',
-                  );
-                },
-                icon: Icon(Icons.group_add_outlined),
-                label: Text(tr('Nodig een loopmaatje uit')),
-              ),
-              TextButton.icon(
-                onPressed: () => shareRouteLink(context, r),
-                icon: Icon(Icons.link),
-                label: Text(tr('Deel als link')),
-              ),
-              if (track.length >= 2 && r.id != null) OfflineMapButton(routeId: r.id!, name: r.name, track: track),
-              if (r.polyline.isNotEmpty)
-                TextButton.icon(
-                  onPressed: () => _reverse(context, ref, r),
-                  icon: Icon(Icons.swap_horiz),
-                  label: Text(tr('Andersom lopen')),
-                ),
-              if (r.polyline.isNotEmpty)
-                TextButton.icon(
-                  onPressed: () => openRouteFlyover(context, r),
-                  icon: Icon(Icons.flight_takeoff),
-                  label: Text(tr('Vlieg over de route')),
-                ),
-              ]),
-              SizedBox(height: 4),
               _MapAndProfile(
                 route: r,
                 windSpeedKmh: w?.windSpeed,
                 windFromDegrees: w?.windDirection,
                 reversed: advice?.reverse ?? false,
                 directionLabel: advice?.bestLabel,
+                header: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  RouteDetailHead(route: r),
+                  if (isNew) Padding(padding: EdgeInsets.fromLTRB(20, 12, 20, 0), child: _NewRouteCard(route: r)),
+                ]),
               ),
+              for (final part in <Widget>[
               SizedBox(height: 12),
               RwCard(
                 title: tr('WIND OP DEZE ROUTE, NU'),
@@ -267,6 +203,39 @@ class RouteDetailScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
+              SizedBox(height: 22),
+              Text(tr('Meer met deze route'), style: RwText.overline),
+              FilmRow(
+                onTap: () {
+                  final best = ref.read(routeBestProvider).value?[r.id];
+                  inviteRunBuddy(
+                    context,
+                    r,
+                    when: best?.start,
+                    weather: best == null
+                        ? null
+                        : '${Fmt.temp(best.weather.feelsLike ?? best.weather.temperature)}, wind ${Fmt.wind(best.weather.windSpeed)}',
+                  );
+                },
+                title: tr('Nodig een loopmaatje uit'),
+              ),
+              FilmRow(
+                onTap: () => shareRouteLink(context, r),
+                title: tr('Deel als link'),
+              ),
+              if (track.length >= 2 && r.id != null) OfflineMapButton(routeId: r.id!, name: r.name, track: track),
+              if (r.polyline.isNotEmpty)
+                FilmRow(
+                  onTap: () => _reverse(context, ref, r),
+                  title: tr('Andersom lopen'),
+                ),
+              if (r.polyline.isNotEmpty)
+                FilmRow(
+                  onTap: () => openRouteFlyover(context, r),
+                  title: tr('Vlieg over de route'),
+                ),
+              ])
+                Padding(padding: EdgeInsets.symmetric(horizontal: 20), child: part),
             ],
           ),
         );
@@ -333,7 +302,11 @@ class _MapAndProfile extends ConsumerStatefulWidget {
     required this.windFromDegrees,
     required this.reversed,
     required this.directionLabel,
+    required this.header,
   });
+
+  /// Naam en cijfers, tussen de kaart en het profiel.
+  final Widget header;
 
   final RunRoute route;
   final double? windSpeedKmh;
@@ -388,15 +361,18 @@ class _MapAndProfileState extends ConsumerState<_MapAndProfile> {
             highlightFraction: _highlight,
             onExpand: expand,
             pois: pois,
+            borderRadius: 0,
           ),
         ),
-        SizedBox(height: 8),
+        widget.header,
+        Padding(
+          padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(
           widget.directionLabel == null
               ? 'Pijltjes tonen de looprichting. Tik op de kaart om hem groot te openen.'
               : 'Pijltjes tonen de beste richting van nu: ${widget.directionLabel}. Tik op de kaart om hem groot te openen.',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: RwColors.subtle, fontSize: 13),
+          style: TextStyle(color: RwColors.subtle, fontSize: 15, height: 1.4),
         ),
         if (profile.length >= 3) ...[
           SizedBox(height: 12),
@@ -420,6 +396,8 @@ class _MapAndProfileState extends ConsumerState<_MapAndProfile> {
           reversed: widget.reversed,
           length: r.distanceMeters,
           onRetry: () => ref.invalidate(routePoisProvider(r.polyline)),
+        ),
+          ]),
         ),
       ],
     );

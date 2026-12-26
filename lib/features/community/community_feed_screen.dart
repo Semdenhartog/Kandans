@@ -10,6 +10,8 @@ import '../../data/services/club_events_service.dart';
 import '../../data/services/race_calendar_service.dart';
 import '../../data/services/community_service.dart';
 import '../../data/services/social_service.dart';
+import '../../shared/film.dart';
+import '../../shared/film_tabs.dart';
 import '../../shared/widgets.dart';
 import '../challenges/community_screen.dart';
 import 'people_screen.dart';
@@ -278,6 +280,12 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
     }
   }
 
+  Future<void> _openBoards() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => CommunityScreen()));
+    ref.invalidate(communityStatusProvider);
+    _load();
+  }
+
   @override
   Widget build(BuildContext context) {
     final status = ref.watch(communityStatusProvider);
@@ -300,15 +308,6 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
                 _load();
               },
             ),
-          IconButton(
-            tooltip: tr('Ranglijsten en vrienden'),
-            icon: Icon(Icons.leaderboard_outlined),
-            onPressed: () async {
-              await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => CommunityScreen()));
-              ref.invalidate(communityStatusProvider);
-              _load();
-            },
-          ),
           const MeButton(),
         ],
       ),
@@ -321,20 +320,17 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
             )
           : null,
       body: Column(children: [
-        Padding(
-          padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
-          child: SegmentedButton<bool>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(value: false, icon: Icon(Icons.directions_run), label: Text(tr('Runs'))),
-              ButtonSegment(value: true, icon: Icon(Icons.forum_outlined), label: Text(tr('Gesprekken'))),
-            ],
-            selected: {_talk},
-            onSelectionChanged: (v) {
-              setState(() => _talk = v.first);
-              _load();
-            },
-          ),
+        FilmTabs<int>(
+          items: [(value: 0, label: tr('Runs')), (value: 1, label: tr('Gesprekken')), (value: 2, label: tr('Ranglijst'))],
+          selected: _talk ? 1 : 0,
+          onChanged: (v) {
+            if (v == 2) {
+              _openBoards();
+              return;
+            }
+            setState(() => _talk = v == 1);
+            _load();
+          },
         ),
         if (!_talk && joined)
           Padding(
@@ -346,7 +342,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
             height: 52,
             child: ListView(
               scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.fromLTRB(16, 6, 16, 6),
+              padding: EdgeInsets.fromLTRB(20, 6, 20, 6),
               children: [
                 for (final e in [(false, tr('Volgend')), (true, tr('Iedereen'))])
                   Padding(
@@ -368,7 +364,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
           height: 52,
           child: ListView(
             scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.fromLTRB(16, 6, 16, 6),
+            padding: EdgeInsets.fromLTRB(20, 6, 20, 6),
             children: [
               for (final e in [MapEntry<String?, String>(null, tr('Alles')), ...communityTopics.entries.map((e) => MapEntry<String?, String>(e.key, e.value))])
                 Padding(
@@ -409,6 +405,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
     if (!joined) {
       return EmptyState(
         icon: Icons.groups_outlined,
+        film: Film.groep,
         title: tr('Volg andere lopers'),
         message: tr('Kies een bijnaam en doe mee. Je deelt alleen runs die je zelf kiest, zonder hartslag en zonder begin en eind van je route.'),
         actionLabel: tr('Meedoen'),
@@ -464,7 +461,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
       child: ListView.separated(
         controller: _scroll,
         physics: AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(16, 4, 16, 96),
+        padding: EdgeInsets.fromLTRB(20, 4, 20, 96),
         itemCount: _runs.length + 1,
         separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 6 : 10),
         itemBuilder: (context, i) {
@@ -519,6 +516,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
     if (!joined) {
       return EmptyState(
         icon: Icons.groups_outlined,
+        film: Film.groep,
         title: tr('Praat mee met andere lopers'),
         message: tr('Kies een bijnaam en doe mee. Anderen zien alleen je bijnaam en wat je schrijft: geen runs, routes of locatie.'),
         actionLabel: tr('Meedoen'),
@@ -549,7 +547,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
       child: ListView.separated(
         controller: _scroll,
         physics: AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(16, 4, 16, 96),
+        padding: EdgeInsets.fromLTRB(20, 4, 20, 96),
         itemCount: _posts.length,
         separatorBuilder: (_, _) => SizedBox(height: 10),
         itemBuilder: (context, i) => _PostCard(

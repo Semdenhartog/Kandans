@@ -531,6 +531,12 @@ class _FakeShell extends StatelessWidget {
 
 void main() {
   setUpAll(() async {
+    // Geluid bestaat niet in de test: de speler meldt zich pas na een schermtest en liet dan een ander scherm falen.
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    for (final c in ['xyz.luan/audioplayers.global', 'xyz.luan/audioplayers.global/events', 'xyz.luan/audioplayers']) {
+      messenger.setMockMethodCallHandler(MethodChannel(c), (_) async => null);
+    }
     // Uitlegballonnen voor nieuwe gebruikers als gezien markeren: de schermen zoals je ze normaal ziet
     // (en zo ook bruikbaar voor de Play Store).
     SharedPreferences.setMockInitialValues({

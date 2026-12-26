@@ -67,6 +67,7 @@ import '../routes/turn_list_card.dart' show TurnArrow;
 import 'interval_picker.dart';
 import 'quick_start.dart';
 import '../profile/emergency_contact.dart';
+import 'run_numbers.dart';
 import 'run_summary_screen.dart';
 import 'record_layout_screen.dart';
 import 'hrr_test_dialog.dart';
@@ -1555,23 +1556,15 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
 
   /// Minimaal: twee enorme cijfers, verder niets.
   List<Widget> _bigLayout(RecorderView v) {
-    Widget huge(RecField f, double size) => Semantics(
-          label: '${f.label} ${_fieldValue(f, v)}',
-          excludeSemantics: true,
-          child: Column(children: [
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: RollingText(
-                _fieldValue(f, v),
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: size, fontWeight: FontWeight.w500, height: 1),
-              ),
-            ),
-            Text(tr(f.unit), textAlign: TextAlign.center, style: TextStyle(color: RwColors.muted, fontSize: 18)),
-          ]),
+    Widget huge(RecField f, double size) => RunBigNumber(
+          size: size,
+          value: _fieldValue(f, v),
+          unit: tr(f.unit),
+          semanticLabel: '${f.label} ${_fieldValue(f, v)}',
         );
     return [
-      huge(_layout.main, 104),
-      if (_layout.fields.isNotEmpty) ...[SizedBox(height: 28), huge(_layout.fields.first, 88)],
+      huge(_layout.main, 170),
+      if (_layout.fields.isNotEmpty) ...[SizedBox(height: 28), huge(_layout.fields.first, 120)],
     ];
   }
 
@@ -1585,13 +1578,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
         ],
         Spacer(),
         if (v.indoor || (!_svc.isRecording && _indoor)) ...[
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: RollingText(
-              Fmt.duration(v.movingSeconds),
-              style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 80, fontWeight: FontWeight.w500, height: 1, letterSpacing: -3.2),
-            ),
-          ),
+          RunBigNumber(size: 128, value: Fmt.duration(v.movingSeconds), unit: tr('Tijd').toLowerCase(), semanticLabel: '${tr('Tijd')} ${Fmt.duration(v.movingSeconds)}'),
           if (v.indoor && v.treadmillKmh != null) ...[
             SizedBox(height: 18),
             Row(children: [
@@ -1601,7 +1588,6 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
           ] else
             Text(
               v.indoor ? 'loopband · stel je snelheid in, of vul de afstand na afloop in' : 'loopband',
-              textAlign: TextAlign.center,
               style: TextStyle(color: RwColors.muted, fontSize: 16),
             ),
           SizedBox(height: 16),
@@ -1629,54 +1615,32 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
           ..._bigLayout(v)
         else ...[
         if (v.hasIntervals) ...[
-          Semantics(
-            label: '${_layout.main.label} ${_fieldValue(_layout.main, v)}',
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: RollingText(
-                _fieldValue(_layout.main, v),
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 72, fontWeight: FontWeight.w500, height: 1, letterSpacing: -2.9),
-              ),
-            ),
+          RunBigNumber(
+            size: 96,
+            value: _fieldValue(_layout.main, v),
+            unit: tr(_layout.main.unit),
+            semanticLabel: '${_layout.main.label} ${_fieldValue(_layout.main, v)}',
           ),
-          Text(tr(_layout.main.unit), textAlign: TextAlign.center, style: TextStyle(color: RwColors.muted, fontSize: 18)),
           SizedBox(height: 28),
         ] else ...[
-          // Het hoofdcijfer in een ring die per kilometer volloopt.
-          Center(
-            child: GestureDetector(
-              onTap: () {
-                HapticFeedback.lightImpact();
-                _svc.announceNow();
-              },
-              child: _KmRing(
-              fraction: _targetKm == null ? (v.distance % 1000) / 1000 : (v.distance / (_targetKm! * 1000)).clamp(0.0, 1.0),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Semantics(
-                  label: '${_layout.main.label} ${_fieldValue(_layout.main, v)}',
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: RollingText(
-                      _fieldValue(_layout.main, v),
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 84, fontWeight: FontWeight.w500, height: 1, letterSpacing: -3.4),
-                    ),
-                  ),
-                ),
-                Text(tr(_layout.main.unit), textAlign: TextAlign.center, style: TextStyle(color: RwColors.muted, fontSize: 16)),
-                SizedBox(height: 2),
-                Text(
-                  _targetKm != null
-                      ? (v.distance >= _targetKm! * 1000
-                          ? 'Doel ${_kmWords(_targetKm!)} km gehaald!'
-                          : 'nog ${((_targetKm! * 1000 - v.distance) / 1000).toStringAsFixed(1).replaceAll('.', ',')} km tot je doel')
-                      : 'nog ${(1000 - v.distance % 1000).round()} m tot km ${(v.distance / 1000).floor() + 1}',
-                  style: TextStyle(
-                      color: _targetKm != null && v.distance >= _targetKm! * 1000 ? RwColors.good : RwColors.subtle,
-                      fontSize: 13,
-                      fontFeatures: rwTnum),
-                ),
-              ]),
-            ),
+          // Het hoofdcijfer met een lijn die per kilometer volloopt. Tik: Kadans leest je cijfers voor.
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              HapticFeedback.lightImpact();
+              _svc.announceNow();
+            },
+            child: RunBigNumber(
+              value: _fieldValue(_layout.main, v),
+              unit: tr(_layout.main.unit),
+              semanticLabel: '${_layout.main.label} ${_fieldValue(_layout.main, v)}',
+              fraction: _targetKm == null ? (v.distance % 1000) / 1000 : v.distance / (_targetKm! * 1000),
+              caption: _targetKm != null
+                  ? (v.distance >= _targetKm! * 1000
+                      ? 'Doel ${_kmWords(_targetKm!)} km gehaald!'
+                      : 'nog ${((_targetKm! * 1000 - v.distance) / 1000).toStringAsFixed(1).replaceAll('.', ',')} km tot je doel')
+                  : 'nog ${(1000 - v.distance % 1000).round()} m tot km ${(v.distance / 1000).floor() + 1}',
+              captionColor: _targetKm != null && v.distance >= _targetKm! * 1000 ? RwColors.spark : null,
             ),
           ),
           SizedBox(height: 20),
@@ -2021,60 +1985,20 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                 ? Center(child: CircularProgressIndicator())
                 : _locked
                     ? _UnlockButton(onUnlock: () => setState(() => _locked = false))
-                    : Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              style: OutlinedButton.styleFrom(minimumSize: Size.fromHeight(64), padding: EdgeInsets.symmetric(horizontal: 10)),
-                              onPressed: () {
-                                HapticFeedback.mediumImpact();
-                                v.status == RecorderStatus.paused ? _svc.resume() : _svc.pause();
-                              },
-                              icon: Icon(v.status == RecorderStatus.paused ? Icons.play_arrow : Icons.pause, size: 28),
-                              label: Text(v.status == RecorderStatus.paused ? 'Verder' : 'Pauze', style: TextStyle(fontSize: 17)),
-                            ),
-                          ),
-                          if (_lapButton) ...[
-                          SizedBox(width: 10),
-                          // Ronde: eigen rondetijd (baan, vaste stukken). Tijd en tempo worden uitgesproken.
-                          Semantics(
-                            button: true,
-                            label: 'Ronde${v.laps.isEmpty ? '' : ', nu ${v.laps.length} rondes'}',
-                            excludeSemantics: true,
-                            child: SizedBox(
-                              width: 64,
-                              height: 64,
-                              child: OutlinedButton(
-                                style: OutlinedButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size(64, 64)),
-                                onPressed: v.status == RecorderStatus.paused
-                                    ? null
-                                    : () {
-                                        HapticFeedback.selectionClick();
-                                        _svc.lap();
-                                      },
-                                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                                  Icon(Icons.flag_outlined, size: 22),
-                                  Text(v.laps.isEmpty ? 'Ronde' : '${v.laps.length + 1}', style: TextStyle(fontSize: 13)),
-                                ]),
-                              ),
-                            ),
-                          ),
-                          ],
-                          SizedBox(width: 10),
-                          Expanded(
-                            child: FilledButton.icon(
-                              style: FilledButton.styleFrom(
-                                minimumSize: Size.fromHeight(64),
-                                padding: EdgeInsets.symmetric(horizontal: 10),
-                                backgroundColor: RwColors.danger,
-                                foregroundColor: RwColors.background,
-                              ),
-                              onPressed: _stop,
-                              icon: Icon(Icons.stop, size: 28),
-                              label: Text(tr('Stop'), style: TextStyle(fontSize: 17)),
-                            ),
-                          ),
-                        ],
+                    : RunControls(
+                        paused: v.status == RecorderStatus.paused,
+                        laps: v.laps.length,
+                        onPause: () {
+                          HapticFeedback.mediumImpact();
+                          v.status == RecorderStatus.paused ? _svc.resume() : _svc.pause();
+                        },
+                        onLap: _lapButton
+                            ? () {
+                                HapticFeedback.selectionClick();
+                                _svc.lap();
+                              }
+                            : null,
+                        onStop: _stop,
                       );
         return PopScope(
           canPop: !started,
@@ -2112,7 +2036,6 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                   ? ColorFilter.matrix([0.5, 0.4, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0])
                   : ColorFilter.mode(Colors.transparent, BlendMode.dst),
               child: Stack(children: [
-              if (started && !_sunMode && !_nightMode) Positioned.fill(child: _ZoneGlow(view: v)),
               SafeArea(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(20, 8, 20, 20),
@@ -2355,7 +2278,7 @@ class _UnlockButtonState extends State<_UnlockButton> with SingleTickerProviderS
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: RwColors.surfaceHigh,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(RwRadius.s),
             ),
             child: Stack(
               children: [
@@ -2531,16 +2454,15 @@ class _StatusBar extends StatelessWidget {
     final (text, color, icon) = error != null
         ? (error!, RwColors.danger, Icons.error_outline)
         : switch (view.status) {
-            RecorderStatus.running => ('Bezig', RwColors.good, Icons.directions_run),
+            RecorderStatus.running => ('Bezig', RwColors.text, Icons.directions_run),
             RecorderStatus.autoPaused => ('Automatisch gepauzeerd: je staat stil', RwColors.warning, Icons.pause_circle_outline),
             RecorderStatus.paused => ('Gepauzeerd', RwColors.warning, Icons.pause_circle_outline),
             _ => view.gpsReady
-                ? ('GPS gevonden (${view.gpsAccuracy!.round()} m nauwkeurig)', RwColors.good, Icons.gps_fixed)
+                ? ('GPS gevonden (${view.gpsAccuracy!.round()} m nauwkeurig)', RwColors.text, Icons.gps_fixed)
                 : ('GPS zoeken… ga even buiten staan', RwColors.muted, Icons.gps_not_fixed),
           };
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(RwRadius.s)),
+      padding: EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
           Icon(icon, color: color, size: 20),
@@ -2564,17 +2486,19 @@ class _Big extends StatelessWidget {
         // Schermlezer (TalkBack): lees "Tempo nu 5:30" in één keer voor, niet cijfer voor cijfer.
         label: '$label $value',
         excludeSemantics: true,
-        child: Column(
-        children: [
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           // Altijd op één regel (ook bij runs boven het uur of met grote letters).
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: RollingText(value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: small ? 22 : 28, fontWeight: FontWeight.w500)),
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.15,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: RollingText(value,
+                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: small ? 34 : 46, fontWeight: FontWeight.w500, height: 1.1, letterSpacing: small ? -1.4 : -2)),
+            ),
           ),
-          SizedBox(height: 2),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
-        ],
-      ),
+          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 15)),
+        ]),
       );
 }
 
@@ -2595,8 +2519,8 @@ class _HeartRow extends StatelessWidget {
       label: bpm == null ? 'Hartslagband verbinden' : 'Hartslag $bpm, zone $zone',
       excludeSemantics: true,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(RwRadius.m)),
+        padding: EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: RwColors.border))),
         child: Row(
           children: [
             _BeatingHeart(bpm: bpm),
@@ -2654,7 +2578,7 @@ class _TreadmillSpeed extends StatelessWidget {
     }
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-      decoration: BoxDecoration(color: RwColors.surfaceHigh, borderRadius: BorderRadius.circular(999)),
+      decoration: BoxDecoration(color: RwColors.surfaceHigh, borderRadius: BorderRadius.circular(RwRadius.s)),
       child: Row(
         children: [
           IconButton(
@@ -2916,87 +2840,6 @@ class _GlowPulseState extends State<_GlowPulse> with SingleTickerProviderStateMi
 }
 
 
-/// Ring rond de afstand die per kilometer volloopt, met een gloeiend kopje.
-class _KmRing extends StatelessWidget {
-  const _KmRing({required this.fraction, required this.child});
-  final double fraction;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
-        // Bij grote letters (telefooninstelling) een kleinere ring, zodat de rest van het scherm past.
-        final text = MediaQuery.textScalerOf(context).scale(1);
-        final size = math.min(280.0, c.maxWidth) / (text > 1.2 ? text / 1.2 : 1);
-        return TweenAnimationBuilder<double>(
-          tween: Tween(end: fraction),
-          duration: Duration(milliseconds: 600),
-          curve: Curves.easeOutCubic,
-          builder: (_, f, child) => CustomPaint(
-            painter: _KmRingPainter(f),
-            child: SizedBox(
-              width: size,
-              height: size,
-              // FittedBox: de cijfers schalen mee als de ring kleiner is.
-              child: Padding(padding: EdgeInsets.all(size * 0.12), child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: child))),
-            ),
-          ),
-          child: child,
-        );
-      });
-}
-
-class _KmRingPainter extends CustomPainter {
-  _KmRingPainter(this.f);
-  final double f;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.shortestSide / 2 - 8;
-    final rect = Rect.fromCircle(center: c, radius: r);
-    canvas.drawCircle(c, r, Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 6
-      ..color = RwColors.text.withValues(alpha: 0.06));
-    // Fijne streepjes per 100 m.
-    final tick = Paint()
-      ..color = RwColors.text.withValues(alpha: 0.12)
-      ..strokeWidth = 1.5;
-    for (var i = 0; i < 10; i++) {
-      final a = -math.pi / 2 + i * math.pi / 5;
-      final d = Offset(math.cos(a), math.sin(a));
-      canvas.drawLine(c + d * (r - 12), c + d * (r - 7), tick);
-    }
-    if (f <= 0.002) return;
-    final sweep = 2 * math.pi * f.clamp(0.0, 1.0);
-    final shader = SweepGradient(
-      startAngle: 0,
-      endAngle: 2 * math.pi,
-      transform: GradientRotation(-math.pi / 2),
-      colors: [RwColors.accentDeep, RwColors.accent, RwColors.accentLight],
-      stops: [0, f * 0.7, f],
-    ).createShader(rect);
-    canvas.drawArc(rect, -math.pi / 2, sweep, false, Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 14
-      ..strokeCap = StrokeCap.round
-      ..color = RwColors.accent.withValues(alpha: 0.18)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8));
-    canvas.drawArc(rect, -math.pi / 2, sweep, false, Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 6
-      ..strokeCap = StrokeCap.round
-      ..shader = shader);
-    final a = -math.pi / 2 + sweep;
-    final tip = c + Offset(math.cos(a), math.sin(a)) * r;
-    canvas.drawCircle(tip, 9, Paint()..color = RwColors.accent.withValues(alpha: 0.3));
-    canvas.drawCircle(tip, 4.5, Paint()..color = Colors.white);
-  }
-
-  @override
-  bool shouldRepaint(covariant _KmRingPainter old) => old.f != f;
-}
-
 /// Hartje dat op het ritme van je eigen hartslag klopt.
 class _BeatingHeart extends StatefulWidget {
   const _BeatingHeart({required this.bpm});
@@ -3055,36 +2898,6 @@ class _BeatingHeartState extends State<_BeatingHeart> with SingleTickerProviderS
         },
       );
 }
-
-/// Zachte gloed bovenin het scherm in de kleur van je hartslagzone (of oranje zonder band).
-class _ZoneGlow extends StatelessWidget {
-  const _ZoneGlow({required this.view});
-  final RecorderView view;
-
-  @override
-  Widget build(BuildContext context) {
-    final bpm = view.heartRate;
-    final zone = bpm == null ? 0 : heartRateZone(bpm, HeartRateService.instance.maxHr.value);
-    final color = _HeartRow._zoneColors[zone] ?? RwColors.accent;
-    final paused = view.status == RecorderStatus.paused;
-    return IgnorePointer(
-      child: TweenAnimationBuilder<Color?>(
-        tween: ColorTween(end: paused ? RwColors.subtle : color),
-        duration: Duration(milliseconds: 1200),
-        builder: (_, c, _) => DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, -0.75),
-              radius: 1.0,
-              colors: [(c ?? color).withValues(alpha: 0.13), (c ?? color).withValues(alpha: 0)],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 
 /// Pijl en afstand terug naar je startpunt (zichtbaar zodra je meer dan 300 m van je start bent).
 class _BackToStart extends StatelessWidget {
@@ -3509,7 +3322,8 @@ class _LayoutChip extends StatelessWidget {
   final VoidCallback onLongPress;
 
   @override
-  Widget build(BuildContext context) => Center(
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.centerLeft,
         child: Semantics(
           button: true,
           label: trf('Indeling {naam}. Tik voor de volgende, houd vast om aan te passen.', {'naam': name}),
@@ -3519,7 +3333,7 @@ class _LayoutChip extends StatelessWidget {
             onTap: onTap,
             onLongPress: onLongPress,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding: EdgeInsets.symmetric(vertical: 12),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.dashboard_customize_outlined, size: 15, color: RwColors.subtle),
                 SizedBox(width: 6),

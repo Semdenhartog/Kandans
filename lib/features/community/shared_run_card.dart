@@ -60,7 +60,7 @@ class SharedRunCard extends StatelessWidget {
                 Row(children: [
                   Flexible(
                     child: Text('${Fmt.date(r.runDate)} · ${communityAgo(r.createdAt)}',
-                        overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
+                        overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 15)),
                   ),
                   if (r.mine) ...[
                     SizedBox(width: 6),
@@ -74,7 +74,7 @@ class SharedRunCard extends StatelessWidget {
         ]),
         Padding(
           padding: EdgeInsets.fromLTRB(0, 10, 8, 10),
-          child: Text(r.title, style: TextStyle(fontFamily: RwFonts.display, fontSize: 19, fontWeight: FontWeight.w500, height: 1.2, letterSpacing: -0.8)),
+          child: Text(r.title, style: TextStyle(fontFamily: RwFonts.display, fontSize: 24, fontWeight: FontWeight.w500, height: 1.15, letterSpacing: -0.8)),
         ),
         Padding(
           padding: EdgeInsets.only(right: 8),
@@ -96,7 +96,7 @@ class SharedRunCard extends StatelessWidget {
                 // Dubbel tikken op de route = applaus (zoals een hartje op Instagram).
                 onDoubleTap: r.mine || r.kudoed ? null : onKudo,
                 child: Container(
-                  height: 150,
+                  height: 170,
                   padding: EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: RwColors.surfaceHigh,

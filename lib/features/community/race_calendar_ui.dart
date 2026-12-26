@@ -57,9 +57,7 @@ class AerialHeader extends StatelessWidget {
   final bool credit;
 
   Film get _fallback => switch (kind) {
-        RaceKind.cross || RaceKind.trail => Film.bos,
-        RaceKind.marathon || RaceKind.halve => Film.goud,
-        _ => Film.zon,
+        RaceKind.cross || RaceKind.trail => Film.bos, RaceKind.marathon || RaceKind.halve => Film.goud, _ => Film.zon,
       };
 
   @override

@@ -60,8 +60,7 @@ Future<Uint8List> buildCustomPlanPdf(CustomPlan plan) async {
   final display = await font('assets/fonts/SchibstedGrotesk-Medium.ttf');
   final displayBold = await font('assets/fonts/SchibstedGrotesk-Bold.ttf');
   final body = await font('assets/fonts/SchibstedGrotesk-Regular.ttf');
-  final bodyBold = await font('assets/fonts/SchibstedGrotesk-Bold.ttf');
-  final mono = await font('assets/fonts/SchibstedGrotesk-Regular.ttf');
+  final bodyBold = displayBold, mono = body;
 
   final w = plan.wishes;
   final title = w.raceName ?? tr(w.goal.label);

@@ -92,21 +92,10 @@ class _RoutePainter extends CustomPainter {
         break;
       }
     }
-    // Zachte gloed onder de lijn.
     canvas.drawPath(
       drawn,
       Paint()
-        ..color = RwColors.accent.withValues(alpha: 0.35)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = strokeWidth * 3
-        ..strokeJoin = StrokeJoin.round
-        ..strokeCap = StrokeCap.round
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, strokeWidth * 1.6),
-    );
-    canvas.drawPath(
-      drawn,
-      Paint()
-        ..color = RwColors.accent
+        ..color = RwColors.spark
         ..style = PaintingStyle.stroke
         ..strokeWidth = strokeWidth
         ..strokeJoin = StrokeJoin.round
@@ -117,7 +106,7 @@ class _RoutePainter extends CustomPainter {
       canvas.drawCircle(tip, strokeWidth * 2.2, Paint()..color = RwColors.accent.withValues(alpha: 0.3));
       canvas.drawCircle(tip, strokeWidth * 1.2, Paint()..color = RwColors.text);
     } else {
-      canvas.drawCircle(map(points.last), strokeWidth * 1.5, Paint()..color = RwColors.danger);
+      canvas.drawCircle(map(points.last), strokeWidth * 1.5, Paint()..color = RwColors.spark);
     }
 
     final wf = windFrom;

@@ -52,11 +52,11 @@ const _greyTiles = pdokGreyTiles;
 const _photoTiles = 'https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg';
 
 /// Maakt van de lichtgrijze kaart een donkere kaart in Kadans-stijl:
-/// omkeren, dimmen en diep blauwgrijs (9-11), zodat de gouden looppaden en de route oplichten.
+/// omkeren en dimmen tot neutraal bijna-zwart, zodat alleen de route oplicht.
 const _darkMap = ColorFilter.matrix(<double>[
-  -0.56, 0, 0, 0, 150, //
-  0, -0.56, 0, 0, 158, //
-  0, 0, -0.56, 0, 174, //
+  -0.56, 0, 0, 0, 154, //
+  0, -0.56, 0, 0, 154, //
+  0, 0, -0.56, 0, 154, //
   0, 0, 0, 1, 0,
 ]);
 
@@ -105,7 +105,8 @@ TileProvider get _tiles => debugMapTiles ?? _cachedTiles;
 Color windColor(WindClass c) => switch (c) {
       WindClass.head => RwColors.danger,
       WindClass.tail => RwColors.good,
-      WindClass.side || WindClass.calm => RwColors.accent,
+      WindClass.side => RwColors.accent,
+      WindClass.calm => RwColors.spark, // jouw route
     };
 
 ll.LatLng _ll(LatLng p) => ll.LatLng(p.lat, p.lon);
@@ -128,7 +129,7 @@ class RouteMap extends StatefulWidget {
     this.highlightFraction,
     this.controller,
     this.overlayPadding = EdgeInsets.zero,
-    this.borderRadius = 16,
+    this.borderRadius = RwRadius.m,
     this.pois = const [],
     this.animateIn = false,
     this.extraMarkers = const [],
@@ -570,7 +571,7 @@ class _LayerToggle extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
             decoration: BoxDecoration(
               color: on ? RwColors.accent : Colors.transparent,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(RwRadius.s),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -592,7 +593,7 @@ class _LayerToggle extends StatelessWidget {
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: RwColors.background.withValues(alpha: 0.88),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(RwRadius.s),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -617,7 +618,7 @@ class _WindBadge extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(8, 5, 10, 5),
         decoration: BoxDecoration(
           color: RwColors.background.withValues(alpha: 0.88),
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(RwRadius.s),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -658,14 +659,14 @@ class _Legend extends StatelessWidget {
             item(RwColors.accent, 'zijwind'),
             item(RwColors.good, 'wind mee'),
           ]
-        : [item(RwColors.accent, compact ? 'weinig wind' : 'weinig wind: elke richting is goed')];
+        : [item(RwColors.spark, compact ? 'weinig wind' : 'weinig wind: elke richting is goed')];
 
     return IgnorePointer(
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
         decoration: BoxDecoration(
           color: RwColors.background.withValues(alpha: 0.88),
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(RwRadius.s),
         ),
         child: Wrap(spacing: 9, children: items),
       ),

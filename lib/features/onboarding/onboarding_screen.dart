@@ -166,7 +166,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 label: Text(tr('Koppel je rooster: nooit een run tijdens je dienst')),
               ),
             ),
-          SwitchListTile(
+          Material(type: MaterialType.transparency, child: SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: _reminder,
             title: Text(tr('Elke ochtend je beste moment als melding')),
@@ -176,7 +176,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               final ok = await NotificationService.instance.setEnabled(on);
               if (mounted) setState(() => _reminder = on && ok);
             },
-          ),
+          )),
         ],
       ),
       _QuestionPage(
