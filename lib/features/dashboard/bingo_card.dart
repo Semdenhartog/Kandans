@@ -97,7 +97,8 @@ class _Cell extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = cell.task;
     final done = cell.done;
-    final color = inLine ? RwColors.accent : (done ? RwColors.good : RwColors.subtle);
+    // Gedaan is wit, een vakje in een volle rij geel.
+    final color = inLine ? RwColors.spark : (done ? RwColors.button : RwColors.surface);
     final label = t == null ? 'Kadans' : tr(t.label);
     return Semantics(
       button: t != null,
@@ -114,9 +115,8 @@ class _Cell extends StatelessWidget {
                 ),
         child: Container(
           decoration: BoxDecoration(
-            color: done ? color.withValues(alpha: 0.14) : RwColors.background,
+            color: color,
             borderRadius: BorderRadius.circular(RwRadius.m),
-            border: Border.all(color: done ? color.withValues(alpha: 0.6) : RwColors.subtle.withValues(alpha: 0.25)),
           ),
           child: Stack(children: [
             Center(
@@ -127,7 +127,7 @@ class _Cell extends StatelessWidget {
                     Flexible(
                       child: FittedBox(
                         child: Icon(t == null ? Icons.star_rounded : bingoIcon(t.id),
-                            size: 26, color: done ? color : RwColors.subtle.withValues(alpha: 0.8)),
+                            size: 26, color: done ? RwColors.accentDark : RwColors.subtle),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -139,9 +139,9 @@ class _Cell extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       height: 1.2,
-                      fontWeight: done ? FontWeight.w500 : FontWeight.w500,
+                      fontWeight: done ? FontWeight.w700 : FontWeight.w500,
                       fontFamily: t == null ? RwFonts.display : null,
-                      color: done ? RwColors.text : RwColors.muted,
+                      color: done ? RwColors.accentDark : RwColors.muted,
                     ),
                   ),
                   ]),
@@ -149,7 +149,7 @@ class _Cell extends StatelessWidget {
               ),
             ),
             if (done && t != null)
-              Positioned(top: 4, right: 4, child: Icon(Icons.check_circle, size: 14, color: color)),
+              Positioned(top: 4, right: 4, child: Icon(Icons.check_circle, size: 14, color: RwColors.accentDark)),
           ]),
         ),
       ),

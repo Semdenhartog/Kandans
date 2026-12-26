@@ -26,15 +26,14 @@ void openCustomPlan(BuildContext context, {PlanWishes? wishes}) {
 const _wishesKey = 'custom_plan_wishes';
 
 // Altijd donker-goud (luxe), ook als de app op licht staat.
-const _bg = Color(0xFF1A1A19);
+const _bg = Color(0xFF0A0A0A);
 const _surface = Color(0xFF1A1A19);
-const _surfaceHigh = Color(0xFF1A1A19);
+const _surfaceHigh = Color(0xFF2A2A28);
 const _line = Color(0xFF2A2A28);
 const _gold = Color(0xFFFFFFFF);
-const _goldDeep = Color(0xFFFFFFFF);
 const _text = Color(0xFFFFFFFF);
-const _muted = Color(0xFFFFFFFF);
-const _subtle = Color(0xFFFFFFFF);
+const _muted = Color(0xFFD0D0CC);
+const _subtle = Color(0xFFADADA8);
 const _onGold = Color(0xFF1A1A19);
 
 const _dayShort = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
@@ -44,20 +43,21 @@ const _months = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 
 String _date(DateTime d) => '${_dayShort[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
 String _hours(int minutes) => minutes >= 60 ? '${minutes ~/ 60}u${(minutes % 60).toString().padLeft(2, '0')}' : '$minutes min';
 
+/// Zwaarder = lichter; geel is alleen voor de wedstrijd zelf.
 Color kindColor(SessionKind k) => switch (k) {
-      SessionKind.easy => const Color(0xFF8CC99A),
-      SessionKind.long => const Color(0xFF8FB3D9),
-      SessionKind.tempo => const Color(0xFFFFFFFF),
+      SessionKind.easy => const Color(0xFF85857F),
+      SessionKind.long => const Color(0xFFABABA5),
+      SessionKind.tempo => const Color(0xFFD4D4CF),
       SessionKind.interval => _gold,
-      SessionKind.race => const Color(0xFFEF7F78),
+      SessionKind.race => RwColors.spark,
     };
 
 Color phaseColor(PlanPhase p) => switch (p) {
-      PlanPhase.start || PlanPhase.basis => const Color(0xFF6E7F63),
-      PlanPhase.opbouw => const Color(0xFFFFFFFF),
+      PlanPhase.start || PlanPhase.basis => const Color(0xFF5E5E59),
+      PlanPhase.opbouw => const Color(0xFFA3A39D),
       PlanPhase.piek => _gold,
-      PlanPhase.afbouw => const Color(0xFF8FB3D9),
-      PlanPhase.herstel => const Color(0xFF8CC99A),
+      PlanPhase.afbouw => const Color(0xFF7D7D77),
+      PlanPhase.herstel => const Color(0xFF40403D),
       PlanPhase.vrij => _line,
     };
 
@@ -314,25 +314,22 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
   Widget _choice({required bool selected, required String title, String? subtitle, IconData? icon, required VoidCallback onTap}) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: Material(
-          color: selected ? _surfaceHigh : _surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(RwRadius.m),
-            side: BorderSide(color: selected ? _gold : _line, width: selected ? 1.5 : 1),
-          ),
+          color: selected ? _gold : _surface,
+          borderRadius: BorderRadius.circular(RwRadius.m),
           child: InkWell(
             borderRadius: BorderRadius.circular(RwRadius.m),
             onTap: onTap,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               child: Row(children: [
-                if (icon != null) ...[Icon(icon, color: selected ? _gold : _subtle), const SizedBox(width: 14)],
+                if (icon != null) ...[Icon(icon, color: selected ? _onGold : _subtle), const SizedBox(width: 14)],
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(title, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: selected ? _gold : _text)),
-                    if (subtitle != null) ...[const SizedBox(height: 2), Text(subtitle, style: const TextStyle(fontSize: 13, color: _muted))],
+                    Text(title, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: selected ? _onGold : _text)),
+                    if (subtitle != null) ...[const SizedBox(height: 2), Text(subtitle, style: TextStyle(fontSize: 13, color: selected ? _onGold : _muted))],
                   ]),
                 ),
-                if (selected) const Icon(Icons.check_circle, color: _gold, size: 20),
+                if (selected) const Icon(Icons.check_circle, color: _onGold, size: 20),
               ]),
             ),
           ),
@@ -351,7 +348,6 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
               showCheckmark: false,
               backgroundColor: _surface,
               selectedColor: _gold,
-              side: BorderSide(color: (isOn?.call(v) ?? v == selected) ? _gold : _line),
               labelStyle: TextStyle(color: (isOn?.call(v) ?? v == selected) ? _onGold : _text, fontWeight: FontWeight.w600),
             ),
         ],
@@ -483,7 +479,7 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
   Widget _info(String t) => Container(
         margin: const EdgeInsets.only(top: 6),
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: _surface, borderRadius: BorderRadius.circular(RwRadius.m), border: Border.all(color: _line)),
+        decoration: BoxDecoration(color: _surface, borderRadius: BorderRadius.circular(RwRadius.m)),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Icon(Icons.info_outline, color: _gold, size: 18),
           const SizedBox(width: 10),
@@ -584,7 +580,7 @@ class _PlanResult extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(foregroundColor: _gold, side: const BorderSide(color: _gold, width: 1.2), minimumSize: const Size(0, 52)),
+              style: OutlinedButton.styleFrom(backgroundColor: _surfaceHigh, foregroundColor: _gold, minimumSize: const Size(0, 52)),
               onPressed: saving ? null : onSave,
               icon: const Icon(Icons.event_available_outlined, size: 20),
               label: Text(tr('Zet in mijn plan')),
@@ -646,12 +642,9 @@ class _Hero extends StatelessWidget {
       decoration: BoxDecoration(
         color: _surface,
         borderRadius: BorderRadius.circular(RwRadius.l),
-        border: Border.all(color: _line),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Container(width: 10, height: 10, color: _gold),
-          const SizedBox(width: 10),
           Text(tr('SCHEMA OP MAAT'), style: const TextStyle(fontFamily: RwFonts.body, fontSize: 13, letterSpacing: 0, color: _subtle)),
         ]),
         const SizedBox(height: 14),
@@ -662,7 +655,7 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(RwRadius.s), border: Border.all(color: _goldDeep)),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(RwRadius.s), color: _surfaceHigh),
             child: Text(trf('Doel {tijd} · {oordeel}', {'tijd': fmtTime(w.goalTimeSeconds!), 'oordeel': tr(plan.goalCheck!)}),
                 style: const TextStyle(color: _gold, fontSize: 13, fontWeight: FontWeight.w600)),
           ),
@@ -704,7 +697,6 @@ class _Warning extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xFF1A1A19),
           borderRadius: BorderRadius.circular(RwRadius.m),
-          border: Border.all(color: const Color(0xFF3A3A37)),
         ),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Icon(Icons.info_outline, color: Color(0xFFFFFFFF), size: 18),
@@ -733,7 +725,7 @@ class _Panel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(color: _surface, borderRadius: BorderRadius.circular(RwRadius.m), border: Border.all(color: _line)),
+        decoration: BoxDecoration(color: _surface, borderRadius: BorderRadius.circular(RwRadius.m)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: children),
       );
 }
@@ -822,7 +814,7 @@ class _PaceTable extends StatelessWidget {
         for (final (i, z) in plan.paces.indexed) ...[
           if (i > 0) const Divider(height: 18, color: _line),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: 4, height: 34, color: [const Color(0xFF8CC99A), const Color(0xFF8FB3D9), const Color(0xFFFFFFFF), _gold, const Color(0xFFEF7F78)][i]),
+            Container(width: 4, height: 34, color: kindColor(const [SessionKind.easy, SessionKind.long, SessionKind.tempo, SessionKind.interval, SessionKind.race][i])),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -858,7 +850,7 @@ class _WeekCard extends StatelessWidget {
       child: Material(
       color: _surface,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m), side: const BorderSide(color: _line)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m)),
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
@@ -1027,7 +1019,7 @@ class _ExtraRow extends StatelessWidget {
             ExtraKind.rust => Icons.bedtime_outlined,
           },
           size: 16,
-          color: isRest ? _subtle : _goldDeep,
+          color: isRest ? _subtle : _muted,
         ),
         const SizedBox(width: 12),
         Expanded(

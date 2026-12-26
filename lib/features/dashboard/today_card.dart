@@ -75,7 +75,7 @@ class TodayCard extends ConsumerWidget {
                 CircleAvatar(
                   backgroundColor: sessionColor(session.kind).withValues(alpha: 0.18),
                   child: doneToday
-                      ? Icon(Icons.check, color: RwColors.good)
+                      ? Icon(Icons.check, color: RwColors.text)
                       : Icon(sessionIcon(session.kind), color: sessionColor(session.kind)),
                 ),
                 const SizedBox(width: 12),
@@ -107,9 +107,8 @@ class TodayCard extends ConsumerWidget {
               // Tonaal: oranje tint i.p.v. vol oranje, zodat er per scherm één hoofdknop is.
               FilledButton.icon(
                 style: FilledButton.styleFrom(
-                  backgroundColor: RwColors.accent.withValues(alpha: 0.16),
+                  backgroundColor: RwColors.surfaceHigh,
                   foregroundColor: RwColors.accentLight,
-                  side: BorderSide(color: RwColors.accent.withValues(alpha: 0.35)),
                 ),
                 onPressed: () => showSessionBriefing(context, hardToday && ready.suggestEasy ? easierSession(session) : session,
                     readinessScore: runs.isEmpty ? null : ready.score),

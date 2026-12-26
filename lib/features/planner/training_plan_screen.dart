@@ -38,13 +38,8 @@ IconData sessionIcon(SessionKind k) => switch (k) {
       SessionKind.race => Icons.emoji_events_outlined,
     };
 
-Color sessionColor(SessionKind k) => switch (k) {
-      SessionKind.easy => RwColors.good,
-      SessionKind.long => const Color(0xFF5AA9FF),
-      SessionKind.tempo => RwColors.warning,
-      SessionKind.interval => RwColors.accent,
-      SessionKind.race => RwColors.danger,
-    };
+/// Het icoon zegt wat voor training het is; geel is alleen voor de wedstrijd.
+Color sessionColor(SessionKind k) => k == SessionKind.race ? RwColors.spark : RwColors.text;
 
 /// Start een training uit het schema met de juiste instellingen.
 /// Met [weather] wordt het doeltempo aangepast als het warm is (zoals Runna's "Adapt for Heat").
@@ -233,7 +228,7 @@ class _PlanView extends ConsumerWidget {
                   leading: Builder(builder: (context) {
                     final n = e.value.where((s) => sessionDone(s, done)).length;
                     final f = e.value.isEmpty ? 0.0 : n / e.value.length;
-                    final c = f >= 1 ? RwColors.good : (f >= 0.6 ? RwColors.accent : RwColors.warning);
+                    final c = RwColors.text;
                     return SizedBox(
                       width: 40,
                       height: 40,
@@ -269,7 +264,7 @@ class _PlanView extends ConsumerWidget {
                 'WEEK ${e.key}${e.key == currentWeek ? ' · NU' : ''}',
                 style: TextStyle(
                   fontSize: 13,
-                  color: e.key == currentWeek ? RwColors.accent : RwColors.subtle,
+                  color: e.key == currentWeek ? RwColors.spark : RwColors.subtle,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                 ),
@@ -301,20 +296,17 @@ class _SessionTile extends StatelessWidget {
     final missed = s.date.isBefore(today) && !done;
     final color = sessionColor(s.kind);
     return FlatCard(
-      shape: isToday
-          ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m), side: BorderSide(color: RwColors.accent, width: 1.5))
-          : null,
       child: ExpansionTile(
         shape: const Border(),
         leading: CircleAvatar(
           backgroundColor: color.withValues(alpha: 0.18),
-          child: done ? Icon(Icons.check, color: RwColors.good) : Icon(sessionIcon(s.kind), color: color),
+          child: done ? Icon(Icons.check, color: RwColors.text) : Icon(sessionIcon(s.kind), color: color),
         ),
         title: Text(s.title, style: TextStyle(fontWeight: FontWeight.w600, color: missed ? RwColors.subtle : RwColors.text)),
         subtitle: Text(
           '${isToday ? 'Vandaag' : '${_dayNames[s.date.weekday - 1]} ${s.date.day}-${s.date.month}'}'
           '${done ? ' · gedaan' : (missed ? ' · overgeslagen' : '')}',
-          style: TextStyle(color: isToday ? RwColors.accent : RwColors.subtle),
+          style: TextStyle(color: isToday ? RwColors.spark : RwColors.subtle),
         ),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
@@ -454,8 +446,6 @@ class _PlanSetupViewState extends ConsumerState<_PlanSetupView> {
               child: Padding(
                 padding: const EdgeInsets.all(18),
                 child: Row(children: [
-                  Container(width: 10, height: 10, color: const Color(0xFFFFFFFF)),
-                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(tr('Schema op maat'),
@@ -480,14 +470,12 @@ class _PlanSetupViewState extends ConsumerState<_PlanSetupView> {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: FlatCard(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(RwRadius.m),
-                side: BorderSide(color: _program == p ? RwColors.accent : RwColors.border, width: _program == p ? 1.5 : 1),
-              ),
               child: ListTile(
-                leading: Icon(icon, color: _program == p ? RwColors.accent : RwColors.muted),
-                title: Text(title),
-                subtitle: Text(text),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m)),
+                tileColor: _program == p ? RwColors.button : RwColors.surface,
+                leading: Icon(icon, color: _program == p ? RwColors.accentDark : RwColors.muted),
+                title: Text(title, style: TextStyle(color: _program == p ? RwColors.accentDark : null)),
+                subtitle: Text(text, style: TextStyle(color: _program == p ? RwColors.accentDark : null)),
                 onTap: () => setState(() {
                   _program = p;
                   if (p != null) {
@@ -646,7 +634,7 @@ class PlanCheckCard extends ConsumerWidget {
       fixedEnd: plan.isNotEmpty && plan.last.kind == SessionKind.race,
     );
     if (check == null || (compact && check.fix == null)) return const SizedBox.shrink();
-    final color = check.warning ? RwColors.warning : (check.fix == null ? RwColors.good : RwColors.accent);
+    final color = check.warning ? RwColors.warning : RwColors.text;
     Future<void> apply() async {
       final now = DateTime.now();
       final next = switch (check.fix!) {
@@ -667,9 +655,8 @@ class PlanCheckCard extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.1),
+          color: RwColors.surface,
           borderRadius: BorderRadius.circular(RwRadius.m),
-          border: Border.all(color: color.withValues(alpha: 0.45)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -677,7 +664,7 @@ class PlanCheckCard extends ConsumerWidget {
             Row(children: [
               Icon(check.warning ? Icons.trending_up : (check.fix == null ? Icons.check_circle_outline : Icons.event_repeat), color: color),
               const SizedBox(width: 10),
-              Expanded(child: Text(check.title, style: TextStyle(fontWeight: FontWeight.w700, color: color, fontSize: 16))),
+              Expanded(child: Text(check.title, style: TextStyle(fontWeight: FontWeight.w700, color: RwColors.text, fontSize: 16))),
             ]),
             const SizedBox(height: 6),
             Text(check.text, style: TextStyle(color: RwColors.muted, height: 1.4)),
@@ -848,8 +835,7 @@ class _PlanReplay extends StatelessWidget {
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(RwRadius.l),
-          gradient: LinearGradient(colors: [RwColors.accent.withValues(alpha: 0.25), RwColors.surface], begin: Alignment.topLeft, end: Alignment.bottomRight),
-          border: Border.all(color: RwColors.accent.withValues(alpha: 0.4)),
+          color: RwColors.surface,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -870,7 +856,7 @@ class _PlanReplay extends StatelessWidget {
             if (longest != null)
               Text('Langste run: ${Fmt.km(longest.distanceMeters, decimals: 1)} op ${Fmt.date(longest.startedAt)}.', style: TextStyle(color: RwColors.muted)),
             if (p0 > 0 && p1 > 0 && p0 - p1 >= 3)
-              Text('Je gemiddelde tempo ging van ${Fmt.pace(p0)} naar ${Fmt.pace(p1)}.', style: TextStyle(color: RwColors.good, fontWeight: FontWeight.w600)),
+              Text('Je gemiddelde tempo ging van ${Fmt.pace(p0)} naar ${Fmt.pace(p1)}.', style: TextStyle(color: RwColors.spark, fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),
             Text('Klaar voor het volgende doel? Kies rechtsboven "Nieuw schema maken".', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ],

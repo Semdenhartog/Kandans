@@ -127,7 +127,7 @@ class _ShoeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final f = (km / shoe.limitKm).clamp(0.0, 1.0);
     final worn = km >= shoe.limitKm * 0.9;
-    final color = worn ? RwColors.danger : (f > 0.7 ? RwColors.warning : RwColors.good);
+    final color = worn ? RwColors.danger : RwColors.text;
     return RwCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -164,7 +164,7 @@ class _ShoeCard extends StatelessWidget {
                 width: 84,
                 height: 84,
                 child: CustomPaint(
-                  painter: _LifeRingPainter(v),
+                  painter: _LifeRingPainter(v, color),
                   child: Center(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                       Text('${((1 - v) * 100).round()}%',
@@ -197,7 +197,7 @@ class _ShoeCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               'Tijd voor nieuwe schoenen: de demping is na zoveel kilometers flink minder. Dat vergroot de kans op blessures.',
-              style: TextStyle(color: RwColors.danger, height: 1.4),
+              style: TextStyle(color: RwColors.muted, height: 1.4),
             ),
           ],
         ],
@@ -291,10 +291,11 @@ class _ShoeSheetState extends State<_ShoeSheet> {
 }
 
 
-/// Levensduurring: groen → oranje → rood naarmate de schoen meer kilometers heeft.
+/// Levensduurring: wit, en rood als de schoen aan vervanging toe is.
 class _LifeRingPainter extends CustomPainter {
-  _LifeRingPainter(this.f);
+  _LifeRingPainter(this.f, this.color);
   final double f;
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -311,13 +312,9 @@ class _LifeRingPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 8
       ..strokeCap = StrokeCap.round
-      ..shader = SweepGradient(
-        transform: GradientRotation(start),
-        colors: [RwColors.good, RwColors.warning, RwColors.danger],
-        stops: [0.0, 0.7, 0.95],
-      ).createShader(rect));
+      ..color = color);
   }
 
   @override
-  bool shouldRepaint(covariant _LifeRingPainter old) => old.f != f;
+  bool shouldRepaint(covariant _LifeRingPainter old) => old.f != f || old.color != color;
 }

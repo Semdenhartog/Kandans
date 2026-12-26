@@ -122,13 +122,7 @@ class _ShoeReplaceCardState extends ConsumerState<ShoeReplaceCard> {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(RwRadius.m),
-          border: Border.all(color: _gold.withValues(alpha: 0.55)),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: RwColors.isDark ? [const Color(0xFF1A1A19), const Color(0xFF1A1A19), RwColors.surface] : [const Color(0xFFFFFFFF), const Color(0xFFFFFFFF), RwColors.surface],
-          ),
-          boxShadow: [BoxShadow(color: _gold.withValues(alpha: 0.12), blurRadius: 24, spreadRadius: -6)],
+          color: RwColors.surface,
         ),
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
         child: Column(
