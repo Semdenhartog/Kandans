@@ -36,7 +36,7 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 | 4 | 25-12 17:30 | Nog even schuilen? | #11 Regen? Kadans weet wanneer (27-11) | geplaatst 17:30 ([link](https://www.instagram.com/p/DhYNhx1ob1y/)) |
 | 5 | 25-12 18:00 | Samen lopen? | #9 Zaterdag: droog en windstil (28-11) | geplaatst 18:00 ([link](https://www.instagram.com/p/DhYQ8zeoZXM/)) |
 | 6 | 25-12 18:30 | Nog licht genoeg? | #7 Droog vertrekken? (28-11) | geplaatst 18:30 ([link](https://www.instagram.com/p/DhYUYWwIbIp/)) |
-| 7 | 26-12 17:30 | Even checken. | #6 Zondag: rustig vertrekken? (29-11) | gepland |
+| 7 | 26-12 17:30 | Even checken. | #6 Zondag: rustig vertrekken? (29-11) | geplaatst 17:31 ([link](https://www.instagram.com/p/DhayVxZlP3F/)) |
 | 8 | 26-12 18:00 | Nu, of straks? | #4 Droog vertrekken? (29-11) | gepland |
 | 9 | 26-12 18:30 | Het licht komt door. | #3 Maandag: start schoon (30-11) | gepland |
 | 10 | 27-12 17:30 | Wanneer ga je? | #2 Maandag: wanneer ga je? (30-11) | gepland |
