@@ -508,36 +508,24 @@ class _RecordPlaque extends StatelessWidget {
   final List<({String label, num seconds})> records;
 
   static const _gold = Color(0xFFFFFFFF);
-  static const _goldGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFADADA8), Color(0xFFFFFFFF)],
-  );
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: EdgeInsets.all(1.4),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(RwRadius.m),
-          gradient: _goldGradient,
-          boxShadow: [BoxShadow(color: _gold.withValues(alpha: 0.25), blurRadius: 26, spreadRadius: -4)],
+          color: RwColors.surface,
         ),
         child: Container(
           padding: EdgeInsets.fromLTRB(18, 16, 18, 14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(RwRadius.m),
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFF1A1A19), Color(0xFF0A0A0A)],
-            ),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
               Container(
                 width: 44,
                 height: 44,
-                decoration: BoxDecoration(shape: BoxShape.circle, gradient: _goldGradient),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: RwColors.spark),
                 child: Icon(Icons.emoji_events, color: Color(0xFF1A1A19), size: 24),
               ),
               SizedBox(width: 12),

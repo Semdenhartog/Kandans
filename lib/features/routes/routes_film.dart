@@ -68,7 +68,7 @@ class RouteRow extends StatelessWidget {
         sub: routeSubtitle(route, best),
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           if (route.isFavorite) Padding(padding: const EdgeInsets.only(right: 8), child: Icon(Icons.star, size: 16, color: RwColors.subtle)),
-          Text(Fmt.km(route.distanceMeters, decimals: 1).replaceAll(' km', ''), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.6)),
+          Text(Fmt.km(route.distanceMeters, decimals: 1), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.6)),
         ]),
         onTap: () => context.go('/routes/${route.id}'),
       );

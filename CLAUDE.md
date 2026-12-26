@@ -222,6 +222,7 @@ Lees dit eerst. Achtergrond en afgeronde zaken: `docs/overdracht-archief.md` (al
   Wedstrijdkalender onthoudt straal en soort (prefs `race_filter_km/kind`). Tests: `route_anim_painter_test.dart`, `file_size_ratchet_test.dart` (+ `test/file_size_baseline.txt`:
   bestanden >300 regels mogen niet groeien), `strava_filter_guard_test.dart`.
   Lag nooit op een echt toestel gemeten. Script voor losse Instagram-video's: `tools/insta/route_anim.py`. Niet op een telefoon getest.
+- **Filmrol (26-12, branch `filmrol` → `ccr-b1f55b8f-emhvsq`, NOG NIET op main; wacht op Sems ja):** nieuwe huisstijl, vervangt zand/goud: bijna zwart, wit, één geel accent `RwColors.spark` (nu, record, jouw plek, routelijnen), lettertype Schibsted Grotesk, hoeken 4, loperfoto's `shared/film.dart` (`Film`, `FilmHero`, `FilmRow`, `FilmFacts`), tabs `shared/film_tabs.dart`, thema `core/film_theme.dart` + `_pickers`. Goud alleen nog in posters, routevideo en logo. Lopen: `record/run_numbers.dart`; **Stop verschijnt pas na Pauze**. Badges zijn effen schijven, geen munten met glans meer.
 - **Dynamischer (2-12):** ontwerp = Design-canvas "Kadans – drie stijlrichtingen voor de app" (rij 2: Vandaag live, Analyse, Rundetail). Gebouwd:
   rungrafiek met tikken/slepen `activities/run_chart.dart` (`RunChart`, `runPointAt`, `onScrub` nog niet aan de kaart gekoppeld), zones-ring `activities/zones_donut.dart`,
   urenkaart `dashboard/hours_card.dart` (Score/Temperatuur/Regen = `HourMetric` + `hourValue` in `hour_bars.dart`), aftellen `dashboard/live_countdown.dart` (≤ 6 u),

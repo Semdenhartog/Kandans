@@ -534,9 +534,16 @@ void main() {
     // Geluid bestaat niet in de test: de speler meldt zich pas na een schermtest en liet dan een ander scherm falen.
     TestWidgetsFlutterBinding.ensureInitialized();
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    for (final c in ['xyz.luan/audioplayers.global', 'xyz.luan/audioplayers.global/events', 'xyz.luan/audioplayers']) {
+    for (final c in ['xyz.luan/audioplayers.global', 'xyz.luan/audioplayers.global/events']) {
       messenger.setMockMethodCallHandler(MethodChannel(c), (_) async => null);
     }
+    // Elke speler krijgt zijn eigen kanaal; dat bestaat pas als hij gemaakt wordt.
+    messenger.setMockMethodCallHandler(const MethodChannel('xyz.luan/audioplayers'), (call) async {
+      if (call.method == 'create') {
+        messenger.setMockMethodCallHandler(MethodChannel('xyz.luan/audioplayers/events/${(call.arguments as Map)['playerId']}'), (_) async => null);
+      }
+      return null;
+    });
     // Uitlegballonnen voor nieuwe gebruikers als gezien markeren: de schermen zoals je ze normaal ziet
     // (en zo ook bruikbaar voor de Play Store).
     SharedPreferences.setMockInitialValues({
@@ -645,7 +652,7 @@ void main() {
       }));
   testWidgets('12 route detail', (t) => _shot(t, '12_route_detail', images: true, const RouteDetailScreen(routeId: 'r1'), height: 3000));
   testWidgets('12f vlieg over route', (t) => _shot(t, '12f_vlieg_over', RouteFlyoverScreen(route: _routes.first), height: 915));
-  testWidgets('13 inloggen', (t) => _shot(t, '13_inloggen', const LoginScreen(), height: 915));
+  testWidgets('13 inloggen', (t) => _shot(t, '13_inloggen', images: true, const LoginScreen(), height: 915));
   testWidgets('13b welkom', (t) => _shot(t, '13b_welkom', images: true, const WelcomeScreen(), height: 915));
   testWidgets('13c welkom groot', (t) => _shot(t, '13c_welkom_groot', images: true, const WelcomeScreen(), height: 915, textScale: 1.6));
   testWidgets('14 rondleiding', (t) => _shot(t, '14_rondleiding', images: true, const OnboardingScreen(), height: 915));

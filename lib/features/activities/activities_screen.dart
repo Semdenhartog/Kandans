@@ -563,13 +563,13 @@ class _OverviewState extends ConsumerState<_Overview> {
           SizedBox(height: 14),
           Row(
             children: [
-              Expanded(child: StatTile(label: tr('Afstand'), value: Fmt.km(cur.km * 1000, decimals: cur.km >= 100 ? 0 : 1))),
+              Expanded(flex: 5, child: StatTile(label: tr('Afstand'), value: Fmt.km(cur.km * 1000, decimals: cur.km >= 100 ? 0 : 1))),
               SizedBox(width: 8),
-              Expanded(child: StatTile(label: tr('Runs'), value: '${cur.runs}')),
+              Expanded(flex: 3, child: StatTile(label: tr('Runs'), value: '${cur.runs}')),
               SizedBox(width: 8),
-              Expanded(child: StatTile(label: tr('Tijd'), value: Fmt.duration(cur.seconds))),
+              Expanded(flex: 5, child: StatTile(label: tr('Tijd'), value: Fmt.duration(cur.seconds))),
               SizedBox(width: 8),
-              Expanded(child: StatTile(label: tr('Tempo'), value: cur.paceSecPerKm <= 0 ? '–' : Fmt.pace(cur.paceSecPerKm).replaceAll(' /km', ''))),
+              Expanded(flex: 4, child: StatTile(label: tr('Tempo'), value: cur.paceSecPerKm <= 0 ? '–' : Fmt.pace(cur.paceSecPerKm).replaceAll(' /km', ''))),
             ],
           ),
           SizedBox(height: 16),

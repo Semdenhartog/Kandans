@@ -364,7 +364,7 @@ class _GoldButton extends StatelessWidget {
       return OutlinedButton(
         style: OutlinedButton.styleFrom(
           foregroundColor: ShopScreen._goldLight,
-          side: BorderSide(color: ShopScreen._goldDeep),
+          backgroundColor: RwColors.surfaceHigh,
           minimumSize: Size(0, 46),
         ),
         onPressed: onPressed,

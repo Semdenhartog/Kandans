@@ -273,7 +273,7 @@ class ActivityDetailScreen extends ConsumerWidget {
                         style: FilledButton.styleFrom(
                           backgroundColor: RwColors.accent.withValues(alpha: 0.16),
                           foregroundColor: RwColors.accent,
-                          side: BorderSide(color: RwColors.accent.withValues(alpha: 0.35)),
+                          side: BorderSide.none,
                         ),
                         onPressed: () => openRecorder(context, route: route),
                         icon: Icon(Icons.replay),

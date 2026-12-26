@@ -611,8 +611,7 @@ class _GoldPill extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(RwRadius.m),
-              gradient: const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFADADA8)]),
-              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12)],
+              color: RwColors.button,
             ),
             child: const Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.workspace_premium, size: 16, color: Color(0xFF1A1A19)),

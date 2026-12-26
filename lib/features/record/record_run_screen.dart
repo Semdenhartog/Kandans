@@ -1688,7 +1688,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                       fontWeight: FontWeight.w500,
                       fontSize: 28,
                       height: 1.1,
-                      color: v.ghostDelta! <= 0 ? RwColors.good : RwColors.danger, letterSpacing: -1.1),
+                      color: v.ghostDelta! <= 0 ? RwColors.spark : RwColors.danger, letterSpacing: -1.1),
                   ),
                 ],
               ],
@@ -2487,11 +2487,11 @@ class _Big extends StatelessWidget {
           // Altijd op één regel (ook bij runs boven het uur of met grote letters).
           MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.15,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
+            child: Container(
+              padding: EdgeInsets.only(right: 14), // nooit tegen het volgende cijfer aan
               alignment: Alignment.centerLeft,
-              child: RollingText(value,
-                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: small ? 34 : 46, fontWeight: FontWeight.w500, height: 1.1, letterSpacing: small ? -1.4 : -2)),
+              child: FittedBox(fit: BoxFit.scaleDown, child: RollingText(value,
+                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: small ? 34 : 46, fontWeight: FontWeight.w500, height: 1.1, letterSpacing: small ? -1.4 : -2))),
             ),
           ),
           Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 15)),
@@ -2886,7 +2886,6 @@ class _NextTurnCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: soon ? RwColors.accent : RwColors.surfaceHigh,
           borderRadius: BorderRadius.circular(RwRadius.m),
-          border: Border.all(color: RwColors.accent.withValues(alpha: 0.5)),
         ),
         child: Row(
           children: [
@@ -3086,8 +3085,7 @@ class _PresetCard extends StatelessWidget {
             padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(RwRadius.m),
-              gradient: LinearGradient(colors: [RwColors.accent.withValues(alpha: 0.18), RwColors.accent.withValues(alpha: 0.06)]),
-              border: Border.all(color: RwColors.accent.withValues(alpha: 0.35)),
+              color: RwColors.surfaceHigh,
             ),
             child: Row(children: [
               Icon(icon, color: RwColors.accentLight, size: 22),
