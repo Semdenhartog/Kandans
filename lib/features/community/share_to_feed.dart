@@ -34,7 +34,7 @@ class ShareToFeedButton extends ConsumerWidget {
       return Padding(
         padding: EdgeInsets.only(top: 8),
         child: Text(tr('Runs uit Strava kun je niet met volgers delen (voorwaarden van Strava).'),
-            textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+            textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
       );
     }
     final share = ref.watch(myShareProvider(a.id!));
@@ -186,7 +186,7 @@ class _ShareToFeedSheetState extends ConsumerState<ShareToFeedSheet> {
             _vis == ShareVisibility.followers
                 ? tr('Alleen lopers die jou volgen zien deze run.')
                 : tr('Alle Kadans-lopers kunnen deze run zien, ook bij "Iedereen" in de feed.'),
-            style: TextStyle(color: RwColors.subtle, fontSize: 12.5),
+            style: TextStyle(color: RwColors.subtle, fontSize: 13),
           ),
           SizedBox(height: 16),
           TextField(
@@ -209,7 +209,7 @@ class _ShareToFeedSheetState extends ConsumerState<ShareToFeedSheet> {
             ]),
             SizedBox(height: 6),
             Text(trf('Rond je start en finish laten we {m} van de route weg, zodat niemand ziet waar je woont.', {'m': _zone >= 1000 ? '${_zone ~/ 1000} km' : '$_zone m'}),
-                style: TextStyle(color: RwColors.subtle, fontSize: 12.5)),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             SizedBox(height: 10),
             Container(
               height: 130,
@@ -229,7 +229,7 @@ class _ShareToFeedSheetState extends ConsumerState<ShareToFeedSheet> {
           ],
           SizedBox(height: 12),
           Text(tr('Hartslag en andere gezondheidsgegevens deel je nooit. Je kunt het delen altijd weer stoppen.'),
-              style: TextStyle(color: RwColors.subtle, fontSize: 12.5)),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           SizedBox(height: 16),
           FilledButton.icon(
             onPressed: _busy ? null : _share,

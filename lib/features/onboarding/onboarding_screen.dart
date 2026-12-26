@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/format.dart';
 import '../../core/i18n.dart';
+import '../../shared/film.dart';
 import '../../core/theme.dart';
 import '../../data/repositories/repositories.dart';
 import '../../data/services/location_service.dart';
@@ -372,7 +373,7 @@ class _WelcomePageState extends State<_WelcomePage> with SingleTickerProviderSta
                       TextSpan(text: tr('Jij loopt.'), style: const TextStyle(color: _gold)),
                     ]),
                     style: const TextStyle(
-                        fontFamily: RwFonts.display, fontSize: 38, fontWeight: FontWeight.w800, height: 1.04, letterSpacing: -0.4, color: _cream),
+                        fontFamily: RwFonts.display, fontSize: 38, fontWeight: FontWeight.w500, height: 1.04, letterSpacing: -1.5, color: _cream),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -468,7 +469,7 @@ class _QuestionPage extends StatelessWidget {
                   delay: 120,
                   child: Text(title,
                       style: TextStyle(
-                          fontFamily: RwFonts.display, fontSize: 32, fontWeight: FontWeight.w800, height: 1.05, letterSpacing: -0.3, color: RwColors.text)),
+                          fontFamily: RwFonts.display, fontSize: 32, fontWeight: FontWeight.w500, height: 1.05, letterSpacing: -1.3, color: RwColors.text)),
                 ),
                 const SizedBox(height: 12),
                 _Rise(delay: 240, child: Text(text, style: TextStyle(color: RwColors.muted, fontSize: 15.5, height: 1.5))),
@@ -643,8 +644,7 @@ class _PhotoHead extends StatelessWidget {
             duration: const Duration(milliseconds: 2600),
             curve: Curves.easeOutCubic,
             builder: (_, s, c) => Transform.scale(scale: s, child: c),
-            child: Image.asset('assets/foto/heide_goud.jpg',
-                fit: BoxFit.cover, alignment: const Alignment(0, -0.1), errorBuilder: (_, _, _) => const ColoredBox(color: _inkHigh)),
+            child: const FilmPhoto(Film.bos),
           ),
           DecoratedBox(
             decoration: BoxDecoration(
@@ -666,7 +666,7 @@ class _PhotoHead extends StatelessWidget {
                 child: Text(
                   asked ? tr('Dit is jouw moment.') : tr('Weer op jouw plek.'),
                   style: const TextStyle(
-                      fontFamily: RwFonts.display, fontSize: 32, fontWeight: FontWeight.w700, height: 1.04, letterSpacing: -0.3, color: white),
+                      fontFamily: RwFonts.display, fontSize: 32, fontWeight: FontWeight.w500, height: 1.04, letterSpacing: -1.3, color: white),
                 ),
               ),
               const SizedBox(height: 8),
@@ -727,7 +727,7 @@ class _LiveAdvice extends ConsumerWidget {
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
               Expanded(child: SectionLabel(tr('Jouw beste moment'), number: 1, color: RwColors.good)),
-              Text('${best.score}', style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w700, color: RwColors.good)),
+              Text('${best.score}', style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, color: RwColors.good, letterSpacing: -0.8)),
             ]),
             const SizedBox(height: 4),
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -739,7 +739,7 @@ class _LiveAdvice extends ConsumerWidget {
                   return '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
                 },
                 style: TextStyle(
-                    fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 64, fontWeight: FontWeight.w800, height: 1, letterSpacing: -1.5, color: RwColors.text),
+                    fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 64, fontWeight: FontWeight.w500, height: 1, letterSpacing: -2.6, color: RwColors.text),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -763,7 +763,7 @@ class _LiveAdvice extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     trf('“{dag} om {tijd} is jouw moment.”', {'dag': day, 'tijd': Fmt.time(best.start)}),
-                    style: const TextStyle(color: _cream, fontSize: 14, height: 1.35),
+                    style: const TextStyle(color: _cream, fontSize: 15, height: 1.35),
                   ),
                 ),
               ]),
@@ -861,7 +861,7 @@ class _MemberPage extends ConsumerWidget {
                       TextSpan(text: '${tr('Welkom bij de club')}${first.isEmpty ? '.' : ','}\n'),
                       if (first.isNotEmpty) TextSpan(text: '$first.', style: const TextStyle(color: _gold)),
                     ]),
-                    style: const TextStyle(fontFamily: RwFonts.display, fontSize: 34, fontWeight: FontWeight.w800, height: 1.05, color: _cream),
+                    style: const TextStyle(fontFamily: RwFonts.display, fontSize: 34, fontWeight: FontWeight.w500, height: 1.05, color: _cream, letterSpacing: -1.4),
                   ),
                 ),
                 const Spacer(),

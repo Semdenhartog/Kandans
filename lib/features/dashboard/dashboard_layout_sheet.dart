@@ -34,7 +34,7 @@ class _DashLayoutSheet extends ConsumerWidget {
                 children: [
                   const Expanded(
                     child: Text('Indeling van Vandaag',
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w800)),
+                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
                   ),
                   TextButton(onPressed: n.reset, child: const Text('Standaard')),
                 ],
@@ -69,7 +69,7 @@ class _DashLayoutSheet extends ConsumerWidget {
                       ),
                     ),
                     title: Text(c.label, style: TextStyle(color: on ? RwColors.text : RwColors.subtle)),
-                    subtitle: Text(c.description, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                    subtitle: Text(c.description, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                     trailing: Switch(value: on, onChanged: (_) => n.toggle(c)),
                   );
                 },

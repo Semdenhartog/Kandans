@@ -29,7 +29,7 @@ String? friendCodeFrom(String text) {
 /// Met [code]: uitnodiging voor Samen. Zonder code: "probeer Kadans" (Vertel een vriend).
 Future<Uint8List> inviteCardPng({String? code, required String name}) async {
   const w = 1080.0, h = 1350.0;
-  const pal = rwZandAvond;
+  final pal = RwColors.palette;
   const gold = Color(0xFFD9BF92), goldDeep = Color(0xFFB8955F), goldLight = Color(0xFFF0DDB6);
   final rec = ui.PictureRecorder();
   final c = Canvas(rec, const Rect.fromLTWH(0, 0, w, h));
@@ -60,7 +60,7 @@ Future<Uint8List> inviteCardPng({String? code, required String name}) async {
   );
 
   // Gouden rand.
-  final frame = RRect.fromRectAndRadius(const Rect.fromLTWH(36, 36, w - 72, h - 72), const Radius.circular(36));
+  final frame = RRect.fromRectAndRadius(const Rect.fromLTWH(36, 36, w - 72, h - 72), const Radius.circular(RwRadius.s));
   c.drawRRect(
     frame,
     Paint()
@@ -110,16 +110,16 @@ Future<Uint8List> inviteCardPng({String? code, required String name}) async {
   }
 
   if (code == null) {
-    text(name.isEmpty ? 'Een uitnodiging voor jou' : '$name nodigt je uit', 730, size: 54, color: pal.text, weight: FontWeight.w800);
+    text(name.isEmpty ? 'Een uitnodiging voor jou' : '$name nodigt je uit', 730, size: 54, color: pal.text, weight: FontWeight.w600);
     text('Loop op het beste moment', 800, size: 34, color: pal.muted, weight: FontWeight.w500, font: RwFonts.body);
   } else {
-    text(name.isEmpty ? 'Loop met mij mee' : '$name nodigt je uit', 730, size: 54, color: pal.text, weight: FontWeight.w800);
+    text(name.isEmpty ? 'Loop met mij mee' : '$name nodigt je uit', 730, size: 54, color: pal.text, weight: FontWeight.w600);
     text('om samen te lopen', 800, size: 34, color: pal.muted, weight: FontWeight.w500, font: RwFonts.body);
   }
 
   // De code in een gouden kader.
   const boxW = 620.0, boxH = 150.0;
-  final box = RRect.fromRectAndRadius(Rect.fromCenter(center: const Offset(w / 2, 1000), width: boxW, height: boxH), const Radius.circular(28));
+  final box = RRect.fromRectAndRadius(Rect.fromCenter(center: const Offset(w / 2, 1000), width: boxW, height: boxH), const Radius.circular(RwRadius.s));
   c.drawRRect(box, Paint()..color = pal.surface);
   c.drawRRect(
     box,
@@ -131,11 +131,11 @@ Future<Uint8List> inviteCardPng({String? code, required String name}) async {
   if (code == null) {
     // Drie dingen die Kadans doet, als een menukaart.
     text('BESTE MOMENT  ·  WIND OP JE ROUTE  ·  COACH', 944, size: 22, color: pal.subtle, spacing: 3, weight: FontWeight.w700);
-    text('Tik op de link', 984, size: 56, color: goldLight, weight: FontWeight.w800);
+    text('Tik op de link', 984, size: 56, color: goldLight, weight: FontWeight.w600);
     text('Gratis te proberen · Android', 1150, size: 28, color: pal.muted, weight: FontWeight.w500, font: RwFonts.body);
   } else {
     text('VRIENDCODE', 944, size: 22, color: pal.subtle, spacing: 6, weight: FontWeight.w700);
-    text(code.split('').join(' '), 978, size: 64, color: goldLight, weight: FontWeight.w800, spacing: 4);
+    text(code.split('').join(' '), 978, size: 64, color: goldLight, weight: FontWeight.w600, spacing: 4);
     text('Open de link of vul de code in bij Uitdagingen → Samen', 1150, size: 28, color: pal.muted, weight: FontWeight.w500, font: RwFonts.body);
   }
 

@@ -137,9 +137,9 @@ class _Cell extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 13,
                       height: 1.2,
-                      fontWeight: done ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight: done ? FontWeight.w500 : FontWeight.w500,
                       fontFamily: t == null ? RwFonts.display : null,
                       color: done ? RwColors.text : RwColors.muted,
                     ),

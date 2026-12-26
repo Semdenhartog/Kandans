@@ -165,10 +165,10 @@ class _StepsContestScreenState extends ConsumerState<StepsContestScreen> {
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('${tr(_months[_month.month - 1])} ${_month.year}'.toUpperCase(),
-                    style: RwText.label.copyWith(letterSpacing: 1.2)),
+                    style: RwText.label.copyWith(letterSpacing: 0)),
                 const SizedBox(height: 6),
                 Text(shownSteps == null ? '–' : formatSteps(shownSteps),
-                    style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 44, fontWeight: FontWeight.w800, color: RwColors.accent)),
+                    style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 44, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.8)),
                 Text(tr('stappen'), style: TextStyle(color: RwColors.muted)),
                 const SizedBox(height: 10),
                 Wrap(spacing: 16, runSpacing: 6, children: [
@@ -262,7 +262,7 @@ class _StepsContestScreenState extends ConsumerState<StepsContestScreen> {
             Text(
               tr('De wedstrijd begint elke 1e van de maand opnieuw. Health Connect telt telefoon en horloge samen maar één keer.'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.4),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
             ),
           ],
         ),

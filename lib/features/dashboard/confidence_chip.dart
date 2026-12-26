@@ -82,7 +82,7 @@ class _ConfidenceChipState extends ConsumerState<ConfidenceChip> {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(icon, size: 15, color: color),
               const SizedBox(width: 6),
-              Flexible(child: Text(text, style: TextStyle(color: color, fontSize: 12.5, fontWeight: FontWeight.w600))),
+              Flexible(child: Text(text, style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w600))),
             ]),
           ),
         ),

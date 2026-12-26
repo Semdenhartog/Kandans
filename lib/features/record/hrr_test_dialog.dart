@@ -69,7 +69,7 @@ class _HrrDialogState extends State<_HrrDialog> {
                 valueListenable: _hr.bpm,
                 builder: (_, bpm, _) => Column(mainAxisSize: MainAxisSize.min, children: [
                   Text(bpm?.toString() ?? '–',
-                      style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 34, fontWeight: FontWeight.w800)),
+                      style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 34, fontWeight: FontWeight.w500, letterSpacing: -1.4)),
                   Text('$_left s', style: TextStyle(color: RwColors.subtle)),
                 ]),
               ),
@@ -77,7 +77,7 @@ class _HrrDialogState extends State<_HrrDialog> {
           ),
           if (_start != null) ...[
             const SizedBox(height: 8),
-            Text(trf('Bij het stoppen: {n} bpm', {'n': _start}), style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+            Text(trf('Bij het stoppen: {n} bpm', {'n': _start}), style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ],
         ]),
         actions: [

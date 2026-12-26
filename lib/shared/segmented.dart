@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../core/theme.dart';
 
-/// Keuzeschakelaar met een oranje pil die soepel naar je keuze glijdt (met een tikje).
+/// Keuzeschakelaar: het witte vlak glijdt naar je keuze (met een tikje).
 class RwSegmented<T> extends StatelessWidget {
   const RwSegmented({super.key, required this.items, required this.selected, required this.onChanged, this.height = 46});
   final List<({T value, String label, IconData? icon})> items;
@@ -25,27 +25,21 @@ class RwSegmented<T> extends StatelessWidget {
         height: h,
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: RwColors.surfaceHigh,
-          borderRadius: BorderRadius.circular(h),
-          border: Border.all(color: RwColors.hairline),
+          color: RwColors.surface,
+          borderRadius: BorderRadius.circular(RwRadius.s),
         ),
         child: Stack(children: [
           AnimatedPositioned(
             duration: dur,
-            curve: Curves.easeOutBack,
+            curve: Curves.easeOutCubic,
             left: index * w,
             top: 0,
             bottom: 0,
             width: w,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(h),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [RwColors.button, RwColors.button],
-                ),
-                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, spreadRadius: -2)],
+                borderRadius: BorderRadius.circular(RwRadius.s),
+                color: RwColors.button,
               ),
             ),
           ),

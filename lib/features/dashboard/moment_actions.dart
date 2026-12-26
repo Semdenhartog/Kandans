@@ -6,7 +6,6 @@ import '../../core/i18n.dart';
 import '../../core/theme.dart';
 import '../../domain/start_time_scoring.dart';
 import '../../shared/alarm.dart';
-import '../../shared/art/day_arc.dart';
 import '../../shared/calendar.dart';
 import '../../shared/widgets.dart';
 import '../profile/share_app_screen.dart';
@@ -29,7 +28,7 @@ class MomentActions extends StatelessWidget {
     final day = dayLabel(s.start), time = Fmt.time(s.start);
     Widget round(IconData icon, String tip, VoidCallback onTap) => IconButton(
           tooltip: tip,
-          style: IconButton.styleFrom(fixedSize: const Size(56, 56), foregroundColor: Colors.white, backgroundColor: Colors.white.withValues(alpha: 0.14)),
+          style: IconButton.styleFrom(fixedSize: const Size(56, 56), backgroundColor: RwColors.surfaceHigh),
           onPressed: onTap,
           icon: Icon(icon, size: 22),
         );
@@ -37,13 +36,6 @@ class MomentActions extends StatelessWidget {
       Row(children: [
         Expanded(
           child: FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: arcInk,
-              minimumSize: const Size.fromHeight(56),
-              shape: const StadiumBorder(),
-              textStyle: const TextStyle(fontFamily: RwFonts.body, fontSize: 16, fontWeight: FontWeight.w700),
-            ),
             onPressed: () async {
               HapticFeedback.lightImpact();
               if (!alarm) return openRecorder(context);
@@ -74,7 +66,6 @@ class MomentActions extends StatelessWidget {
       ]),
       if (!isBest)
         TextButton(
-          style: TextButton.styleFrom(foregroundColor: Colors.white, minimumSize: const Size(48, 48)),
           onPressed: () => onSelect(null),
           child: Text(tr('Terug naar het beste moment')),
         ),

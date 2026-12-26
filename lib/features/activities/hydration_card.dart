@@ -43,9 +43,9 @@ class _HydrationCardState extends State<HydrationCard> {
         builder: (ctx, set) => AlertDialog(
           title: Text(tr('Je gewicht')),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text('${v.round()} kg', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
+            Text('${v.round()} kg', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w600)),
             Slider(value: v, min: 40, max: 140, divisions: 100, onChanged: (x) => set(() => v = x)),
-            Text(tr('Alleen voor deze schatting; blijft op je telefoon.'), style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+            Text(tr('Alleen voor deze schatting; blijft op je telefoon.'), style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ]),
           actions: [
             TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Annuleren'))),
@@ -85,7 +85,7 @@ class _HydrationCardState extends State<HydrationCard> {
             Expanded(
               child: Text(
                 trf('Schatting uit weer, tempo en gewicht ({kg} kg). Wegen voor en na de run is het nauwkeurigst.', {'kg': (_weight ?? 75).round()}),
-                style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.35),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.35),
               ),
             ),
             TextButton(onPressed: _editWeight, child: Text(tr('Gewicht'))),

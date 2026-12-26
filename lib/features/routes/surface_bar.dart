@@ -49,7 +49,7 @@ class SurfaceBar extends StatelessWidget {
           Row(mainAxisSize: MainAxisSize.min, children: [
             Container(width: 8, height: 8, decoration: BoxDecoration(color: colors[t], shape: BoxShape.circle)),
             const SizedBox(width: 4),
-            Text('${tr(short[t]!)} ${(meters[t]! / total * 100).round()}%', style: TextStyle(color: RwColors.muted, fontSize: 12)),
+            Text('${tr(short[t]!)} ${(meters[t]! / total * 100).round()}%', style: TextStyle(color: RwColors.muted, fontSize: 13)),
           ]),
       ]),
     ]);

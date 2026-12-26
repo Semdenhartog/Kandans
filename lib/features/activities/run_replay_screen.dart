@@ -130,11 +130,11 @@ class _RunReplayScreenState extends State<RunReplayScreen> with SingleTickerProv
                       Expanded(
                         child: Text(Fmt.km(km, decimals: 2),
                             style: const TextStyle(
-                                fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w800)),
+                                fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1)),
                       ),
                       Text(Fmt.duration(secs.round()),
                           style: const TextStyle(
-                              fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w800)),
+                              fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1)),
                       const SizedBox(width: 4),
                       IconButton.filled(
                         tooltip: _c.isAnimating ? 'Pauze' : 'Afspelen',

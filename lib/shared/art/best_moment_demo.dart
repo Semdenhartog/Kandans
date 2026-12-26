@@ -117,7 +117,7 @@ class _DemoPainter extends CustomPainter {
       final bh = maxBar * _scores[i] / 100 * eased * fade;
       final isBest = i == _best && found > 0;
       final color = isBest ? accent : Color.lerp(bar, good, _scores[i] / 100 * 0.8)!;
-      final rect = RRect.fromRectAndRadius(Rect.fromLTWH(cx - colW * 0.28, barBottom - bh, colW * 0.56, bh), const Radius.circular(6));
+      final rect = RRect.fromRectAndRadius(Rect.fromLTWH(cx - colW * 0.28, barBottom - bh, colW * 0.56, bh), const Radius.circular(RwRadius.s));
       if (isBest) {
         final glow = 0.5 + 0.5 * math.sin(t * 40);
         canvas.drawRRect(rect.inflate(4 + 2 * glow), Paint()..color = accent.withValues(alpha: 0.25 * found));
@@ -150,9 +150,9 @@ class _DemoPainter extends CustomPainter {
       final cx = left + colW * (_best + 0.5);
       final bh = maxBar * _scores[_best] / 100;
       final y = barBottom - bh - 14;
-      final label = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(cx, y), width: 86 * textScale, height: 22 * textScale), const Radius.circular(11));
+      final label = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(cx, y), width: 86 * textScale, height: 22 * textScale), const Radius.circular(RwRadius.s));
       canvas.drawRRect(label, Paint()..color = accent.withValues(alpha: found * fade));
-      _text(canvas, '16:00 · 93', Offset(cx, y), 12, Colors.black.withValues(alpha: found * fade), w: FontWeight.w800);
+      _text(canvas, '16:00 · 93', Offset(cx, y), 12, Colors.black.withValues(alpha: found * fade), w: FontWeight.w600);
     }
   }
 

@@ -190,7 +190,7 @@ class _RunCalendarScreenState extends ConsumerState<RunCalendarScreen> {
               ),
               Expanded(
                 child: Text('${_months[_month.month - 1]} ${_month.year}',
-                    textAlign: TextAlign.center, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800)),
+                    textAlign: TextAlign.center, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
               ),
               IconButton(
                 tooltip: 'Volgende maand',
@@ -206,7 +206,7 @@ class _RunCalendarScreenState extends ConsumerState<RunCalendarScreen> {
           const SizedBox(height: 16),
           Row(children: [
             for (final d in ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'])
-              Expanded(child: Text(d, textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 12))),
+              Expanded(child: Text(d, textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13))),
           ]),
           const SizedBox(height: 6),
           GridView.count(
@@ -241,13 +241,13 @@ class _RunCalendarScreenState extends ConsumerState<RunCalendarScreen> {
                           children: [
                             Text('$d',
                                 style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: runs == null ? FontWeight.w400 : FontWeight.w800,
+                                  fontSize: 13,
+                                  fontWeight: runs == null ? FontWeight.w400 : FontWeight.w600,
                                   color: runs == null ? RwColors.subtle : RwColors.accentDark,
                                 )),
                             if (runs != null)
                               Text((m / 1000).toStringAsFixed(m >= 10000 ? 0 : 1).replaceAll('.', ','),
-                                  style: TextStyle(fontSize: 11, color: RwColors.accentDark)),
+                                  style: TextStyle(fontSize: 13, color: RwColors.accentDark)),
                           ],
                         ),
                       ),
@@ -378,8 +378,8 @@ class _RecapCard extends StatelessWidget {
     final maxM = r.perMonthKm.fold<double>(1, (a, b) => a > b ? a : b);
     Widget stat(String v, String l) => Expanded(
           child: Column(children: [
-            Text(v, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w800)),
-            Text(l, style: TextStyle(color: RwColors.muted, fontSize: 11)),
+            Text(v, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w500, letterSpacing: -1.0)),
+            Text(l, style: TextStyle(color: RwColors.muted, fontSize: 13)),
           ]),
         );
     return Container(
@@ -396,9 +396,9 @@ class _RecapCard extends StatelessWidget {
             Text('${r.year}', style: TextStyle(color: RwColors.muted, fontWeight: FontWeight.w700)),
           ]),
           const SizedBox(height: 18),
-          Text('MIJN JAAR IN RUNS', style: TextStyle(color: RwColors.accent, fontWeight: FontWeight.w800, letterSpacing: 1)),
+          Text('MIJN JAAR IN RUNS', style: TextStyle(color: RwColors.accent, fontWeight: FontWeight.w600, letterSpacing: 0)),
           Text(r.km.round().toString(),
-              style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 84, fontWeight: FontWeight.w800, height: 1)),
+              style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 84, fontWeight: FontWeight.w500, height: 1, letterSpacing: -3.4)),
           Text('kilometer', style: TextStyle(color: RwColors.muted, fontSize: 16)),
           const SizedBox(height: 18),
           Row(children: [
@@ -427,7 +427,7 @@ class _RecapCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Text(_months[m].substring(0, 1).toUpperCase(), style: TextStyle(color: RwColors.subtle, fontSize: 10)),
+                          Text(_months[m].substring(0, 1).toUpperCase(), style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                         ],
                       ),
                     ),

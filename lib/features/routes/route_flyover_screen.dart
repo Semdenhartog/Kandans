@@ -226,7 +226,7 @@ class _RouteFlyoverScreenState extends State<RouteFlyoverScreen> with SingleTick
                     '${Fmt.km(done, decimals: 1)} / ${Fmt.km(r.distanceMeters, decimals: 1)}',
                     if (ele != null) '${ele.round()} m',
                   ].join(' · '),
-                  style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontFeatures: rwTnum),
+                  style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontFeatures: rwTnum),
                 ),
               ),
             ),
@@ -278,7 +278,7 @@ class _RouteFlyoverScreenState extends State<RouteFlyoverScreen> with SingleTick
                       _anim.duration = _duration;
                       if (going) _anim.forward();
                     },
-                    child: Text(_fast ? '2×' : '1×', style: const TextStyle(fontWeight: FontWeight.w800)),
+                    child: Text(_fast ? '2×' : '1×', style: const TextStyle(fontWeight: FontWeight.w600)),
                   ),
                 ]),
               ]),

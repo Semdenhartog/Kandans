@@ -203,7 +203,7 @@ class _LayoutEditorState extends State<_LayoutEditor> {
           const SizedBox(height: 18),
           Text(
             tr('Cadans heeft een loopsensor nodig (Profiel → Hartslagband en loopsensor). Hoogtemeters zijn het nauwkeurigst met een barometer in je telefoon.'),
-            style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.4),
+            style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
           ),
         ],
       ),

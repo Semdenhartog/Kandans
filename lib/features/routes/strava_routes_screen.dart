@@ -139,10 +139,10 @@ class _StravaRoutesScreenState extends ConsumerState<StravaRoutesScreen> {
                       ),
                     if (data.cyclingSkipped > 0)
                       Text('${data.cyclingSkipped} fietsroutes overgeslagen.',
-                          textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                          textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                     const SizedBox(height: 6),
                     Text('Routes via Strava. Ontkoppel je Strava, dan verdwijnen ze weer uit Kadans.',
-                        textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+                        textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                   ],
                 ],
               ),
@@ -244,7 +244,7 @@ class _RouteTile extends StatelessWidget {
                     if (route.elevationGainMeters != null) '${route.elevationGainMeters!.round()} m omhoog',
                     if (route.isPrivate) 'privé',
                   ].join(' · '),
-                  style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                  style: TextStyle(color: RwColors.subtle, fontSize: 13),
                 ),
               ]),
             ),
@@ -253,7 +253,7 @@ class _RouteTile extends StatelessWidget {
                 ? Row(mainAxisSize: MainAxisSize.min, children: [
                     Icon(Icons.check_circle, size: 18, color: RwColors.good),
                     SizedBox(width: 4),
-                    Text('In Kadans', style: TextStyle(color: RwColors.good, fontSize: 12)),
+                    Text('In Kadans', style: TextStyle(color: RwColors.good, fontSize: 13)),
                   ])
                 : Icon(picked ? Icons.check_circle : Icons.radio_button_unchecked, color: picked ? _stravaOrange : RwColors.subtle),
           ]),

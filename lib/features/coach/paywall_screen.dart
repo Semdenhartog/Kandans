@@ -93,9 +93,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
-      appBar: AppBar(backgroundColor: Colors.transparent, surfaceTintColor: Colors.transparent, foregroundColor: rwZandAvond.text),
+      appBar: AppBar(backgroundColor: Colors.transparent, surfaceTintColor: Colors.transparent, foregroundColor: RwColors.text),
       // Altijd donker en goud, ook als de app licht staat.
-      body: DefaultTextStyle.merge(style: TextStyle(color: rwZandAvond.text), child: Stack(children: [
+      body: DefaultTextStyle.merge(style: TextStyle(color: RwColors.text), child: Stack(children: [
         const Positioned.fill(child: _GoldBackdrop()),
         ListView(
         padding: EdgeInsets.fromLTRB(22, MediaQuery.paddingOf(context).top + kToolbarHeight, 22, 32),
@@ -104,18 +104,18 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           const SizedBox(height: 18),
           const Center(
             child: Text('L I D M A A T S C H A P',
-                style: TextStyle(color: _gold, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 2)),
+                style: TextStyle(color: _gold, fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 0)),
           ),
           const SizedBox(height: 8),
           const _GoldText(
             'Kadans Premium',
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.w800, fontFamily: RwFonts.display, height: 1.05),
+            style: TextStyle(fontSize: 32, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, height: 1.05, letterSpacing: -1.3),
           ),
           const SizedBox(height: 6),
           Text(
             'Je eigen AI-hardloopcoach',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: rwZandAvond.text),
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: RwColors.text),
           ),
           const SizedBox(height: 22),
           const PremiumExample(gold: _gold),
@@ -146,7 +146,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               child: _busy
                   ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: _ink))
                   : Text(tr('Abonnement beheren'),
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: _ink, letterSpacing: 0.3)),
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: _ink, letterSpacing: 0)),
             ),
           ] else ...[
             _GoldButton(
@@ -154,14 +154,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               child: _busy
                   ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: _ink))
                   : Text(tr('Kies je lidmaatschap'),
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: _ink, letterSpacing: 0.3)),
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: _ink, letterSpacing: 0)),
             ),
             const SizedBox(height: 10),
             Text(
               tr('Per maand, per jaar of één keer voor altijd. Abonnementen verlengen automatisch; '
                   'opzeggen kan altijd in Google Play.'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: rwZandAvond.subtle, fontSize: 12, height: 1.5),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.5),
             ),
             const SizedBox(height: 14),
             const _Promise(),
@@ -336,7 +336,7 @@ class _Promise extends StatelessWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(icon, size: 16, color: _gold),
               const SizedBox(width: 10),
-              Expanded(child: Text(text, style: TextStyle(color: rwZandAvond.muted, fontSize: 12.5, height: 1.45))),
+              Expanded(child: Text(text, style: TextStyle(color: RwColors.muted, fontSize: 13, height: 1.45))),
             ]),
           ),
       ]);
@@ -351,10 +351,10 @@ class _DarkNote extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: rwZandAvond.surface,
+          color: RwColors.surface,
           borderRadius: BorderRadius.circular(RwRadius.m),
           border: Border.all(color: _gold.withValues(alpha: 0.45)),
         ),
-        child: Text(text, style: TextStyle(color: rwZandAvond.muted, height: 1.5)),
+        child: Text(text, style: TextStyle(color: RwColors.muted, height: 1.5)),
       );
 }

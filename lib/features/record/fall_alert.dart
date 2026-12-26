@@ -96,7 +96,7 @@ class _FallDialogState extends State<_FallDialog> {
                   Text(
                     alarm ? tr('Waarschuwing gegeven') : tr('Gaat het?'),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white, fontFamily: RwFonts.display, fontSize: 34, fontWeight: FontWeight.w800),
+                    style: const TextStyle(color: Colors.white, fontFamily: RwFonts.display, fontSize: 34, fontWeight: FontWeight.w500, letterSpacing: -1.4),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -111,7 +111,7 @@ class _FallDialogState extends State<_FallDialog> {
                     style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(64), backgroundColor: RwColors.good, foregroundColor: Colors.black),
                     onPressed: _svc.fallOk,
                     icon: const Icon(Icons.check_circle_outline),
-                    label: Text(tr('Het gaat goed'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                    label: Text(tr('Het gaat goed'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
                   ),
                   const SizedBox(height: 12),
                   if (_contact != null)

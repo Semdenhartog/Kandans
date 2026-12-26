@@ -5,16 +5,15 @@ import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 
 import '../core/theme.dart';
-import 'art/landscape.dart';
-import 'art/wolkje.dart';
+import 'film.dart';
 import 'rolling_text.dart';
 import '../core/i18n.dart';
 import 'package:runwise/core/motion.dart';
 
-/// Kaart met optionele titel, in Kadans-stijl: fijne lichtrand bovenaan (als glas), zachte diepte,
-/// en als je erop kunt tikken veert hij een fractie in.
-class RwCard extends StatefulWidget {
-  const RwCard({super.key, this.title, required this.child, this.padding, this.onTap, this.trailing});
+/// Blok op een scherm: kop, inhoud en een dunne lijn eronder. Geen kader en geen vlak: de ruimte houdt blokken uit elkaar.
+/// Met [filled] een donker vlak, voor blokken die op een kaart of foto liggen of naast elkaar schuiven.
+class RwCard extends StatelessWidget {
+  const RwCard({super.key, this.title, required this.child, this.padding, this.onTap, this.trailing, this.filled = false});
 
   final String? title;
 
@@ -23,66 +22,40 @@ class RwCard extends StatefulWidget {
   final Widget child;
   final EdgeInsetsGeometry? padding;
   final VoidCallback? onTap;
-
-  @override
-  State<RwCard> createState() => _RwCardState();
-}
-
-class _RwCardState extends State<RwCard> {
-  bool _down = false;
+  final bool filled;
 
   @override
   Widget build(BuildContext context) {
-    final w = widget;
+    final asked = (padding ?? const EdgeInsets.all(18)).resolve(Directionality.of(context));
+    final inset = filled ? asked : EdgeInsets.only(top: asked.top, bottom: asked.bottom);
     final content = Padding(
-      padding: w.padding ?? EdgeInsets.all(18),
+      padding: inset,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (w.title != null) ...[
-            Row(
-              children: [
-                Expanded(child: Text(calmCase(w.title!), style: RwText.overline)),
-                if (w.trailing != null) w.trailing!,
-              ],
-            ),
-            SizedBox(height: w.trailing == null ? 12 : 2),
+          if (title != null) ...[
+            Row(children: [
+              Expanded(child: Text(calmCase(title!), style: RwText.overline)),
+              ?trailing,
+            ]),
+            SizedBox(height: trailing == null ? 12 : 2),
           ],
-          w.child,
+          child,
         ],
       ),
     );
-    return AnimatedScale(
-      scale: _down ? 0.985 : 1,
-      duration: Duration(milliseconds: 140),
-      curve: Curves.easeOut,
-      child: DecoratedBox(
-        // Effen vlak zonder rand: het verschil met de achtergrond is genoeg.
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(RwRadius.m)),
-        child: Padding(
-          padding: EdgeInsets.zero,
-          child: Material(
-            color: RwColors.surface,
-            borderRadius: BorderRadius.circular(RwRadius.m),
-            clipBehavior: Clip.antiAlias,
-            child: Ink(
-              decoration: const BoxDecoration(),
-              child: w.onTap == null
-                  ? content
-                  : InkWell(
-                      onTap: w.onTap,
-                      onHighlightChanged: (v) => setState(() => _down = v),
-                      child: content,
-                    ),
-            ),
-          ),
-        ),
-      ),
+    return Material(
+      color: filled ? RwColors.surface : Colors.transparent,
+      shape: filled
+          ? const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(RwRadius.s)))
+          : Border(bottom: BorderSide(color: RwColors.border)),
+      clipBehavior: filled ? Clip.antiAlias : Clip.none,
+      child: onTap == null ? content : InkWell(onTap: onTap, child: content),
     );
   }
 }
 
-/// Klein blokje met label en waarde (bijv. temperatuur).
+/// Getal met eronder wat het is. Zonder kader.
 class StatTile extends StatelessWidget {
   const StatTile({super.key, required this.label, required this.value});
 
@@ -90,35 +63,18 @@ class StatTile extends StatelessWidget {
   final String value;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: RwColors.surfaceHigh,
-        borderRadius: BorderRadius.circular(RwRadius.m),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(label, maxLines: 1, style: TextStyle(fontSize: 12, color: RwColors.subtle)),
-          ),
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          // Altijd op één regel: lange waarden worden iets kleiner in plaats van af te breken.
+          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: OdometerIn(value, style: RwText.big(26).copyWith(fontFeatures: rwTnum))),
           const SizedBox(height: 4),
-          // Altijd op één regel: lange waarden (bijv. "0,0 km") worden iets kleiner in plaats van af te breken.
-          Container(
-            height: MediaQuery.textScalerOf(context).scale(24),
-            alignment: Alignment.centerLeft,
-            child: FittedBox(fit: BoxFit.scaleDown, child: OdometerIn(value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 19, fontWeight: FontWeight.w700))),
-          ),
-        ],
-      ),
-    );
-  }
+          Text(label, style: RwText.label),
+        ]),
+      );
 }
 
-/// Lege-staat met uitleg en optionele knop.
+/// Leeg scherm: een foto, wat hier komt, en één knop om te beginnen.
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
@@ -127,6 +83,7 @@ class EmptyState extends StatelessWidget {
     required this.message,
     this.actionLabel,
     this.onAction,
+    this.film = Film.goud,
   });
 
   final IconData icon;
@@ -134,101 +91,45 @@ class EmptyState extends StatelessWidget {
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final Film film;
 
   @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            EmptyArt(icon: icon),
-            const SizedBox(height: 18),
-            Text(title,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w800)),
-            const SizedBox(height: 8),
-            Text(message,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: RwColors.muted, height: 1.5)),
-            if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: 20),
-              SizedBox(
-                width: 240,
-                child: FilledButton(onPressed: onAction, child: Text(actionLabel!)),
-              ),
-            ],
-          ],
+  Widget build(BuildContext context) => Center(
+        child: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            EmptyArt(icon: icon, film: film),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text(title, style: RwText.big(36)),
+                const SizedBox(height: 10),
+                Text(message, style: TextStyle(color: RwColors.muted, fontSize: 17, height: 1.45)),
+                if (actionLabel != null && onAction != null) ...[
+                  const SizedBox(height: 22),
+                  FilledButton(onPressed: onAction, child: Text(actionLabel!)),
+                ],
+              ]),
+            ),
+          ]),
         ),
-      ),
-    );
-  }
+      );
 }
 
-/// Illustratie voor lege schermen: een Hollands landschap dat met het seizoen meekleurt,
-/// met het icoon van het scherm erboven. Komt zacht binnen.
+/// Beeld bij een leeg scherm: een foto die onderaan in het zwart verdwijnt.
 class EmptyArt extends StatelessWidget {
-  const EmptyArt({super.key, required this.icon, this.size = 168});
+  const EmptyArt({super.key, required this.icon, this.size = 240, this.film = Film.goud});
   final IconData icon;
   final double size;
+  final Film film;
 
   @override
-  Widget build(BuildContext context) {
-    final w = size * 1.5;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 900),
-      curve: Curves.easeOutCubic,
-      builder: (_, t, child) => Opacity(
-        opacity: t,
-        child: Transform.translate(offset: Offset(0, 12 * (1 - t)), child: child),
-      ),
-      child: SizedBox(
-        width: w,
-        height: size,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(RwRadius.l),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [RwColors.accent.withValues(alpha: 0.14), RwColors.surface.withValues(alpha: 0)],
-              ),
-            ),
-            child: Stack(children: [
-              const Positioned.fill(child: KadansLandscape()),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: size * 0.16,
-                child: Center(
-                  child: Stack(clipBehavior: Clip.none, children: [
-                    Wolkje(size: size * 0.5, opensCoach: true),
-                    Positioned(
-                      right: -size * 0.06,
-                      bottom: -size * 0.02,
-                      child: Container(
-                        width: size * 0.2,
-                        height: size * 0.2,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: RwColors.surfaceHigh,
-                          border: Border.all(color: RwColors.accent.withValues(alpha: 0.6), width: 1.2),
-                        ),
-                        child: Icon(icon, size: size * 0.1, color: RwColors.accent),
-                      ),
-                    ),
-                  ]),
-                ),
-              ),
-            ]),
-          ),
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: SizedBox(
+          height: size,
+          width: double.infinity,
+          child: Stack(fit: StackFit.expand, children: [FilmPhoto(film, focus: 0.45), const FilmScrim(from: 0.5)]),
         ),
-      ),
-    );
-  }
+      );
 }
 
 /// Foutmelding met "Opnieuw proberen".
@@ -242,7 +143,8 @@ class ErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     return EmptyState(
       icon: Icons.cloud_off_outlined,
-      title: tr('Er ging iets mis'),
+      film: Film.mist,
+      title: tr('Dat lukte niet.'),
       message: message,
       actionLabel: tr('Opnieuw proberen'),
       onAction: onRetry,
@@ -271,7 +173,7 @@ class _LoadingViewState extends State<LoadingView> with SingleTickerProviderStat
   }
 
   /// Grijze balk met een glanzende streep die eroverheen schuift.
-  Widget _bar(double w, double h, {double radius = 8}) => AnimatedBuilder(
+  Widget _bar(double w, double h, {double radius = RwRadius.s}) => AnimatedBuilder(
         animation: _c,
         builder: (_, _) {
           final t = _c.value * 3 - 1; // -1..2
@@ -304,16 +206,11 @@ class _LoadingViewState extends State<LoadingView> with SingleTickerProviderStat
             children: [
               for (var i = 0; i < widget.cards; i++)
                 Container(
-                  margin: EdgeInsets.only(bottom: 12),
-                  padding: EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: RwColors.surface,
-                    borderRadius: BorderRadius.circular(RwRadius.m),
-                    border: Border.all(color: RwColors.border),
-                  ),
+                  padding: EdgeInsets.symmetric(vertical: 16),
+                  decoration: BoxDecoration(border: Border(bottom: BorderSide(color: RwColors.border))),
                   child: Row(
                     children: [
-                      _bar(56, 56, radius: 14),
+                      _bar(56, 56),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
@@ -338,18 +235,17 @@ class _LoadingViewState extends State<LoadingView> with SingleTickerProviderStat
   }
 }
 
-/// Zwevende melding als pil, met een icoon en een tikje.
+/// Melding onderin: wit vlak, zwarte tekst, met een tikje. Een fout heeft een ander icoon.
 void showMessage(BuildContext context, String message, {bool error = false}) {
   error ? HapticFeedback.mediumImpact() : HapticFeedback.lightImpact();
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
       content: Row(children: [
-        Icon(error ? Icons.error_outline : Icons.check_circle_outline, color: error ? RwColors.danger : RwColors.good, size: 20),
+        Icon(error ? Icons.error_outline : Icons.check, color: RwColors.accentDark, size: 22),
         const SizedBox(width: 10),
         Expanded(child: Text(message)),
       ]),
-      backgroundColor: error ? Color(0xFF3A1820) : null,
     ));
 }
 
@@ -363,7 +259,6 @@ Future<bool> confirmDialog(
   final result = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
-      backgroundColor: RwColors.surface,
       title: Text(title),
       content: Text(message),
       actions: [
@@ -427,7 +322,7 @@ class _StaggerInState extends State<StaggerIn> with SingleTickerProviderStateMix
 
 /// Vlak met een lichtglans die eroverheen trekt: tijdelijke plek voor iets dat nog laadt.
 class ShimmerBox extends StatefulWidget {
-  const ShimmerBox({super.key, this.radius = 14, this.width, this.height});
+  const ShimmerBox({super.key, this.radius = RwRadius.s, this.width, this.height});
   final double radius;
   final double? width, height;
 
@@ -505,7 +400,7 @@ class _OdometerInState extends State<OdometerIn> {
   Widget build(BuildContext context) => RollingText(_shown, style: widget.style, duration: Duration(milliseconds: 650));
 }
 
-/// Hoofdknop (zwevend) in oranje verloop met gloed. Klapt in tot alleen het icoon
+/// Zwevende hoofdknop. Klapt in tot alleen het icoon
 /// zodra je naar beneden scrolt, zodat hij geen inhoud bedekt; komt terug bij omhoog scrollen.
 class RwFab extends StatelessWidget {
   const RwFab({super.key, required this.label, required this.icon, required this.onPressed, required this.extended, this.heroTag, this.onLongPress});
@@ -520,17 +415,7 @@ class RwFab extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
         valueListenable: extended,
         builder: (context, ext, _) => DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(RwRadius.m),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [RwColors.accent, RwColors.accent],
-            ),
-            boxShadow: [
-              BoxShadow(color: Colors.black.withValues(alpha: 0.07), blurRadius: 22, spreadRadius: -8, offset: Offset(0, 8)),
-            ],
-          ),
+          decoration: BoxDecoration(color: RwColors.button, borderRadius: BorderRadius.circular(RwRadius.s)),
           child: Material(
             color: Colors.transparent,
             child: InkWell(
@@ -587,28 +472,14 @@ class FabScrollWatcher extends StatelessWidget {
       );
 }
 
-/// Icoon in een getint tegeltje (zoals in de instellingen van een iPhone): rustiger en chiquer in lijsten.
+/// Icoon vooraan in een rij: wit, zonder vlakje erachter.
 class TileIcon extends StatelessWidget {
-  const TileIcon(this.icon, {super.key, Color? color}) : _color = color;
+  const TileIcon(this.icon, {super.key, this.color});
   final IconData icon;
-  final Color? _color;
-  Color get color => _color ?? RwColors.muted;
+  final Color? color;
 
   @override
-  Widget build(BuildContext context) => Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(RwRadius.s),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [color.withValues(alpha: 0.26), color.withValues(alpha: 0.10)],
-          ),
-          border: Border.all(color: color.withValues(alpha: 0.22)),
-        ),
-        child: Icon(icon, size: 19, color: _color == null ? RwColors.text : color),
-      );
+  Widget build(BuildContext context) => SizedBox(width: 28, height: 36, child: Center(child: Icon(icon, size: 24, color: color ?? RwColors.text)));
 }
 
 /// Zwevend pilletje "Naar boven" bovenin lange lijsten, zodra je ver naar beneden bent.
@@ -664,11 +535,10 @@ class _BackToTopState extends State<BackToTop> {
                 opacity: _show ? 1 : 0,
                 duration: Duration(milliseconds: 200),
                 child: Material(
-                  color: RwColors.surface.withValues(alpha: 0.95),
-                  shape: StadiumBorder(side: BorderSide(color: RwColors.border)),
-                  elevation: 6,
+                  color: RwColors.surfaceHigh,
+                  shape: RoundedRectangleBorder(borderRadius: const BorderRadius.all(Radius.circular(RwRadius.s)), side: BorderSide(color: RwColors.border)),
                   child: InkWell(
-                    customBorder: StadiumBorder(),
+                    customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(RwRadius.s))),
                     onTap: () {
                       HapticFeedback.selectionClick();
                       widget.controller.animateTo(0, duration: Duration(milliseconds: 600), curve: Curves.easeOutCubic);
@@ -721,7 +591,7 @@ class SectionLabel extends StatelessWidget {
       );
 }
 
-/// Hoofdknop: één volle vorm met tekst en icoon. Overdag inkt, 's avonds goud.
+/// Hoofdknop: wit vlak, zwarte tekst.
 class KadansButton extends StatefulWidget {
   const KadansButton({super.key, required this.label, required this.onPressed, this.icon = Icons.arrow_forward});
   final String label;
@@ -737,9 +607,7 @@ class _KadansButtonState extends State<KadansButton> {
 
   @override
   Widget build(BuildContext context) {
-    final dark = RwColors.isDark;
-    final block = dark ? RwColors.accent : RwColors.text;
-    final onBlock = dark ? RwColors.accentDark : Colors.white;
+    final block = RwColors.button, onBlock = RwColors.accentDark;
     final enabled = widget.onPressed != null;
     return Semantics(
       button: true,
@@ -764,11 +632,11 @@ class _KadansButtonState extends State<KadansButton> {
               child: Container(
                 constraints: BoxConstraints(minHeight: 56),
                 padding: EdgeInsets.symmetric(horizontal: 22, vertical: 10),
-                decoration: BoxDecoration(color: block, borderRadius: BorderRadius.circular(28)),
+                decoration: BoxDecoration(color: block, borderRadius: BorderRadius.circular(RwRadius.s)),
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Flexible(
                     child: Text(widget.label,
-                        textAlign: TextAlign.center, style: TextStyle(fontFamily: RwFonts.body, fontSize: 16, fontWeight: FontWeight.w700, color: onBlock)),
+                        textAlign: TextAlign.center, style: TextStyle(fontFamily: RwFonts.body, fontSize: 17, fontWeight: FontWeight.w700, color: onBlock)),
                   ),
                   SizedBox(width: 10),
                   Icon(widget.icon, color: onBlock, size: 20),

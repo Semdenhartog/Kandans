@@ -26,7 +26,7 @@ class AuthScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(children: [
-        Positioned.fill(child: RwAura(beeld: 'mist_heuvels')),
+        Positioned.fill(child: RwAura()),
         const Positioned.fill(child: Opacity(opacity: 0.35, child: DrawnRoute(top: true))),
         SafeArea(
         child: Center(
@@ -53,9 +53,9 @@ class AuthScaffold extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 32,
                       fontFamily: RwFonts.display, fontFeatures: rwTnum,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w500,
                       height: 1.1,
-                      letterSpacing: -0.5,
+                      letterSpacing: -1.3,
                     ),
                   ),
                   SizedBox(height: 10),

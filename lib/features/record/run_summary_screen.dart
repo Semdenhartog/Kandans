@@ -102,7 +102,7 @@ class RunSummaryScreen extends StatelessWidget {
           ListView(
           padding: EdgeInsets.fromLTRB(20, 4, 20, 32),
           children: [
-            Text(greeting, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w800)),
+            Text(greeting, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1)),
             Text('${Fmt.dateLong(a.startedAt)} · ${Fmt.time(a.startedAt)}', style: TextStyle(color: RwColors.subtle)),
             SizedBox(height: 16),
             // Kilometers tellen op tot je afstand.
@@ -115,10 +115,9 @@ class RunSummaryScreen extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: RwFonts.display, fontFeatures: rwTnum,
                   fontSize: 72,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w500,
                   color: RwColors.accent,
-                  height: 1,
-                ),
+                  height: 1, letterSpacing: -2.9),
               ),
             ),
             Text(tr('kilometer'), style: TextStyle(color: RwColors.muted, fontSize: 16)),
@@ -546,8 +545,8 @@ class _RecordPlaque extends StatelessWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(records.length == 1 ? 'NIEUW RECORD' : '${records.length} NIEUWE RECORDS',
-                      style: TextStyle(color: _gold, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.8)),
-                  Text(tr('Persoonlijk beste'), style: TextStyle(fontFamily: RwFonts.display, fontSize: 18, fontWeight: FontWeight.w800, color: rwZandAvond.text)),
+                      style: TextStyle(color: _gold, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0)),
+                  Text(tr('Persoonlijk beste'), style: TextStyle(fontFamily: RwFonts.display, fontSize: 18, fontWeight: FontWeight.w500, color: RwColors.text, letterSpacing: -0.7)),
                 ]),
               ),
             ]),
@@ -558,9 +557,9 @@ class _RecordPlaque extends StatelessWidget {
                 padding: EdgeInsets.symmetric(vertical: 8),
                 child: Row(children: [
                   // Altijd donker-goud: tekst expliciet licht (anders onleesbaar als de app licht staat).
-                  Expanded(child: Text(r.label, style: TextStyle(fontWeight: FontWeight.w600, color: rwZandAvond.text))),
+                  Expanded(child: Text(r.label, style: TextStyle(fontWeight: FontWeight.w600, color: RwColors.text))),
                   Text(Fmt.duration(r.seconds),
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFFF2D892))),
+                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 18, fontWeight: FontWeight.w500, color: Color(0xFFF2D892), letterSpacing: -0.7)),
                 ]),
               ),
             ],
@@ -673,7 +672,7 @@ class _LapsCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: RwFonts.display,
                       fontFeatures: rwTnum,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w500,
                       fontSize: 17,
                       color: l.seconds == fastest ? RwColors.accent : RwColors.text,
                     )),

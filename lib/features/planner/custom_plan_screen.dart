@@ -222,7 +222,7 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
           backgroundColor: _bg,
           foregroundColor: _text,
           elevation: 0,
-          title: Text(tr('Schema op maat'), style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, color: _text)),
+          title: Text(tr('Schema op maat'), style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, color: _text)),
           actions: [
             if (plan != null)
               IconButton(
@@ -296,9 +296,9 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
   Widget _page(String nr, String title, String sub, List<Widget> children) => ListView(
         padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
         children: [
-          Text('$nr  ${tr('VAN')} 06', style: const TextStyle(fontFamily: RwFonts.body, fontSize: 12, letterSpacing: 0, color: _subtle)),
+          Text('$nr  ${tr('VAN')} 06', style: const TextStyle(fontFamily: RwFonts.body, fontSize: 13, letterSpacing: 0, color: _subtle)),
           const SizedBox(height: 10),
-          Text(title, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 30, height: 1.05, color: _gold)),
+          Text(title, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 30, height: 1.05, color: _gold, letterSpacing: -1.2)),
           const SizedBox(height: 8),
           Text(sub, style: const TextStyle(fontSize: 15, height: 1.45, color: _muted)),
           const SizedBox(height: 22),
@@ -308,7 +308,7 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
 
   Widget _label(String t) => Padding(
         padding: const EdgeInsets.only(top: 18, bottom: 10),
-        child: Text(t.toUpperCase(), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 0, color: _subtle)),
+        child: Text(t.toUpperCase(), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 0, color: _subtle)),
       );
 
   Widget _choice({required bool selected, required String title, String? subtitle, IconData? icon, required VoidCallback onTap}) => Padding(
@@ -371,7 +371,7 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(child: Text(label, style: const TextStyle(color: _text, fontWeight: FontWeight.w600))),
-          Text(shown(value), style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 20, color: _gold, fontFeatures: rwTnum)),
+          Text(shown(value), style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, color: _gold, fontFeatures: rwTnum, letterSpacing: -0.8)),
         ]),
         Slider(
           value: value.clamp(min, max),
@@ -457,7 +457,7 @@ class _CustomPlanScreenState extends ConsumerState<CustomPlanScreen> {
           child: TextField(
             controller: c,
             keyboardType: TextInputType.datetime,
-            style: const TextStyle(color: _text, fontFamily: RwFonts.display, fontWeight: FontWeight.w700, fontSize: 20, fontFeatures: rwTnum),
+            style: const TextStyle(color: _text, fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, fontFeatures: rwTnum, letterSpacing: -0.8),
             decoration: InputDecoration(
               labelText: label,
               hintText: hint,
@@ -609,9 +609,9 @@ class _PlanResult extends StatelessWidget {
                   SizedBox(
                     width: 26,
                     child: Text((i + 1).toString().padLeft(2, '0'),
-                        style: const TextStyle(fontFamily: RwFonts.body, color: _gold, fontSize: 12, height: 1.6)),
+                        style: const TextStyle(fontFamily: RwFonts.body, color: _gold, fontSize: 13, height: 1.6)),
                   ),
-                  Expanded(child: Text(tr(line), style: const TextStyle(color: _text, height: 1.45, fontSize: 14))),
+                  Expanded(child: Text(tr(line), style: const TextStyle(color: _text, height: 1.45, fontSize: 15))),
                 ]),
               ),
           ]),
@@ -619,7 +619,7 @@ class _PlanResult extends StatelessWidget {
         const SizedBox(height: 18),
         Text(
           tr('Pijn die erger wordt of blijft? Stop, rust en vraag een fysiotherapeut of je huisarts. Het schema is een richtlijn, je lichaam beslist.'),
-          style: const TextStyle(color: _subtle, fontSize: 12, height: 1.45),
+          style: const TextStyle(color: _subtle, fontSize: 13, height: 1.45),
         ),
       ],
     );
@@ -652,19 +652,19 @@ class _Hero extends StatelessWidget {
         Row(children: [
           Container(width: 10, height: 10, color: _gold),
           const SizedBox(width: 10),
-          Text(tr('SCHEMA OP MAAT'), style: const TextStyle(fontFamily: RwFonts.body, fontSize: 11, letterSpacing: 0, color: _subtle)),
+          Text(tr('SCHEMA OP MAAT'), style: const TextStyle(fontFamily: RwFonts.body, fontSize: 13, letterSpacing: 0, color: _subtle)),
         ]),
         const SizedBox(height: 14),
-        Text(title, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 34, height: 1.0, color: _gold)),
+        Text(title, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 34, height: 1.0, color: _gold, letterSpacing: -1.4)),
         const SizedBox(height: 6),
-        Text('${_date(plan.start)} – ${_date(end)} · ${tr(w.ambition.label)}', style: const TextStyle(color: _muted, fontSize: 14)),
+        Text('${_date(plan.start)} – ${_date(end)} · ${tr(w.ambition.label)}', style: const TextStyle(color: _muted, fontSize: 15)),
         if (plan.goalCheck != null && w.goalTimeSeconds != null) ...[
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(RwRadius.s), border: Border.all(color: _goldDeep)),
             child: Text(trf('Doel {tijd} · {oordeel}', {'tijd': fmtTime(w.goalTimeSeconds!), 'oordeel': tr(plan.goalCheck!)}),
-                style: const TextStyle(color: _gold, fontSize: 12, fontWeight: FontWeight.w600)),
+                style: const TextStyle(color: _gold, fontSize: 13, fontWeight: FontWeight.w600)),
           ),
         ],
         const SizedBox(height: 18),
@@ -676,9 +676,9 @@ class _Hero extends StatelessWidget {
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
-                  child: Text(s.$1, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 24, color: _text, fontFeatures: rwTnum)),
+                  child: Text(s.$1, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 24, color: _text, fontFeatures: rwTnum, letterSpacing: -1.0)),
                 ),
-                Text(s.$2, maxLines: 2, style: const TextStyle(fontSize: 11, color: _subtle, height: 1.2)),
+                Text(s.$2, maxLines: 2, style: const TextStyle(fontSize: 13, color: _subtle, height: 1.2)),
               ]),
             ),
           ],
@@ -686,7 +686,7 @@ class _Hero extends StatelessWidget {
         if (plan.paceIsEstimate) ...[
           const SizedBox(height: 12),
           Text(tr('Tempo\'s zijn een schatting: je hebt nog weinig runs. Loop op gevoel (zwaarte).'),
-              style: const TextStyle(color: _subtle, fontSize: 12)),
+              style: const TextStyle(color: _subtle, fontSize: 13)),
         ],
       ]),
     );
@@ -722,7 +722,7 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: 28, bottom: 12),
-        child: Text('$nr  ${tr(title)}', style: const TextStyle(fontFamily: RwFonts.body, fontSize: 12, letterSpacing: 0, color: _subtle)),
+        child: Text('$nr  ${tr(title)}', style: const TextStyle(fontFamily: RwFonts.body, fontSize: 13, letterSpacing: 0, color: _subtle)),
       );
 }
 
@@ -767,7 +767,7 @@ class _PhaseBar extends StatelessWidget {
           Row(mainAxisSize: MainAxisSize.min, children: [
             Container(width: 8, height: 8, color: phaseColor(p)),
             const SizedBox(width: 6),
-            Text(tr(p.label), style: const TextStyle(color: _muted, fontSize: 12)),
+            Text(tr(p.label), style: const TextStyle(color: _muted, fontSize: 13)),
           ]),
       ]),
     ]);
@@ -803,11 +803,11 @@ class _VolumeBars extends StatelessWidget {
       ),
       const SizedBox(height: 8),
       Row(children: [
-        Text(tr('week 1'), style: const TextStyle(color: _subtle, fontSize: 11)),
+        Text(tr('week 1'), style: const TextStyle(color: _subtle, fontSize: 13)),
         const Spacer(),
-        Text(trf('piek {km} km', {'km': plan.peakKm.toStringAsFixed(0)}), style: const TextStyle(color: _gold, fontSize: 11, fontWeight: FontWeight.w600)),
+        Text(trf('piek {km} km', {'km': plan.peakKm.toStringAsFixed(0)}), style: const TextStyle(color: _gold, fontSize: 13, fontWeight: FontWeight.w600)),
         const Spacer(),
-        Text(trf('week {n}', {'n': '${plan.weeks.length}'}), style: const TextStyle(color: _subtle, fontSize: 11)),
+        Text(trf('week {n}', {'n': '${plan.weeks.length}'}), style: const TextStyle(color: _subtle, fontSize: 13)),
       ]),
     ]);
   }
@@ -827,14 +827,14 @@ class _PaceTable extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(tr(z.name), style: const TextStyle(color: _text, fontWeight: FontWeight.w700)),
-                Text(tr(z.text), style: const TextStyle(color: _muted, fontSize: 12, height: 1.35)),
+                Text(tr(z.text), style: const TextStyle(color: _muted, fontSize: 13, height: 1.35)),
               ]),
             ),
             const SizedBox(width: 8),
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Text('${fmtPace(z.from)}–${fmtPace(z.to)}',
-                  style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 17, color: _gold, fontFeatures: rwTnum)),
-              Text(trf('/km · zwaarte {r}', {'r': z.rpe}), style: const TextStyle(color: _subtle, fontSize: 11)),
+                  style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 17, color: _gold, fontFeatures: rwTnum)),
+              Text(trf('/km · zwaarte {r}', {'r': z.rpe}), style: const TextStyle(color: _subtle, fontSize: 13)),
             ]),
           ]),
         ],
@@ -869,7 +869,7 @@ class _WeekCard extends StatelessWidget {
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
           title: Row(children: [
             Text(week.number.toString().padLeft(2, '0'),
-                style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 22, color: _gold, fontFeatures: rwTnum)),
+                style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 22, color: _gold, fontFeatures: rwTnum, letterSpacing: -0.9)),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -884,7 +884,7 @@ class _WeekCard extends StatelessWidget {
                   ),
                 ]),
                 Text('${_date(week.start)} · ${week.km.toStringAsFixed(0)} km · ${_hours(week.minutes)}',
-                    style: const TextStyle(color: _subtle, fontSize: 12)),
+                    style: const TextStyle(color: _subtle, fontSize: 13)),
               ]),
             ),
           ]),
@@ -937,8 +937,8 @@ class _RunRow extends StatelessWidget {
           SizedBox(
             width: 52,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(_dayShort[s.date.weekday - 1].toUpperCase(), style: const TextStyle(fontFamily: RwFonts.body, fontSize: 11, color: _subtle)),
-              Text('${s.date.day}', style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 18, color: _text)),
+              Text(_dayShort[s.date.weekday - 1].toUpperCase(), style: const TextStyle(fontFamily: RwFonts.body, fontSize: 13, color: _subtle)),
+              Text('${s.date.day}', style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 18, color: _text, letterSpacing: -0.7)),
             ]),
           ),
           Container(width: 3, height: 34, decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(2))),
@@ -946,16 +946,16 @@ class _RunRow extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Flexible(child: Text(s.title, style: const TextStyle(color: _text, fontWeight: FontWeight.w600, fontSize: 14))),
+                Flexible(child: Text(s.title, style: const TextStyle(color: _text, fontWeight: FontWeight.w600, fontSize: 15))),
                 if (item.key) ...[const SizedBox(width: 6), const Icon(Icons.star, size: 12, color: _gold)],
               ]),
-              Text(s.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: _muted, fontSize: 12, height: 1.35)),
+              Text(s.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: _muted, fontSize: 13, height: 1.35)),
             ]),
           ),
           const SizedBox(width: 8),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('${item.minutes}′', style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w700, color: _text, fontFeatures: rwTnum)),
-            Text('${item.rpe}/10', style: TextStyle(color: c, fontSize: 11, fontWeight: FontWeight.w600)),
+            Text('${item.minutes}′', style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, color: _text, fontFeatures: rwTnum)),
+            Text('${item.rpe}/10', style: TextStyle(color: c, fontSize: 13, fontWeight: FontWeight.w600)),
           ]),
         ]),
       ),
@@ -968,15 +968,15 @@ class _RunRow extends StatelessWidget {
       context: context,
       backgroundColor: _surface,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(RwRadius.s))),
       builder: (_) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(22, 18, 22, 22),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('${_dayLong[s.date.weekday - 1]} ${s.date.day} ${_months[s.date.month - 1]}'.toUpperCase(),
-                style: const TextStyle(fontFamily: RwFonts.body, fontSize: 11, letterSpacing: 0, color: _subtle)),
+                style: const TextStyle(fontFamily: RwFonts.body, fontSize: 13, letterSpacing: 0, color: _subtle)),
             const SizedBox(height: 8),
-            Text(s.title, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 24, color: _gold)),
+            Text(s.title, style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 24, color: _gold, letterSpacing: -1.0)),
             const SizedBox(height: 6),
             Text(trf('{min} min · zwaarte {r}/10{tempo}', {
               'min': '${item.minutes}',
@@ -1017,7 +1017,7 @@ class _ExtraRow extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SizedBox(
           width: 52,
-          child: Text(_dayShort[extra.date.weekday - 1].toUpperCase(), style: const TextStyle(fontFamily: RwFonts.body, fontSize: 11, color: _subtle)),
+          child: Text(_dayShort[extra.date.weekday - 1].toUpperCase(), style: const TextStyle(fontFamily: RwFonts.body, fontSize: 13, color: _subtle)),
         ),
         Icon(
           switch (extra.kind) {
@@ -1033,7 +1033,7 @@ class _ExtraRow extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(extra.title, style: TextStyle(color: isRest ? _subtle : _muted, fontWeight: FontWeight.w600, fontSize: 13)),
-            if (!isRest) Text(extra.description, style: const TextStyle(color: _subtle, fontSize: 12, height: 1.35)),
+            if (!isRest) Text(extra.description, style: const TextStyle(color: _subtle, fontSize: 13, height: 1.35)),
           ]),
         ),
       ]),

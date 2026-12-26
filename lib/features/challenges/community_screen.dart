@@ -300,7 +300,7 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
               Row(children: [
                 Expanded(
                   child: SelectableText(s.friendCode ?? '—',
-                      style: RwText.number.copyWith(letterSpacing: 4, color: challengeGold)),
+                      style: RwText.number.copyWith(letterSpacing: 0, color: challengeGold)),
                 ),
                 IconButton(
                   tooltip: 'Code delen',
@@ -316,7 +316,7 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
                 onPressed: s.friendCode == null ? null : () => _shareCode(s.friendCode!, s.nickname),
                 icon: const Icon(Icons.card_giftcard),
                 label: const Text('Vrienden uitnodigen'),
-                style: FilledButton.styleFrom(backgroundColor: challengeGold, foregroundColor: rwZandAvond.accentDark),
+                style: FilledButton.styleFrom(backgroundColor: challengeGold, foregroundColor: RwColors.accentDark),
               ),
               TextButton.icon(
                 onPressed: s.friendCode == null
@@ -365,7 +365,7 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
               onPressed: () => _shareCode(code, ref.read(communityStatusProvider).value?.nickname),
               icon: const Icon(Icons.card_giftcard),
               label: const Text('Vrienden uitnodigen'),
-              style: FilledButton.styleFrom(backgroundColor: challengeGold, foregroundColor: rwZandAvond.accentDark),
+              style: FilledButton.styleFrom(backgroundColor: challengeGold, foregroundColor: RwColors.accentDark),
             ),
           ],
         ]),
@@ -441,7 +441,7 @@ class _RankRow extends StatelessWidget {
                 ? CircleAvatar(
                     radius: 13,
                     backgroundColor: medal,
-                    child: Text('${row.rank}', style: TextStyle(color: RwColors.background, fontWeight: FontWeight.w800, fontSize: 13)),
+                    child: Text('${row.rank}', style: TextStyle(color: RwColors.background, fontWeight: FontWeight.w600, fontSize: 13)),
                   )
                 : Text('${row.rank}', textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontWeight: FontWeight.w700)),
           ),
@@ -450,7 +450,7 @@ class _RankRow extends StatelessWidget {
             child: Row(children: [
               Flexible(
                 child: Text(row.me ? '${row.nickname} (jij)' : row.nickname,
-                    overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: row.me ? FontWeight.w800 : FontWeight.w600)),
+                    overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: row.me ? FontWeight.w600 : FontWeight.w600)),
               ),
               if (row.friend) ...[
                 const SizedBox(width: 6),
@@ -459,7 +459,7 @@ class _RankRow extends StatelessWidget {
             ]),
           ),
           const SizedBox(width: 8),
-          Text(_value, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w700)),
+          Text(_value, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500)),
         ]),
       ),
     );

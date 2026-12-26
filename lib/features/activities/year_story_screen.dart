@@ -281,7 +281,7 @@ class _YearStoryScreenState extends ConsumerState<YearStoryScreen> with SingleTi
                   const SizedBox(width: 10),
                   Expanded(child: Text('Snelste ${bestEffortLabel(e.key)}', style: const TextStyle(color: Colors.white70, fontSize: 16))),
                   Text(Fmt.duration(e.value),
-                      style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: 22, color: Colors.white)),
+                      style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 22, color: Colors.white, letterSpacing: -0.9)),
                 ]),
               ),
           ]),
@@ -336,7 +336,7 @@ class _Big extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: Text(text,
             maxLines: 1,
-            style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: size, fontWeight: FontWeight.w800, color: color, height: 1.05)),
+            style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: size, fontWeight: FontWeight.w500, color: color, height: 1.05)),
       );
 }
 
@@ -384,7 +384,7 @@ class _WeatherLine extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(label, style: const TextStyle(color: Colors.white70, fontSize: 15)),
-              Text(value, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: 32, color: Colors.white)),
+              Text(value, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 32, color: Colors.white, letterSpacing: -1.3)),
             ]),
           ),
           Text(date, style: const TextStyle(color: Colors.white54)),

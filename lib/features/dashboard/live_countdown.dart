@@ -75,7 +75,7 @@ class _LiveCountdownState extends State<LiveCountdown> with SingleTickerProvider
       const SizedBox(width: 10),
       Text(tr('Nog'), style: TextStyle(color: RwColors.muted)),
       const SizedBox(width: 6),
-      Text(format(left), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w700, fontSize: 18, color: RwColors.text)),
+      Text(format(left), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 18, color: RwColors.text, letterSpacing: -0.7)),
       const SizedBox(width: 6),
       Text(tr('tot je beste moment'), style: TextStyle(color: RwColors.muted)),
     ]);

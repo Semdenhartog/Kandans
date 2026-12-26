@@ -9,6 +9,7 @@ import '../../domain/route_anim.dart';
 import 'route_anim_data.dart';
 import 'route_anim_effects.dart';
 import 'route_anim_text.dart';
+import '../../core/theme.dart';
 
 export 'route_anim_data.dart';
 
@@ -74,7 +75,7 @@ class RouteAnimPainter extends CustomPainter {
           ..strokeWidth = 2
           ..color = raGold.withValues(alpha: 0.5));
       }
-      canvas.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(10)), Paint()
+      canvas.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(RwRadius.s)), Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 4
         ..color = raGold.withValues(alpha: 0.9));
@@ -272,7 +273,7 @@ class RouteAnimPainter extends CustomPainter {
       x += w + 24;
     }
     _tx.draw(c, 'KADANS', Offset(x, 1712),
-        TextStyle(fontFamily: 'Saira', fontWeight: FontWeight.w800, fontSize: 34, letterSpacing: 8, color: raCream, height: 1, shadows: _tx.photo ? RouteAnimText.shade : null));
+        TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w600, fontSize: 34, letterSpacing: 0, color: raCream, height: 1, shadows: _tx.photo ? RouteAnimText.shade : null));
   }
 
   @override

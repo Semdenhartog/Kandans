@@ -135,7 +135,7 @@ class RaceDetailScreen extends ConsumerWidget {
                     : r.daysUntil == 0
                         ? 'Het is vandaag. Succes!'
                         : 'Deze wedstrijd is geweest',
-                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, fontFamily: RwFonts.display, fontFeatures: rwTnum),
+                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -1.0),
               ),
               const SizedBox(height: 16),
               advice.when(
@@ -174,7 +174,7 @@ class _AdviceView extends StatelessWidget {
             children: [
               Text(
                 Fmt.duration(predicted),
-                style: TextStyle(fontSize: 48, fontWeight: FontWeight.w800, color: RwColors.accent, fontFamily: RwFonts.display, fontFeatures: rwTnum),
+                style: TextStyle(fontSize: 48, fontWeight: FontWeight.w500, color: RwColors.accent, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -1.9),
               ),
               Text(
                 vsGoal.abs() < 15
@@ -232,7 +232,7 @@ class _AdviceView extends StatelessWidget {
         Text(
           'Dit is een schatting op basis van je runs en het verwachte weer, geen garantie. '
           'Luister naar je lichaam.',
-          style: TextStyle(color: RwColors.subtle, fontSize: 12),
+          style: TextStyle(color: RwColors.subtle, fontSize: 13),
           textAlign: TextAlign.center,
         ),
       ],
@@ -330,7 +330,7 @@ class _PacingCardState extends State<_PacingCard> {
         children: [
           SegmentedButton<PacingStrategy>(
             showSelectedIcon: false,
-            segments: [for (final p in PacingStrategy.values) ButtonSegment(value: p, label: Text(p.label, style: const TextStyle(fontSize: 12)))],
+            segments: [for (final p in PacingStrategy.values) ButtonSegment(value: p, label: Text(p.label, style: const TextStyle(fontSize: 13)))],
             selected: {_strategy},
             onSelectionChanged: (x) => setState(() => _strategy = x.first),
           ),

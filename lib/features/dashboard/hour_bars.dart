@@ -109,7 +109,7 @@ class HourBarsState extends State<HourBars> {
       child: Column(children: [
         SizedBox(
           height: 20,
-          child: isSel ? OverflowBox(maxWidth: 60, child: Text(top, maxLines: 1, style: TextStyle(fontSize: 13, fontFeatures: rwTnum, fontWeight: FontWeight.w800, color: RwColors.text))) : null,
+          child: isSel ? OverflowBox(maxWidth: 60, child: Text(top, maxLines: 1, style: TextStyle(fontSize: 13, fontFeatures: rwTnum, fontWeight: FontWeight.w600, color: RwColors.text))) : null,
         ),
         Expanded(
           child: Align(
@@ -127,7 +127,7 @@ class HourBarsState extends State<HourBars> {
                   decoration: BoxDecoration(
                     // Drie standen: gekozen = vol, goed uur = getint, de rest = grijs.
                     color: isSel ? RwColors.accent : (good ? RwColors.accent.withValues(alpha: 0.38) : RwColors.bar),
-                    borderRadius: BorderRadius.circular(5),
+                    borderRadius: BorderRadius.circular(RwRadius.s),
                   ),
                 ),
               ),
@@ -141,7 +141,7 @@ class HourBarsState extends State<HourBars> {
               ? OverflowBox(
                   maxWidth: 40,
                   child: Text('${s.start.hour}',
-                      maxLines: 1, style: TextStyle(fontSize: 12, color: isSel ? RwColors.text : RwColors.subtle, fontWeight: isSel ? FontWeight.w700 : FontWeight.w500)))
+                      maxLines: 1, style: TextStyle(fontSize: 13, color: isSel ? RwColors.text : RwColors.subtle, fontWeight: isSel ? FontWeight.w700 : FontWeight.w500)))
               : null,
         ),
       ]),

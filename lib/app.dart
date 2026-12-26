@@ -35,13 +35,8 @@ class _RunWiseAppState extends ConsumerState<RunWiseApp> with WidgetsBindingObse
     super.dispose();
   }
 
-  // Telefoon wisselt tussen licht en donker (bijv. 's avonds automatisch).
-  @override
-  void didChangePlatformBrightness() => _changed();
-
   void _changed() {
     if (!mounted) return;
-    _appearance.apply(View.of(context).platformDispatcher.platformBrightness);
     setState(() {});
     // Schermen lezen de kleuren direct; laat ze allemaal opnieuw tekenen.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -52,7 +47,6 @@ class _RunWiseAppState extends ConsumerState<RunWiseApp> with WidgetsBindingObse
   @override
   Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
-    _appearance.apply(View.of(context).platformDispatcher.platformBrightness);
     return MaterialApp.router(
       title: 'Kadans',
       debugShowCheckedModeBanner: false,

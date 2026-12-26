@@ -86,7 +86,7 @@ class _SegmentsScreenState extends ConsumerState<SegmentsScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(trf('Laatst gezocht: {datum}', {'datum': Fmt.date(st!.scannedAt!)}),
-                  textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                  textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             ),
           const SizedBox(height: 12),
           if (st != null && st.segments.isEmpty && st.scannedAt != null)
@@ -174,14 +174,14 @@ class SegmentEffortsCard extends ConsumerWidget {
                     const SizedBox(width: 10),
                     Expanded(child: Text(segName(e.seg), style: const TextStyle(fontWeight: FontWeight.w600))),
                     Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                      Text(Fmt.duration(e.seconds.round()), style: const TextStyle(fontWeight: FontWeight.w800, fontFeatures: rwTnum)),
+                      Text(Fmt.duration(e.seconds.round()), style: const TextStyle(fontWeight: FontWeight.w600, fontFeatures: rwTnum)),
                       Text(
                         e.record
                             ? tr('Nieuw record!')
                             : e.best == null
                                 ? ''
                                 : trf('record {tijd}', {'tijd': Fmt.duration(e.best!.seconds.round())}),
-                        style: TextStyle(color: e.record ? RwColors.accent : RwColors.subtle, fontSize: 12),
+                        style: TextStyle(color: e.record ? RwColors.accent : RwColors.subtle, fontSize: 13),
                       ),
                     ]),
                   ]),

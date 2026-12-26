@@ -158,7 +158,7 @@ class ActivityDetailScreen extends ConsumerWidget {
               Flexible(
                 child: Text(
                   runTitle(a, routeName: route?.name),
-                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w800),
+                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w500, letterSpacing: -1.0),
                 ),
               ),
               const SizedBox(width: 6),
@@ -172,7 +172,7 @@ class ActivityDetailScreen extends ConsumerWidget {
           const SizedBox(height: 4),
           Text(
             Fmt.km(a.distanceMeters),
-            style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 48, fontWeight: FontWeight.w800, height: 1.1),
+            style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 48, fontWeight: FontWeight.w500, height: 1.1, letterSpacing: -1.9),
           ),
           if (badges.isNotEmpty) ...[
             const SizedBox(height: 8),
@@ -241,7 +241,7 @@ class ActivityDetailScreen extends ConsumerWidget {
                                 Text(route.name, style: TextStyle(fontWeight: FontWeight.w700)),
                                 if (a.autoLinked)
                                   Text(tr('Automatisch herkend aan je GPS-spoor'),
-                                      style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                                      style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                               ],
                             ),
                           ),
@@ -320,10 +320,9 @@ class ActivityDetailScreen extends ConsumerWidget {
                               style: TextStyle(
                                 fontFamily: RwFonts.display, fontFeatures: rwTnum,
                                 fontSize: 30,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w500,
                                 color: RwColors.accent,
-                                height: 1,
-                              ),
+                                height: 1, letterSpacing: -1.2),
                             ),
                             const SizedBox(width: 8),
                             // Flexible: bij grote letters loopt de tekst door op de volgende regel.
@@ -420,7 +419,7 @@ class ActivityDetailScreen extends ConsumerWidget {
           if (a.viaStrava) ...[
             const SizedBox(height: 12),
             Text(a.source == 'strava' ? 'Gegevens via Strava' : 'Gegevens van de Strava-app (via Health Connect)',
-                textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ],
         ],
       );
@@ -721,7 +720,7 @@ class _CoachSummaryCardState extends ConsumerState<_CoachSummaryCard> {
           ],
           if (t != null) ...[
             const SizedBox(height: 6),
-            Text(tr('Gemaakt door AI; kan fouten bevatten.'), style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+            Text(tr('Gemaakt door AI; kan fouten bevatten.'), style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ],
         ],
       ),

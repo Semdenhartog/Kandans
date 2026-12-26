@@ -213,12 +213,12 @@ class _RunnerAvatarState extends State<RunnerAvatar> {
                 errorBuilder: (_, _, _) => icon != null
                     ? Icon(icon, size: size * 0.5, color: Colors.white)
                     : Text(widget.name.isEmpty ? '?' : widget.name.characters.first.toUpperCase(),
-                        style: TextStyle(color: base == null ? RwColors.accentDark : Colors.white, fontWeight: FontWeight.w800, fontSize: size * 0.4)),
+                        style: TextStyle(color: base == null ? RwColors.accentDark : Colors.white, fontWeight: FontWeight.w600, fontSize: size * 0.4)),
               )
             : icon != null
             ? Icon(icon, size: size * 0.5, color: Colors.white)
             : Text(widget.name.isEmpty ? '?' : widget.name.characters.first.toUpperCase(),
-                style: TextStyle(color: base == null ? RwColors.accentDark : Colors.white, fontWeight: FontWeight.w800, fontSize: size * 0.4)),
+                style: TextStyle(color: base == null ? RwColors.accentDark : Colors.white, fontWeight: FontWeight.w600, fontSize: size * 0.4)),
       ),
     );
   }

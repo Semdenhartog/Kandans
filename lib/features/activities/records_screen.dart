@@ -113,11 +113,11 @@ class _Cell extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: TextStyle(fontSize: 12, color: RwColors.subtle)),
+              Text(label, style: TextStyle(fontSize: 13, color: RwColors.subtle)),
               const SizedBox(height: 4),
               Text(value,
-                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w800, color: color)),
-              Text(sub, style: TextStyle(fontSize: 12, color: RwColors.muted)),
+                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w500, color: color, letterSpacing: -1.0)),
+              Text(sub, style: TextStyle(fontSize: 13, color: RwColors.muted)),
             ],
           ),
         ),
@@ -141,7 +141,7 @@ class _AgeGradeCard extends ConsumerWidget {
             Text(tr('Geboortejaar'), style: const TextStyle(fontWeight: FontWeight.w600)),
             Row(children: [
               IconButton(tooltip: tr('Jaar eerder'), onPressed: () => set(() => year--), icon: const Icon(Icons.remove_circle_outline)),
-              Text('$year', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+              Text('$year', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600)),
               IconButton(tooltip: tr('Jaar later'), onPressed: () => set(() => year++), icon: const Icon(Icons.add_circle_outline)),
             ]),
             const SizedBox(height: 8),
@@ -155,7 +155,7 @@ class _AgeGradeCard extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             Text(tr('De wereldnormen verschillen per leeftijd en geslacht. Blijft op je telefoon.'),
-                style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ]),
           actions: [
             TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Annuleren'))),
@@ -193,7 +193,7 @@ class _AgeGradeCard extends ConsumerWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Text('${top.$2.toStringAsFixed(1).replaceAll('.', ',')}%',
-              style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 34, fontWeight: FontWeight.w800, color: RwColors.accent)),
+              style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 34, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.4)),
           const SizedBox(width: 10),
           Expanded(
             child: Padding(
@@ -219,7 +219,7 @@ class _AgeGradeCard extends ConsumerWidget {
           ),
         const SizedBox(height: 6),
         Text(tr('100% = wereldrecordniveau voor je leeftijd. 60% is lokaal sterk, 70% regionaal, 80% nationaal. Benadering van de WMA-normen.'),
-            style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.35)),
+            style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.35)),
       ]),
     );
   }

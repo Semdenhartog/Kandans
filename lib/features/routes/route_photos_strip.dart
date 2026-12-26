@@ -158,7 +158,7 @@ class RoutePhotosCard extends ConsumerWidget {
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                     decoration: BoxDecoration(color: RwColors.background.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(999)),
-                                    child: Text(_km(p.meters), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+                                    child: Text(_km(p.meters), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                                   ),
                                 ),
                                 Positioned(
@@ -197,7 +197,7 @@ class RoutePhotosCard extends ConsumerWidget {
                   if (photos.any((p) => p.source == PhotoSource.landmark)) 'bezienswaardigheden via Wikipedia',
                   if (!rp.streetConfigured) 'straatfoto\'s volgen zodra Mapillary is ingesteld',
                 ].join(' · '),
-                style: TextStyle(color: RwColors.subtle, fontSize: 11),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13),
               ),
             ],
           );
@@ -273,7 +273,7 @@ class _PhotoViewerState extends State<PhotoViewer> {
                   const SizedBox(height: 6),
                   Text(
                     [p.credit, if (p.capturedAt != null) 'opgenomen ${Fmt.date(p.capturedAt!)}'].join(' · '),
-                    style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                    style: TextStyle(color: RwColors.subtle, fontSize: 13),
                   ),
                   if (p.link != null)
                     Align(

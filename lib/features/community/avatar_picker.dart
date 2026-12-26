@@ -83,7 +83,7 @@ class _PickerState extends State<_Picker> {
                 selected: _s.icon == null,
                 onTap: () => _set(clearIcon: true),
                 child: Text(widget.nickname.isEmpty ? '?' : widget.nickname.characters.first.toUpperCase(),
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 18)),
               ),
               for (final e in avatarIcons.entries)
                 _Choice(selected: _s.icon == e.key, onTap: () => _set(icon: e.key), child: Icon(e.value)),

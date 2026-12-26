@@ -578,7 +578,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
         child: Padding(
           padding: EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(tr('Heen en terug'), style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w800)),
+            Text(tr('Heen en terug'), style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
             SizedBox(height: 6),
             Text(tr('Hoe lang wil je in totaal lopen? Halverwege zegt Kadans dat je moet omdraaien. Daarna wijst de pijl je de weg terug naar je start.'),
                 style: TextStyle(color: RwColors.muted, height: 1.4)),
@@ -696,7 +696,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(tr('Laat Kadans doorlopen op de achtergrond'),
-                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w800)),
+                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
               SizedBox(height: 8),
               Text(tr('Om batterij te sparen zetten veel telefoons apps in slaapstand als je scherm uit is. Dan stopt Kadans halverwege je run met meten. Zo voorkom je dat:'),
                 style: TextStyle(color: RwColors.muted, height: 1.4),
@@ -870,7 +870,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(tr('Doeltempo'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w800)),
+                Text(tr('Doeltempo'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
                 SizedBox(height: 4),
                 Text(
                     band == 0
@@ -883,7 +883,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                   children: [
                     IconButton(tooltip: tr('5 seconden sneller'), onPressed: () => set(() => sec = (sec - 5).clamp(180, 600)), icon: Icon(Icons.remove_circle_outline)),
                     Text(band == 0 ? Fmt.pace(sec) : '${Fmt.pace(sec - band)}–${Fmt.pace(sec + band)}',
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: band == 0 ? 34 : 28, fontWeight: FontWeight.w800)),
+                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: band == 0 ? 34 : 28, fontWeight: FontWeight.w500)),
                     IconButton(tooltip: tr('5 seconden langzamer'), onPressed: () => set(() => sec = (sec + 5).clamp(180, 600)), icon: Icon(Icons.add_circle_outline)),
                   ],
                 ),
@@ -935,7 +935,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
           children: [
             Padding(
               padding: EdgeInsets.fromLTRB(12, 0, 12, 4),
-              child: Text(tr('Begeleide runs'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800)),
+              child: Text(tr('Begeleide runs'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(12, 0, 12, 8),
@@ -951,7 +951,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
               ListTile(
                 leading: CircleAvatar(
                   backgroundColor: RwColors.accent.withValues(alpha: 0.15),
-                  child: Text('${g.minutes}', style: TextStyle(color: RwColors.accent, fontWeight: FontWeight.w800)),
+                  child: Text('${g.minutes}', style: TextStyle(color: RwColors.accent, fontWeight: FontWeight.w600)),
                 ),
                 title: Text(g.title),
                 subtitle: Text('${g.minutes} min · ${g.subtitle}'),
@@ -986,7 +986,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(tr('Stemcoach'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w800)),
+                Text(tr('Stemcoach'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
                 SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
@@ -1486,7 +1486,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
             SizedBox(height: 8),
             Text(
               _indoor ? 'Klaar voor de loopband' : (v.gpsReady ? 'Klaar voor de start' : 'GPS zoeken…'),
-              style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w800),
+              style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w500, letterSpacing: -1.0),
             ),
             SizedBox(height: 4),
             Text(
@@ -1563,7 +1563,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
               fit: BoxFit.scaleDown,
               child: RollingText(
                 _fieldValue(f, v),
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: size, fontWeight: FontWeight.w800, height: 1),
+                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: size, fontWeight: FontWeight.w500, height: 1),
               ),
             ),
             Text(tr(f.unit), textAlign: TextAlign.center, style: TextStyle(color: RwColors.muted, fontSize: 18)),
@@ -1589,7 +1589,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
             fit: BoxFit.scaleDown,
             child: RollingText(
               Fmt.duration(v.movingSeconds),
-              style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 80, fontWeight: FontWeight.w800, height: 1),
+              style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 80, fontWeight: FontWeight.w500, height: 1, letterSpacing: -3.2),
             ),
           ),
           if (v.indoor && v.treadmillKmh != null) ...[
@@ -1635,7 +1635,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
               fit: BoxFit.scaleDown,
               child: RollingText(
                 _fieldValue(_layout.main, v),
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 72, fontWeight: FontWeight.w800, height: 1),
+                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 72, fontWeight: FontWeight.w500, height: 1, letterSpacing: -2.9),
               ),
             ),
           ),
@@ -1658,7 +1658,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                     fit: BoxFit.scaleDown,
                     child: RollingText(
                       _fieldValue(_layout.main, v),
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 84, fontWeight: FontWeight.w800, height: 1),
+                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 84, fontWeight: FontWeight.w500, height: 1, letterSpacing: -3.4),
                     ),
                   ),
                 ),
@@ -1724,11 +1724,10 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                     style: TextStyle(
                       fontFamily: RwFonts.display,
                       fontFeatures: rwTnum,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w500,
                       fontSize: 28,
                       height: 1.1,
-                      color: v.ghostDelta! <= 0 ? RwColors.good : RwColors.danger,
-                    ),
+                      color: v.ghostDelta! <= 0 ? RwColors.good : RwColors.danger, letterSpacing: -1.1),
                   ),
                 ],
               ],
@@ -2055,7 +2054,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                                       },
                                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                                   Icon(Icons.flag_outlined, size: 22),
-                                  Text(v.laps.isEmpty ? 'Ronde' : '${v.laps.length + 1}', style: TextStyle(fontSize: 12)),
+                                  Text(v.laps.isEmpty ? 'Ronde' : '${v.laps.length + 1}', style: TextStyle(fontSize: 13)),
                                 ]),
                               ),
                             ),
@@ -2202,7 +2201,7 @@ class _RecordRunScreenState extends ConsumerState<RecordRunScreen> {
                     if (_share && started) ...[
                       SizedBox(height: 10),
                       Text(tr('Live delen staat aan. De link deel je via Vandaag → Veilig onderweg.'),
-                          textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                          textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                     ],
                   ],
                 ),
@@ -2276,8 +2275,8 @@ class _KmMomentState extends State<_KmMoment> {
                 : Column(mainAxisSize: MainAxisSize.min, children: [
                     Text(calmCase(tr('KILOMETER')), style: RwText.overline),
                     Text('${s.km}',
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 140, fontWeight: FontWeight.w800, color: RwColors.accent, height: 1)),
-                    Text(Fmt.pace(s.split), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 40, fontWeight: FontWeight.w800)),
+                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 140, fontWeight: FontWeight.w500, color: RwColors.accent, height: 1, letterSpacing: -5.6)),
+                    Text(Fmt.pace(s.split), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 40, fontWeight: FontWeight.w500, letterSpacing: -1.6)),
                     if (diff != null && diff.abs() >= 2)
                       Padding(
                         padding: EdgeInsets.only(top: 6),
@@ -2310,7 +2309,7 @@ class _Countdown extends StatelessWidget {
               child: Text(
                 value == 0 ? 'GO' : '$value',
                 key: ValueKey(value),
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 180, fontWeight: FontWeight.w800, color: RwColors.accent, height: 1),
+                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 180, fontWeight: FontWeight.w500, color: RwColors.accent, height: 1, letterSpacing: -7.2),
               ),
             ),
           ),
@@ -2441,9 +2440,9 @@ class _IntervalPanel extends StatelessWidget {
                       children: [
                         Text(
                           v.workNumber > 0 ? '${stepLabel(step.kind, walkRun: v.walkRun).toUpperCase()} · ${v.workNumber}/${v.reps}' : stepLabel(step.kind, walkRun: v.walkRun).toUpperCase(),
-                          style: TextStyle(color: color, fontWeight: FontWeight.w800, letterSpacing: 0.6),
+                          style: TextStyle(color: color, fontWeight: FontWeight.w600, letterSpacing: 0),
                         ),
-                        Text(left, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 44, fontWeight: FontWeight.w800, height: 1.1)),
+                        Text(left, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 44, fontWeight: FontWeight.w500, height: 1.1, letterSpacing: -1.8)),
                         Text(next == null ? 'Daarna: klaar' : 'Daarna: ${stepLabel(next.kind, walkRun: v.walkRun).toLowerCase()} ${next.amount}',
                             style: TextStyle(color: RwColors.muted)),
                       ],
@@ -2571,7 +2570,7 @@ class _Big extends StatelessWidget {
           // Altijd op één regel (ook bij runs boven het uur of met grote letters).
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: RollingText(value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: small ? 22 : 28, fontWeight: FontWeight.w800)),
+            child: RollingText(value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: small ? 22 : 28, fontWeight: FontWeight.w500)),
           ),
           SizedBox(height: 2),
           Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
@@ -2604,7 +2603,7 @@ class _HeartRow extends StatelessWidget {
             _BeatingHeart(bpm: bpm),
             SizedBox(width: 10),
             Text(bpm == null ? (view.hrStatus == HrStatus.lost ? 'Band kwijt…' : 'Band verbinden…') : '$bpm',
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: bpm == null ? 16 : 28, fontWeight: FontWeight.w800)),
+                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: bpm == null ? 16 : 28, fontWeight: FontWeight.w500)),
             if (bpm != null) Text(tr('  bpm'), style: TextStyle(color: RwColors.muted, fontSize: 13)),
             // De zone krimpt mee als er weinig ruimte is (grote letters), in plaats van uit beeld te vallen.
             Expanded(
@@ -2670,9 +2669,9 @@ class _TreadmillSpeed extends StatelessWidget {
               child: Column(
                 children: [
                   Text(k == null ? 'Snelheid' : '${k.toStringAsFixed(1).replaceAll('.', ',')} km/u',
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: 22)),
+                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 22, letterSpacing: -0.9)),
                   Text(k == null ? 'tik + of − om in te stellen' : 'van de loopband · tik om uit te zetten',
-                      style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+                      style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                 ],
               ),
             ),
@@ -2717,7 +2716,7 @@ class _GpsPill extends StatelessWidget {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(ready ? Icons.signal_cellular_alt : Icons.signal_cellular_alt_1_bar, size: 18, color: color),
             SizedBox(width: 8),
-            Flexible(child: Text(text, style: TextStyle(fontWeight: FontWeight.w700, color: color, fontSize: 14))),
+            Flexible(child: Text(text, style: TextStyle(fontWeight: FontWeight.w700, color: color, fontSize: 15))),
           ]),
         ),
       ),
@@ -2803,7 +2802,7 @@ class _GpsRadarState extends State<_GpsRadar> with SingleTickerProviderStateMixi
         SizedBox(width: 8),
         Text(
           widget.accuracy == null ? 'Geen signaal' : '± ${widget.accuracy!.round()} m',
-          style: TextStyle(color: RwColors.subtle, fontSize: 12, fontFeatures: rwTnum),
+          style: TextStyle(color: RwColors.subtle, fontSize: 13, fontFeatures: rwTnum),
         ),
       ]),
     ]);
@@ -3122,7 +3121,7 @@ class _BackToStart extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
-            Text(Fmt.km(b.meters, decimals: 1), style: TextStyle(fontWeight: FontWeight.w800, fontFeatures: rwTnum)),
+            Text(Fmt.km(b.meters, decimals: 1), style: TextStyle(fontWeight: FontWeight.w600, fontFeatures: rwTnum)),
           ]),
         ),
       ),
@@ -3166,7 +3165,7 @@ class _WayToRouteCard extends StatelessWidget {
           SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w800, color: color)),
+              Text(title, style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, color: color, letterSpacing: -0.8)),
               SizedBox(height: 2),
               Text(
                 approaching
@@ -3179,7 +3178,7 @@ class _WayToRouteCard extends StatelessWidget {
           SizedBox(width: 10),
           Text(dist,
               style: TextStyle(
-                  fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w800)),
+                  fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1)),
         ]),
       ),
     );
@@ -3226,8 +3225,8 @@ class _NextTurnCard extends StatelessWidget {
                     fontFamily: RwFonts.display,
                     fontFeatures: rwTnum,
                     fontSize: 28,
-                    fontWeight: FontWeight.w800,
-                    color: soon ? RwColors.accentDark : RwColors.text)),
+                    fontWeight: FontWeight.w500,
+                    color: soon ? RwColors.accentDark : RwColors.text, letterSpacing: -1.1)),
           ],
         ),
       ),
@@ -3301,7 +3300,7 @@ class _VoicePickerState extends State<_VoicePicker> {
         value: _kadans,
         title: Text(tr('Kadans-stem (test)')),
         subtitle: Text(tr('Natuurlijke stem via ElevenLabs, alleen met internet. Anders de telefoonstem hieronder.'),
-            style: TextStyle(color: RwColors.muted, fontSize: 12, height: 1.35)),
+            style: TextStyle(color: RwColors.muted, fontSize: 13, height: 1.35)),
         onChanged: (v) async {
           HapticFeedback.selectionClick();
           await KadansVoice.instance.setEnabled(v);
@@ -3343,7 +3342,7 @@ class _VoicePickerState extends State<_VoicePicker> {
         ),
       if (list.length <= 1)
         Text(tr('Er staat maar één Nederlandse stem op je telefoon. Mooiere stemmen installeer je gratis via de knop hieronder: kies Spraakservices van Google → Stemgegevens installeren → Nederlands.'),
-          style: TextStyle(color: RwColors.muted, fontSize: 12, height: 1.4),
+          style: TextStyle(color: RwColors.muted, fontSize: 13, height: 1.4),
         ),
       if (Platform.isAndroid)
         Align(
@@ -3414,7 +3413,7 @@ class _PresetCard extends StatelessWidget {
               SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title.toUpperCase(), style: TextStyle(color: RwColors.accentLight, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                  Text(title.toUpperCase(), style: TextStyle(color: RwColors.accentLight, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0)),
                   Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700)),
                 ]),
               ),
@@ -3451,7 +3450,7 @@ class _QuestCard extends StatelessWidget {
             Row(children: [
               Icon(Icons.bolt, size: 20, color: RwColors.accent),
               SizedBox(width: 6),
-              Expanded(child: Text(q.title, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
+              Expanded(child: Text(q.title, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16))),
               // Overslaan, bijvoorbeeld bij een oversteek of een drukke stoep.
               IconButton(
                 tooltip: tr('Opdracht overslaan'),
@@ -3459,7 +3458,7 @@ class _QuestCard extends StatelessWidget {
                 icon: Icon(Icons.skip_next, color: RwColors.muted),
                 onPressed: () => RunRecorderService.instance.skipQuest(),
               ),
-              Text(left, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: 20)),
+              Text(left, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 20, letterSpacing: -0.8)),
             ]),
             SizedBox(height: 6),
             Text.rich(TextSpan(children: [
@@ -3525,7 +3524,7 @@ class _LayoutChip extends StatelessWidget {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.dashboard_customize_outlined, size: 15, color: RwColors.subtle),
                 SizedBox(width: 6),
-                Text(name, style: TextStyle(color: RwColors.subtle, fontSize: 12, fontWeight: FontWeight.w600)),
+                Text(name, style: TextStyle(color: RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w600)),
                 Icon(Icons.unfold_more, size: 15, color: RwColors.subtle),
               ]),
             ),
@@ -3558,7 +3557,7 @@ class _LiveSplits extends StatelessWidget {
     }
     final hasHr = splits.any((x) => x.heartRate != null);
     final hasCad = splits.any((x) => x.cadence != null);
-    final head = TextStyle(color: RwColors.subtle, fontSize: 12, fontWeight: FontWeight.w600);
+    final head = TextStyle(color: RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w600);
     return Padding(
       padding: EdgeInsets.only(top: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -3594,7 +3593,7 @@ class _LiveSplits extends StatelessWidget {
                           ),
                           Expanded(
                             child: Text(Fmt.duration(sp.seconds),
-                                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w700)),
+                                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
                           ),
                           Expanded(child: Text(Fmt.pace(sp.paceSecPerKm).replaceAll(' /km', ''), style: TextStyle(color: RwColors.muted, fontFeatures: rwTnum))),
                           if (hasHr)

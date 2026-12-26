@@ -290,8 +290,8 @@ class _StravaArchiveScreenState extends ConsumerState<StravaArchiveScreen> {
                 child: Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Text('$_added',
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 46, fontWeight: FontWeight.w800, height: 1, color: RwColors.text)),
-                    Text('runs toegevoegd', style: TextStyle(color: RwColors.muted, fontSize: 12)),
+                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 46, fontWeight: FontWeight.w500, height: 1, color: RwColors.text, letterSpacing: -1.8)),
+                    Text('runs toegevoegd', style: TextStyle(color: RwColors.muted, fontSize: 13)),
                   ]),
                 ),
               ),
@@ -367,10 +367,10 @@ class _Step extends StatelessWidget {
             height: 24,
             alignment: Alignment.center,
             decoration: BoxDecoration(shape: BoxShape.circle, color: _stravaOrange.withValues(alpha: 0.15)),
-            child: Text('$n', style: const TextStyle(color: _stravaOrange, fontWeight: FontWeight.w700, fontSize: 12)),
+            child: Text('$n', style: const TextStyle(color: _stravaOrange, fontWeight: FontWeight.w700, fontSize: 13)),
           ),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: TextStyle(color: RwColors.muted, fontSize: 13.5, height: 1.4))),
+          Expanded(child: Text(text, style: TextStyle(color: RwColors.muted, fontSize: 15, height: 1.4))),
         ]),
       );
 }

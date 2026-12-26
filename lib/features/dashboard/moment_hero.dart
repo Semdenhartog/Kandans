@@ -8,16 +8,15 @@ import '../../core/i18n.dart';
 import '../../core/theme.dart';
 import '../../domain/start_time_scoring.dart';
 import '../../domain/verdict.dart';
-import '../../shared/art/day_arc.dart';
+import '../../shared/film.dart';
 import '../../shared/nav_buttons.dart';
 import 'hour_bars.dart' show dayLabel;
 import 'moment_actions.dart';
-export 'moment_actions.dart' show HeroStatusBar;
 import 'today_scene.dart' show isGoldenHour;
-import 'weather_ambience.dart';
+export 'moment_actions.dart' show HeroStatusBar;
 
-/// Het hart van Vandaag: één antwoord over de volle breedte. De lucht heeft de kleur van het gekozen moment, de boog is
-/// je dag en de zon staat op je beste tijd. Sleep over de boog om te vergelijken.
+/// Het hart van Vandaag: een foto van het weer op jouw moment, daaronder groot de tijd, één zin en je dag als lijn.
+/// Sleep over de lijn om een ander uur te bekijken.
 class MomentHero extends StatelessWidget {
   const MomentHero({
     super.key,
@@ -50,76 +49,84 @@ class MomentHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final goNow = isBest && verdict.kind == VerdictKind.goNow;
     final s = goNow ? verdict.now : shown;
-    final w = s.weather;
-    final sky = skyColors(skyFor(code: w.weatherCode, isDay: w.isDay, golden: isGoldenHour(s.start, lat, lon)));
+    final film = Film.forWeather(s.weather, golden: isGoldenHour(s.start, lat, lon));
+    final mq = MediaQuery.of(context);
+    final height = (mq.size.height - 96).clamp(620.0, 780.0);
     return Semantics(
       container: true,
       label: '${verdict.title}. $line',
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 500),
-        curve: Curves.easeOut,
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: sky),
-          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(RwRadius.l)),
-        ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: height),
         child: Stack(children: [
-          Positioned.fill(child: WeatherAmbience(weather: w)),
-          Padding(
-            padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 6, 20, 22),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Row(children: [
-                Expanded(
-                  child: Text(nowText, maxLines: 2, overflow: TextOverflow.ellipsis, style: _t(13.5, alpha: 0.78)),
-                ),
-                IconButton(tooltip: tr('Voorlezen'), icon: const Icon(Icons.volume_up_outlined, color: Colors.white), onPressed: onSpeak),
-                const MeButton(color: Colors.white),
-              ]),
-              const SizedBox(height: 10),
-              _DayTabs(all: all, shown: s, onSelect: onSelect),
-              const SizedBox(height: 4),
-              _Dial(score: s, goNow: goNow, all: all, onSelect: onSelect),
-              const SizedBox(height: 14),
-              Text(
-                isBest ? line : trf('Je bekijkt een ander uur. Het beste moment is {tijd}.', {'tijd': '${dayLabel(verdict.best.start).toLowerCase()} ${Fmt.time(verdict.best.start)}'}),
-                textAlign: TextAlign.center,
-                style: _t(16, weight: FontWeight.w500, alpha: 0.95).copyWith(height: 1.4),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            height: height * 0.8,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 450),
+              child: SizedBox.expand(
+                key: ValueKey(film),
+                child: Stack(fit: StackFit.expand, children: [FilmPhoto(film, focus: 0.36), const FilmScrim(from: 0.42)]),
               ),
-              const SizedBox(height: 20),
-              Row(children: [
-                _fact(tr('Gevoel'), Fmt.temp(w.feelsLike ?? w.temperature)),
-                _fact(tr('Regen'), Fmt.pct(w.precipitationProbability)),
-                _fact(tr('Wind'), w.windDirection == null ? Fmt.wind(w.windSpeed) : '${w.windSpeed.round()} ${Fmt.compass(w.windDirection!)}'),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(20, mq.padding.top + 4, 20, 16),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: height - mq.padding.top - 20),
+              child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Row(children: [
+                  Expanded(child: Text(nowText, maxLines: 2, overflow: TextOverflow.ellipsis, style: _t(16, weight: FontWeight.w500))),
+                  IconButton(tooltip: tr('Voorlezen'), icon: const Icon(Icons.volume_up_outlined), onPressed: onSpeak),
+                  const MeButton(),
+                ]),
+                Padding(
+                  padding: EdgeInsets.only(top: height * 0.3),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    _DayTabs(all: all, shown: s, isBest: isBest, goNow: goNow, onSelect: onSelect),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          goNow ? tr('Nu') : Fmt.time(s.start),
+                          textScaler: TextScaler.noScaling, // is al zo groot als past
+                          style: RwText.big(goNow ? 136 : 124),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      isBest
+                          ? line
+                          : trf('Je bekijkt een ander uur. Het beste moment is {tijd}.',
+                              {'tijd': '${dayLabel(verdict.best.start).toLowerCase()} ${Fmt.time(verdict.best.start)}'}),
+                      style: _t(18).copyWith(height: 1.4),
+                    ),
+                    const SizedBox(height: 14),
+                    _DayLine(score: s, all: all, onSelect: onSelect),
+                    const SizedBox(height: 14),
+                    MomentActions(s: s, goNow: goNow, isBest: isBest, durationMinutes: durationMinutes, onSelect: onSelect),
+                  ]),
+                ),
               ]),
-              const SizedBox(height: 22),
-              MomentActions(s: s, goNow: goNow, isBest: isBest, durationMinutes: durationMinutes, onSelect: onSelect),
-            ]),
+            ),
           ),
         ]),
       ),
     );
   }
-
-  Widget _fact(String label, String value) => Expanded(
-        child: Column(children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(value, maxLines: 1, style: _t(24, weight: FontWeight.w700).copyWith(fontFamily: RwFonts.display, fontFeatures: rwTnum, height: 1.1)),
-          ),
-          const SizedBox(height: 3),
-          Text(label, style: _t(13, alpha: 0.72)),
-        ]),
-      );
 }
 
-TextStyle _t(double size, {FontWeight weight = FontWeight.w500, double alpha = 1}) =>
-    TextStyle(fontFamily: RwFonts.body, fontSize: size, fontWeight: weight, color: Colors.white.withValues(alpha: alpha));
+TextStyle _t(double size, {FontWeight weight = FontWeight.w400}) => TextStyle(fontSize: size, fontWeight: weight, color: RwColors.text);
 
-/// Vandaag / Morgen: springt naar het beste uur van die dag.
+/// "Je beste moment", met rechts de andere dag: springt naar het beste uur van die dag.
 class _DayTabs extends StatelessWidget {
-  const _DayTabs({required this.all, required this.shown, required this.onSelect});
+  const _DayTabs({required this.all, required this.shown, required this.isBest, required this.goNow, required this.onSelect});
   final List<StartTimeScore> all;
   final StartTimeScore shown;
+  final bool isBest, goNow;
   final ValueChanged<StartTimeScore?> onSelect;
 
   @override
@@ -129,51 +136,57 @@ class _DayTabs extends StatelessWidget {
       final b = days[s.start.day];
       if (b == null || s.score > b.score) days[s.start.day] = s;
     }
-    return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-      for (final best in days.values.take(2))
+    final other = days.values.where((b) => b.start.day != shown.start.day).firstOrNull;
+    final day = dayLabel(shown.start);
+    return Row(children: [
+      Expanded(
+        child: Text(
+          goNow
+              ? tr('Dit is je moment')
+              : !isBest
+                  ? tr(day)
+                  : day == 'Vandaag'
+                      ? tr('Je beste moment')
+                      : trf('Je beste moment, {dag}', {'dag': tr(day).toLowerCase()}),
+          style: _t(17, weight: FontWeight.w500),
+        ),
+      ),
+      if (other != null)
         TextButton(
-          style: TextButton.styleFrom(
-            foregroundColor: Colors.white,
-            minimumSize: const Size(48, 44),
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-          ),
           onPressed: () {
             HapticFeedback.selectionClick();
-            onSelect(best.start.day == shown.start.day ? null : best);
+            onSelect(other);
           },
-          child: Text(
-            tr(dayLabel(best.start)),
-            style: _t(16, weight: best.start.day == shown.start.day ? FontWeight.w700 : FontWeight.w500, alpha: best.start.day == shown.start.day ? 1 : 0.6),
-          ),
+          child: Text(tr(dayLabel(other.start))),
         ),
     ]);
   }
 }
 
-/// De boog met de grote tijd eronder.
-class _Dial extends StatefulWidget {
-  const _Dial({required this.score, required this.goNow, required this.all, required this.onSelect});
+/// Je dag als één lijn: hoe hoger, hoe beter het loopweer. De gele stip is het uur dat je bekijkt.
+class _DayLine extends StatefulWidget {
+  const _DayLine({required this.score, required this.all, required this.onSelect});
   final StartTimeScore score;
-  final bool goNow;
   final List<StartTimeScore> all;
   final ValueChanged<StartTimeScore?> onSelect;
 
   @override
-  State<_Dial> createState() => _DialState();
+  State<_DayLine> createState() => _DayLineState();
 }
 
-class _DialState extends State<_Dial> {
+class _DayLineState extends State<_DayLine> {
   DateTime? _last;
 
-  void _pick(Offset p, Size size) {
-    final h = arcHourAt(p, size);
-    if (h == null) return;
-    StartTimeScore? near;
-    for (final s in widget.all) {
-      if (s.start.day != widget.score.start.day) continue;
-      if (near == null || (s.start.hour + 0.5 - h).abs() < (near.start.hour + 0.5 - h).abs()) near = s;
-    }
-    if (near == null || near.start == _last) return;
+  List<StartTimeScore> get _day => [
+        for (final s in widget.all)
+          if (s.start.day == widget.score.start.day) s,
+      ]..sort((a, b) => a.start.compareTo(b.start));
+
+  void _pick(double x, double width) {
+    final day = _day;
+    if (day.length < 2) return;
+    final near = day[((x / width).clamp(0.0, 1.0) * (day.length - 1)).round()];
+    if (near.start == _last) return;
     _last = near.start;
     HapticFeedback.selectionClick();
     widget.onSelect(near);
@@ -181,63 +194,69 @@ class _DialState extends State<_Dial> {
 
   @override
   Widget build(BuildContext context) {
-    final s = widget.score;
-    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final today = DateTime.now();
-    final hours = {for (final x in widget.all) if (x.start.day == s.start.day) x.start.hour: x.score};
-    return LayoutBuilder(builder: (context, c) {
-      final size = Size(c.maxWidth, math.min(c.maxWidth / 2 + 24, 218));
-      return GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapDown: (d) => _pick(d.localPosition, size),
-        onHorizontalDragStart: (_) => _last = null,
-        onHorizontalDragUpdate: (d) => _pick(d.localPosition, size),
-        child: SizedBox.fromSize(
-          size: size,
-          child: Stack(alignment: Alignment.bottomCenter, children: [
+    final day = _day;
+    if (day.length < 2) return const SizedBox.shrink();
+    final first = day.first.start, span = math.max(1, day.last.start.difference(first).inMinutes);
+    final mark = (widget.score.start.difference(first).inMinutes / span).clamp(0.0, 1.0);
+    final step = math.max(1, ((day.length - 1) / 4).ceil());
+    return Semantics(
+      label: tr('Loopweer per uur. Sleep om een ander uur te bekijken.'),
+      child: LayoutBuilder(
+        builder: (context, c) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapDown: (d) => _pick(d.localPosition.dx, c.maxWidth),
+          onHorizontalDragStart: (_) => _last = null,
+          onHorizontalDragUpdate: (d) => _pick(d.localPosition.dx, c.maxWidth),
+          child: Column(children: [
             TweenAnimationBuilder<double>(
-              tween: Tween(begin: still ? 1 : 0, end: 1),
-              duration: const Duration(milliseconds: 1100),
+              tween: Tween(end: mark),
+              duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 220),
               curve: Curves.easeOutCubic,
-              builder: (_, p, _) => TweenAnimationBuilder<double>(
-                tween: Tween(end: arcT(s.start)),
-                duration: still ? Duration.zero : const Duration(milliseconds: 260),
-                curve: Curves.easeOutCubic,
-                builder: (_, m, _) => CustomPaint(
-                  size: size,
-                  painter: DayArcPainter(
-                    scores: hours,
-                    marker: m,
-                    now: s.start.day == today.day ? arcT(today) : null,
-                    progress: p,
-                    labelStyle: _t(12, weight: FontWeight.w600, alpha: 0.72),
-                  ),
-                ),
-              ),
+              builder: (_, m, _) => CustomPaint(size: Size(c.maxWidth, 58), painter: DayLinePainter([for (final s in day) s.score.toDouble()], m)),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 52),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    widget.goNow ? tr('Nu') : Fmt.time(s.start),
-                    textScaler: TextScaler.noScaling, // is al zo groot als past; groter raakt de boog
-                    style: _t(88, weight: FontWeight.w800).copyWith(fontFamily: RwFonts.display, fontFeatures: rwTnum, height: 1, letterSpacing: -2),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text.rich(
-                  TextSpan(children: [
-                    TextSpan(text: '${s.score}', style: _t(18, weight: FontWeight.w800).copyWith(fontFamily: RwFonts.display, fontFeatures: rwTnum, color: arcGold)),
-                    TextSpan(text: '  ${tr(s.verdict)}', style: _t(16, weight: FontWeight.w700).copyWith(color: arcGold)),
-                  ]),
-                ),
-              ]),
-            ),
+            const SizedBox(height: 4),
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              for (var i = 0; i < day.length; i += step) Text('${day[i].start.hour}', textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 13, color: RwColors.muted)),
+            ]),
           ]),
         ),
-      );
-    });
+      ),
+    );
   }
+}
+
+/// Lijn met een stip op [mark] (0–1).
+class DayLinePainter extends CustomPainter {
+  DayLinePainter(this.values, this.mark);
+  final List<double> values;
+  final double mark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (values.length < 2) return;
+    final lo = values.reduce(math.min), hi = values.reduce(math.max), r = math.max(hi - lo, 8);
+    const pad = 9.0;
+    double x(double t) => pad + t * (size.width - 2 * pad);
+    double y(double v) => size.height - pad - (v - lo) / r * (size.height - 2 * pad);
+    double at(double t) {
+      final f = t * (values.length - 1), i = f.floor().clamp(0, values.length - 2);
+      return values[i] + (values[i + 1] - values[i]) * (f - i);
+    }
+
+    final path = Path()..moveTo(x(0), y(values.first));
+    for (var i = 1; i < values.length; i++) {
+      path.lineTo(x(i / (values.length - 1)), y(values[i]));
+    }
+    canvas.drawPath(
+        path,
+        Paint()
+          ..color = RwColors.text
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..strokeJoin = StrokeJoin.round);
+    canvas.drawCircle(Offset(x(mark), y(at(mark))), 7, Paint()..color = RwColors.spark);
+  }
+
+  @override
+  bool shouldRepaint(covariant DayLinePainter old) => old.mark != mark || old.values != values;
 }

@@ -21,7 +21,7 @@ class SimilarWeatherTable extends ConsumerWidget {
     final runs = similarWeatherRuns(all, weather);
     final expect = expectedPace(runs);
     if (expect == null) return const SizedBox.shrink();
-    final head = TextStyle(color: RwColors.subtle, fontSize: 12, fontWeight: FontWeight.w700);
+    final head = TextStyle(color: RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w700);
     return Padding(
       padding: const EdgeInsets.only(top: 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -56,7 +56,7 @@ class SimilarWeatherTable extends ConsumerWidget {
       1 => (tr('zwaar'), RwColors.surfaceHigh, RwColors.danger),
       _ => ('', Colors.transparent, RwColors.text),
     };
-    final cell = TextStyle(fontFeatures: rwTnum, fontSize: 14);
+    final cell = TextStyle(fontFeatures: rwTnum, fontSize: 15);
     return TableRow(
       decoration: BoxDecoration(border: Border(top: BorderSide(color: RwColors.hairline))),
       children: [
@@ -76,7 +76,7 @@ class SimilarWeatherTable extends ConsumerWidget {
                   margin: const EdgeInsets.only(left: 8),
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
-                  child: Text(label, style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w700)),
+                  child: Text(label, style: TextStyle(color: fg, fontSize: 13, fontWeight: FontWeight.w700)),
                 ),
         ),
       ],

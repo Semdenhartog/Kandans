@@ -64,37 +64,20 @@ flutter:
   assets:
     - assets/logo/
     - assets/sounds/
-    # Sfeerfoto's bovenaan Vandaag (Unsplash-licentie, vrij te gebruiken).
-    - assets/foto/
-    # Eigen achtergronden (tools/maak_achtergronden.py): geen foto's van anderen.
-    - assets/achtergronden/
-    - assets/fonts/OFL-Saira.txt
-    - assets/fonts/OFL-DMSans.txt
+    # Foto's van Filmrol (Pexels, gratis te gebruiken; bronnen in docs/fotobronnen.md).
+    - assets/film/
+    - assets/fonts/OFL-SchibstedGrotesk.txt
   fonts:
-    - family: Saira
+    - family: Schibsted
       fonts:
-        - asset: assets/fonts/Saira-Bold.ttf
-          weight: 700
-        - asset: assets/fonts/Saira-ExtraBold.ttf
-          weight: 800
-    - family: DMSans
-      fonts:
-        - asset: assets/fonts/DMSans-Regular.ttf
+        - asset: assets/fonts/SchibstedGrotesk-Regular.ttf
           weight: 400
-        - asset: assets/fonts/DMSans-Medium.ttf
+        - asset: assets/fonts/SchibstedGrotesk-Medium.ttf
           weight: 500
-        - asset: assets/fonts/DMSans-SemiBold.ttf
+        - asset: assets/fonts/SchibstedGrotesk-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/DMSans-Bold.ttf
+        - asset: assets/fonts/SchibstedGrotesk-Bold.ttf
           weight: 700
-    # Typemachine-labels (§ 01 ...), zoals op kadans.fit. DejaVu Sans Mono, vrije licentie (OFL-DejaVu.txt).
-    - family: KadansMono
-      fonts:
-        - asset: assets/fonts/DejaVuSansMono.ttf
-    # Handschrift voor de pijl naar Wolkje op Vandaag. Caveat, OFL (Caveat-OFL.txt), variabel lettertype (wght 400–700).
-    - family: Caveat
-      fonts:
-        - asset: assets/fonts/Caveat.ttf
 
 # App-icoon (wordt in de cloudbuild gemaakt met: dart run flutter_launcher_icons)
 flutter_launcher_icons:

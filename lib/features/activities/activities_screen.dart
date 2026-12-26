@@ -491,13 +491,13 @@ class _OverviewState extends ConsumerState<_Overview> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   IconButton(tooltip: tr('1 kilometer minder'), onPressed: () => set(() => km = (km - 1).clamp(1, 300)), icon: Icon(Icons.remove_circle_outline)),
-                  Text('$km km', style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 30, fontWeight: FontWeight.w800)),
+                  Text('$km km', style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 30, fontWeight: FontWeight.w500, letterSpacing: -1.2)),
                   IconButton(tooltip: tr('1 kilometer meer'), onPressed: () => set(() => km = (km + 1).clamp(1, 300)), icon: Icon(Icons.add_circle_outline)),
                 ],
               ),
               SizedBox(height: 8),
               Text(avg >= 3 ? 'Je liep de laatste 4 weken gemiddeld ${avg.toStringAsFixed(1).replaceAll('.', ',')} km. Voorstellen:' : 'Voorstellen om mee te beginnen:',
-                  textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                  textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
               SizedBox(height: 8),
               Wrap(spacing: 8, alignment: WrapAlignment.center, children: [
                 for (final (i, g) in ideas.indexed)
@@ -575,7 +575,7 @@ class _OverviewState extends ConsumerState<_Overview> {
                       children: [
                         Text(_days[d.date.weekday - 1],
                             style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 color: d.isToday ? RwColors.text : RwColors.subtle,
                                 fontWeight: d.isToday ? FontWeight.w700 : FontWeight.w400)),
                         SizedBox(height: 5),
@@ -604,7 +604,7 @@ class _OverviewState extends ConsumerState<_Overview> {
                           ),
                           child: d.runs > 0
                               ? Text(d.km >= 10 ? d.km.round().toString() : d.km.toStringAsFixed(1).replaceAll('.', ','),
-                                  style: TextStyle(color: RwColors.accentDark, fontWeight: FontWeight.w800, fontSize: 12))
+                                  style: TextStyle(color: RwColors.accentDark, fontWeight: FontWeight.w600, fontSize: 13))
                               : null,
                         ),
                       ],
@@ -747,7 +747,7 @@ class _OverviewState extends ConsumerState<_Overview> {
                             FittedBox(
                               child: Text(w.km < 0.5 ? '' : '${w.km.round()}',
                                   style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 13,
                                       color: i == totals.length - 1 ? RwColors.accent : RwColors.subtle,
                                       fontWeight: FontWeight.w600)),
                             ),
@@ -778,7 +778,7 @@ class _OverviewState extends ConsumerState<_Overview> {
                             SizedBox(height: 4),
                             FittedBox(
                               child: Text(_barLabel(w, i == totals.length - 1),
-                                  style: TextStyle(fontSize: 11, color: RwColors.subtle)),
+                                  style: TextStyle(fontSize: 13, color: RwColors.subtle)),
                             ),
                           ],
                         ),
@@ -829,7 +829,7 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(tr('Runs filteren'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w800)),
+              Text(tr('Runs filteren'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
               _label('AFSTAND'),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (final b in DistanceBand.values)
@@ -1012,7 +1012,7 @@ class _ActivityTile extends StatelessWidget {
                       ],
                     ),
                     Text('${Fmt.date(a.startedAt)} · ${Fmt.time(a.startedAt)}${weather.isEmpty ? '' : ' · $weather'}',
-                        maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                        maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                     SizedBox(height: 6),
                     FittedBox(
                       fit: BoxFit.scaleDown,
@@ -1033,7 +1033,7 @@ class _ActivityTile extends StatelessWidget {
                           '≈ ${Fmt.pace(correctedSeconds(a) / (a.distanceMeters / 1000))} bij ideaal weer',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                          style: TextStyle(color: RwColors.subtle, fontSize: 13),
                         ),
                       ),
                     if (badges.isNotEmpty) ...[
@@ -1060,8 +1060,8 @@ class _TileStat extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: EdgeInsets.only(right: 14),
         child: Text.rich(TextSpan(children: [
-          TextSpan(text: value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w700, fontSize: 18)),
-          if (unit.isNotEmpty) TextSpan(text: ' $unit', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+          TextSpan(text: value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 18, letterSpacing: -0.7)),
+          if (unit.isNotEmpty) TextSpan(text: ' $unit', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
         ])),
       );
 }

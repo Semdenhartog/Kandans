@@ -62,7 +62,7 @@ class StrengthScreen extends StatelessWidget {
             const _PainRoutineCard(),
             for (final cat in RoutineCategory.values) ...[
               const SizedBox(height: 18),
-              Text(cat.label, style: TextStyle(fontFamily: RwFonts.display, fontSize: 19, fontWeight: FontWeight.w800, color: RwColors.text)),
+              Text(cat.label, style: TextStyle(fontFamily: RwFonts.display, fontSize: 19, fontWeight: FontWeight.w500, color: RwColors.text, letterSpacing: -0.8)),
               const SizedBox(height: 2),
               Text(cat.intro, style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.35)),
               const SizedBox(height: 10),
@@ -88,7 +88,7 @@ class StrengthScreen extends StatelessWidget {
             ],
             const SizedBox(height: 8),
             Text('Pijn bij een oefening? Stop ermee. Twijfel je, vraag een fysiotherapeut.',
-                style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ],
         ),
       );
@@ -220,17 +220,17 @@ class _RoutinePlayerScreenState extends State<RoutinePlayerScreen> {
                 Icon(Icons.check_circle, color: RwColors.good, size: 72),
                 const SizedBox(height: 12),
                 const Text('Goed gedaan!',
-                    textAlign: TextAlign.center, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 32, fontWeight: FontWeight.w800)),
+                    textAlign: TextAlign.center, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 32, fontWeight: FontWeight.w500, letterSpacing: -1.3)),
                 Text('${(widget.routine.totalSeconds / 60).round()} minuten ${widget.routine.title.toLowerCase()}.',
                     textAlign: TextAlign.center, style: TextStyle(color: RwColors.muted)),
               ] else ...[
                 Text(_p.resting ? 'PAUZE' : (c.side == null ? 'NU' : 'NU · ${c.side!.toUpperCase()}'),
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: _p.resting ? RwColors.good : RwColors.accent, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                    style: TextStyle(color: _p.resting ? RwColors.good : RwColors.accent, fontWeight: FontWeight.w600, letterSpacing: 0)),
                 const SizedBox(height: 6),
                 Text(_p.resting ? 'Hierna: ${n?.name ?? ''}' : c.name,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w800, height: 1.15)),
+                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, height: 1.15, letterSpacing: -1.1)),
                 const SizedBox(height: 10),
                 Center(
                   child: _CountdownRing(
@@ -241,7 +241,7 @@ class _RoutinePlayerScreenState extends State<RoutinePlayerScreen> {
                       fit: BoxFit.scaleDown,
                       child: Text(Fmt.duration(_p.remaining.ceil()),
                           style: TextStyle(
-                              fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 72, fontWeight: FontWeight.w800, color: _p.resting ? RwColors.good : RwColors.text)),
+                              fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 72, fontWeight: FontWeight.w500, color: _p.resting ? RwColors.good : RwColors.text, letterSpacing: -2.9)),
                     ),
                   ),
                 ),

@@ -49,7 +49,7 @@ class _RoutePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final bg = Paint()..color = RwColors.surfaceHigh;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(12)),
+      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(RwRadius.s)),
       bg,
     );
     if (points.length < 2) return;

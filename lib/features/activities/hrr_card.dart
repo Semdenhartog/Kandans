@@ -32,7 +32,7 @@ class HrrCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                   Text('−${r.drop}',
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 30, fontWeight: FontWeight.w800, color: c)),
+                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 30, fontWeight: FontWeight.w500, color: c, letterSpacing: -1.2)),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Padding(
@@ -50,12 +50,12 @@ class HrrCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     '${tr('Laatste metingen')}: ${all.reversed.take(8).map((x) => '−${x.drop}').join(' · ')}',
-                    style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                    style: TextStyle(color: RwColors.subtle, fontSize: 13),
                   ),
                 ],
                 const SizedBox(height: 6),
                 Text(tr('Je doet de test na een run met hartslagband: Kadans vraagt dan een minuut rustig te staan.'),
-                    style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.35)),
+                    style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.35)),
               ]),
             ),
           );

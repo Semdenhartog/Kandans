@@ -104,7 +104,7 @@ class _RecordCelebrationScreenState extends State<RecordCelebrationScreen> {
               ),
               Text(widget.records.length == 1 ? tr('NIEUW RECORD') : trf('{n} NIEUWE RECORDS', {'n': widget.records.length}),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: _gold, fontWeight: FontWeight.w800, letterSpacing: 3, fontSize: 13)),
+                  style: const TextStyle(color: _gold, fontWeight: FontWeight.w600, letterSpacing: 0, fontSize: 13)),
               const SizedBox(height: 16),
               Center(
                 child: AspectRatio(
@@ -170,21 +170,21 @@ class _RecordCard extends StatelessWidget {
         Row(children: [
           Image.asset('assets/logo/mark.png', height: 26, errorBuilder: (_, _, _) => const SizedBox(height: 26)),
           const SizedBox(width: 10),
-          const Text('KADANS', style: TextStyle(color: gold, fontFamily: RwFonts.display, fontWeight: FontWeight.w800, letterSpacing: 5)),
+          const Text('KADANS', style: TextStyle(color: gold, fontFamily: RwFonts.display, fontWeight: FontWeight.w500, letterSpacing: 0)),
           const Spacer(),
-          Text(Fmt.dateLong(date), style: TextStyle(color: light.withValues(alpha: 0.7), fontSize: 12)),
+          Text(Fmt.dateLong(date), style: TextStyle(color: light.withValues(alpha: 0.7), fontSize: 13)),
         ]),
         const Spacer(),
         const Wolkje(size: 72, mood: WolkjeMood.blij, opensCoach: true),
         const SizedBox(height: 8),
         Text(tr('Persoonlijk record'), style: TextStyle(color: light.withValues(alpha: 0.85), fontSize: 16, fontWeight: FontWeight.w600)),
         Text(main.label,
-            style: const TextStyle(color: Colors.white, fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 34, height: 1.1)),
+            style: const TextStyle(color: Colors.white, fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 34, height: 1.1, letterSpacing: -1.4)),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
           child: Text(Fmt.duration(main.seconds),
-              style: TextStyle(color: light, fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: story ? 92 : 80, height: 1.05)),
+              style: TextStyle(color: light, fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: story ? 92 : 80, height: 1.05)),
         ),
         Text(Fmt.pace(main.seconds / (main.meters / 1000)),
             style: TextStyle(color: light.withValues(alpha: 0.75), fontSize: 15, fontFeatures: rwTnum)),
@@ -206,7 +206,7 @@ class _RecordCard extends StatelessWidget {
             ),
         ],
         const Spacer(flex: 2),
-        Text(tr('Gelopen met Kadans'), style: TextStyle(color: light.withValues(alpha: 0.6), fontSize: 12, letterSpacing: 1)),
+        Text(tr('Gelopen met Kadans'), style: TextStyle(color: light.withValues(alpha: 0.6), fontSize: 13, letterSpacing: 0)),
       ]),
     );
   }

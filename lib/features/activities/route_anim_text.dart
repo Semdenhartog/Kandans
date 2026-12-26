@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme.dart';
+
 import 'route_anim_data.dart';
 
 /// Tekst voor de routevideo: opmaak, schaduw (bij een foto erachter) en een bewaarplaats voor opgemaakte tekst.
@@ -10,11 +12,11 @@ class RouteAnimText {
 
 
   TextStyle mono(double size, {Color color = raMute}) => TextStyle(
-      fontFamily: 'KadansMono', fontSize: size, letterSpacing: 3, color: color, height: 1, shadows: photo ? shade : null);
+      fontFamily: RwFonts.body, fontSize: size, letterSpacing: 0, color: color, height: 1, shadows: photo ? shade : null);
 
   TextStyle num(double size, {Color color = raCream}) => TextStyle(
-        fontFamily: 'Saira',
-        fontWeight: FontWeight.w800,
+        fontFamily: RwFonts.display,
+        fontWeight: FontWeight.w600,
         fontSize: size,
         color: color,
         height: 1,

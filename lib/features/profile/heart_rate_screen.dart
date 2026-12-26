@@ -95,7 +95,7 @@ class _HeartRateScreenState extends State<HeartRateScreen> {
                           Icon(Icons.favorite, color: bpm == null ? RwColors.subtle : RwColors.danger, size: 36),
                           const SizedBox(width: 12),
                           Text(bpm == null ? '–' : '$bpm',
-                              style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 48, fontWeight: FontWeight.w800)),
+                              style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 48, fontWeight: FontWeight.w500, letterSpacing: -1.9)),
                           const SizedBox(width: 6),
                           Text('bpm', style: TextStyle(color: RwColors.muted)),
                           const Spacer(),
@@ -202,7 +202,7 @@ class _HeartRateScreenState extends State<HeartRateScreen> {
           Text(
             'Werkt met banden die standaard Bluetooth-hartslag uitzenden, zoals Polar H9/H10, Garmin HRM-Dual, Wahoo TICKR en Coros. '
             'Een horloge kan dit soms ook (zet "hartslag uitzenden" aan op je horloge).',
-            style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.4),
+            style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
           ),
         ],
       ),
@@ -280,7 +280,7 @@ class _StrideSensorCardState extends State<_StrideSensorCard> {
                 Icon(Icons.directions_run, color: cad == null ? RwColors.subtle : RwColors.accent, size: 32),
                 const SizedBox(width: 12),
                 Text(cad == null ? '–' : '$cad',
-                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 40, fontWeight: FontWeight.w800)),
+                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 40, fontWeight: FontWeight.w500, letterSpacing: -1.6)),
                 const SizedBox(width: 6),
                 Text(tr('stappen/min'), style: TextStyle(color: RwColors.muted)),
               ]),
@@ -326,7 +326,7 @@ class _StrideSensorCardState extends State<_StrideSensorCard> {
               const SizedBox(height: 6),
               Text(
                 tr('Werkt met Stryd, Polar Stride, Garmin- en Wahoo-voetsensoren. Een Wahoo TICKR X of Garmin HRM-Pro als hartslagband geeft de cadans vaak al vanzelf door.'),
-                style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.4),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
               ),
             ],
           ),

@@ -122,16 +122,15 @@ Future<void> _loadFonts() async {
     await l.load();
   }
 
-  await family('Saira', ['assets/fonts/Saira-Bold.ttf', 'assets/fonts/Saira-ExtraBold.ttf']);
-  await family('DMSans', [
-    'assets/fonts/DMSans-Regular.ttf',
-    'assets/fonts/DMSans-Medium.ttf',
-    'assets/fonts/DMSans-SemiBold.ttf',
-    'assets/fonts/DMSans-Bold.ttf',
-  ]);
-  await family('KadansMono', ['assets/fonts/DejaVuSansMono.ttf']);
-  // Ook de standaardletter (Roboto) laten wijzen naar DM Sans, zodat er geen blokjes staan.
-  await family('Roboto', ['assets/fonts/DMSans-Regular.ttf', 'assets/fonts/DMSans-Bold.ttf']);
+  const files = [
+    'assets/fonts/SchibstedGrotesk-Regular.ttf',
+    'assets/fonts/SchibstedGrotesk-Medium.ttf',
+    'assets/fonts/SchibstedGrotesk-SemiBold.ttf',
+    'assets/fonts/SchibstedGrotesk-Bold.ttf',
+  ];
+  await family('Schibsted', files);
+  // Ook de standaardletter (Roboto), zodat er geen blokjes staan.
+  await family('Roboto', files);
   final root = Platform.environment['FLUTTER_ROOT'];
   if (root != null) {
     final icons = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
@@ -456,8 +455,6 @@ class _FakeJoined extends JoinedChallenges {
 
 Future<void> _shot(WidgetTester tester, String name, Widget screen,
     {double height = 2400, bool nav = false, void Function()? after, Future<void> Function(WidgetTester)? act, bool images = false, double textScale = 1, bool emptyPlan = false, bool newUser = false, bool wornShoe = false, bool notInCommunity = false, bool dark = false, int navIndex = 0, List<Override> extra = const []}) async {
-  RwColors.use(dark ? rwZandAvond : rwZand);
-  addTearDown(() => RwColors.use(rwZand));
   tester.view.physicalSize = Size(_w * 2, height * 2);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);

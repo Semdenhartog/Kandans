@@ -290,7 +290,7 @@ class _BetCard extends StatelessWidget {
               Text(trf('Inzet: {inzet}', {'inzet': b.stake}), style: TextStyle(color: RwColors.muted, fontSize: 13)),
             ]),
           ),
-          Text(status, style: TextStyle(color: b.finished && leading ? RwColors.good : RwColors.subtle, fontSize: 12, fontWeight: FontWeight.w600)),
+          Text(status, style: TextStyle(color: b.finished && leading ? RwColors.good : RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w600)),
         ]),
         if (!b.open) ...[
           const SizedBox(height: 12),
@@ -605,11 +605,11 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
                           SizedBox(
                             width: 28,
                             child: Text('${i + 1}',
-                                style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, color: i == 0 ? RwColors.accent : RwColors.subtle)),
+                                style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, color: i == 0 ? RwColors.accent : RwColors.subtle)),
                           ),
                           RunnerAvatar(r.nickname, size: 34),
                           const SizedBox(width: 10),
-                          Expanded(child: Text(r.isMe ? '${r.nickname} (${tr('jij')})' : r.nickname, style: TextStyle(fontWeight: r.isMe ? FontWeight.w800 : FontWeight.w600))),
+                          Expanded(child: Text(r.isMe ? '${r.nickname} (${tr('jij')})' : r.nickname, style: TextStyle(fontWeight: r.isMe ? FontWeight.w600 : FontWeight.w600))),
                           Text(Fmt.km((_month ? r.monthKm : r.weekKm) * 1000, decimals: 1), style: const TextStyle(fontWeight: FontWeight.w700, fontFeatures: rwTnum)),
                         ]),
                       ),
@@ -634,7 +634,7 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(tr('Alleen runs die je met Kadans opneemt of zelf toevoegt tellen mee (geen Strava).'),
-                    style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                    style: TextStyle(color: RwColors.subtle, fontSize: 13)),
               ]),
             ),
     );
@@ -662,7 +662,7 @@ class _GroupRunTile extends StatelessWidget {
         Row(children: [
           Icon(Icons.event_outlined, size: 18, color: RwColors.accent),
           const SizedBox(width: 8),
-          Expanded(child: Text(when, style: const TextStyle(fontWeight: FontWeight.w800))),
+          Expanded(child: Text(when, style: const TextStyle(fontWeight: FontWeight.w600))),
           if (onDelete != null)
             IconButton(
               tooltip: tr('Schrappen'),
@@ -679,7 +679,7 @@ class _GroupRunTile extends StatelessWidget {
               ? tr('Nog niemand aangemeld.')
               : trf('{n} komen: {namen}', {'n': r.going, 'namen': r.goingNames.join(', ')}) +
                   (r.notGoing > 0 ? ' · ${trf('{n} kunnen niet', {'n': r.notGoing})}' : ''),
-          style: TextStyle(color: RwColors.subtle, fontSize: 12.5, height: 1.4),
+          style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
         ),
         const SizedBox(height: 6),
         Row(children: [
@@ -741,7 +741,7 @@ class _PlanGroupRunSheetState extends State<_PlanGroupRunSheet> {
   Widget build(BuildContext context) => Padding(
         padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(tr('Groepsrun plannen'), style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w800)),
+          Text(tr('Groepsrun plannen'), style: TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
           const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: _pickDate,

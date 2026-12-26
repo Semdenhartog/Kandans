@@ -117,7 +117,7 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
         if (shown != total)
           Padding(
             padding: const EdgeInsets.only(top: 6),
-            child: Text('$shown van $total routes', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+            child: Text('$shown van $total routes', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ),
       ],
     );
@@ -333,7 +333,7 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
                               ),
                               child: Text(
                                 'Beste moment ${Fmt.time(bests[r.id]!.start)} · ${bests[r.id]!.score}',
-                                style: TextStyle(color: RwColors.accentLight, fontSize: 12, fontWeight: FontWeight.w700),
+                                style: TextStyle(color: RwColors.accentLight, fontSize: 13, fontWeight: FontWeight.w700),
                               ),
                             ),
                           ],
@@ -443,9 +443,9 @@ class _CreateTile extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(icon, color: fg, size: 26),
               const SizedBox(height: 10),
-              Text(title, style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 18, color: fg, height: 1.1)),
+              Text(title, style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 18, color: fg, height: 1.1, letterSpacing: -0.7)),
               const SizedBox(height: 4),
-              Text(text, style: TextStyle(fontSize: 12.5, color: sub, height: 1.3)),
+              Text(text, style: TextStyle(fontSize: 13, color: sub, height: 1.3)),
             ]),
           ),
         ),

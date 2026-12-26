@@ -102,7 +102,7 @@ class MonthChallengeCard extends ConsumerWidget {
                       ? Icon(Icons.emoji_events, color: RwColors.accent, size: 36)
                       : Text(
                           '${(f * 100).round()}%',
-                          style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800),
+                          style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9),
                         ),
                 ),
               ),
@@ -121,19 +121,19 @@ class MonthChallengeCard extends ConsumerWidget {
                       baseline: TextBaseline.alphabetic,
                       child: OdometerIn(
                         done.toStringAsFixed(done < 100 ? 1 : 0).replaceAll('.', ','),
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w800, color: RwColors.accent),
+                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.1),
                       ),
                     ),
                     TextSpan(
                       text: ' / ${target.round()} km',
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 18, fontWeight: FontWeight.w800, color: RwColors.muted),
+                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 18, fontWeight: FontWeight.w500, color: RwColors.muted, letterSpacing: -0.7),
                     ),
                   ]),
                 ),
                 const SizedBox(height: 4),
                 Text(p.statusText, style: const TextStyle(height: 1.4)),
                 const SizedBox(height: 4),
-                Text('Tik om je doel aan te passen', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                Text('Tik om je doel aan te passen', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
               ],
             ),
           ),
@@ -218,12 +218,12 @@ class _GoalSheetState extends State<_GoalSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text('Je doel voor ${_monthName(DateTime.now())}',
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, fontFamily: RwFonts.display, fontFeatures: rwTnum)),
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -0.8)),
             const SizedBox(height: 16),
             Center(
               child: Text(
                 '${_km.round()} km',
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 44, fontWeight: FontWeight.w800, color: RwColors.accent),
+                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 44, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.8),
               ),
             ),
             Slider(

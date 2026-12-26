@@ -13,6 +13,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/disk_image_cache.dart';
 import '../../core/format.dart';
 import '../../core/i18n.dart';
+import '../../shared/film.dart';
 import '../../core/theme.dart';
 import '../../data/services/race_calendar_service.dart';
 import '../../domain/race_calendar.dart';
@@ -55,9 +56,10 @@ class AerialHeader extends StatelessWidget {
   final int zoom;
   final bool credit;
 
-  String get _fallback => switch (kind) {
-        RaceKind.cross || RaceKind.trail => 'assets/foto/mist.jpg',
-        RaceKind.marathon || RaceKind.halve => 'assets/foto/vondelpark.jpg', _ => 'assets/foto/heide.jpg',
+  Film get _fallback => switch (kind) {
+        RaceKind.cross || RaceKind.trail => Film.bos,
+        RaceKind.marathon || RaceKind.halve => Film.goud,
+        _ => Film.zon,
       };
 
   @override
@@ -89,7 +91,7 @@ class AerialHeader extends StatelessWidget {
         }
       }
       return Stack(fit: StackFit.expand, clipBehavior: Clip.hardEdge, children: [
-        Image.asset(_fallback, fit: BoxFit.cover, semanticLabel: 'Beeld bij de wedstrijd'),
+        FilmPhoto(_fallback),
         ...tiles,
         // Warm, donker verloop: luxe en leesbaar.
         const DecoratedBox(
@@ -106,7 +108,7 @@ class AerialHeader extends StatelessWidget {
           const Positioned(
             right: 8,
             bottom: 4,
-            child: Text('Luchtfoto © Beeldmateriaal Nederland', style: TextStyle(color: Color(0xB3FFFFFF), fontSize: 9.5)),
+            child: Text('Luchtfoto © Beeldmateriaal Nederland', style: TextStyle(color: Color(0xB3FFFFFF), fontSize: 13)),
           ),
       ]);
     });
@@ -124,7 +126,7 @@ class _DateBadge extends StatelessWidget {
         decoration: BoxDecoration(color: _ink.withValues(alpha: 0.82), borderRadius: BorderRadius.circular(RwRadius.s)),
         child: Text(
           DateFormat('d MMM y', _loc()).format(date).replaceAll('.', '').toUpperCase(),
-          style: SectionLabel.style(color: _gold).copyWith(fontWeight: FontWeight.w700, fontSize: 11.5),
+          style: SectionLabel.style(color: _gold).copyWith(fontWeight: FontWeight.w700, fontSize: 13),
         ),
       );
 }
@@ -136,7 +138,7 @@ class _KindTag extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(color: _gold, borderRadius: BorderRadius.circular(RwRadius.s)),
-        child: Text(raceKindLabel(kind).toUpperCase(), style: SectionLabel.style(color: _ink).copyWith(fontWeight: FontWeight.w700, fontSize: 10.5)),
+        child: Text(raceKindLabel(kind).toUpperCase(), style: SectionLabel.style(color: _ink).copyWith(fontWeight: FontWeight.w700, fontSize: 13)),
       );
 }
 
@@ -149,7 +151,7 @@ class _StatusDot extends StatelessWidget {
     return Row(mainAxisSize: MainAxisSize.min, children: [
       Container(width: 7, height: 7, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
       const SizedBox(width: 6),
-      Text(raceStatusLabel(status), style: TextStyle(color: RwColors.muted, fontSize: 12.5)),
+      Text(raceStatusLabel(status), style: TextStyle(color: RwColors.muted, fontSize: 13)),
     ]);
   }
 }
@@ -184,13 +186,13 @@ class RaceCard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(race.name, maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 18, color: RwColors.text, height: 1.15)),
+                  style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 18, color: RwColors.text, height: 1.15, letterSpacing: -0.7)),
               if (where.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 Row(children: [
                   Icon(Icons.place_outlined, size: 15, color: RwColors.accent),
                   const SizedBox(width: 4),
-                  Expanded(child: Text(where, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: RwColors.muted))),
+                  Expanded(child: Text(where, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, color: RwColors.muted))),
                 ]),
               ],
               const SizedBox(height: 6),
@@ -390,7 +392,7 @@ class _RaceCalendarScreenState extends ConsumerState<RaceCalendarScreen> {
             padding: const EdgeInsets.only(top: 20),
             child: Text(
               tr('Bron: officiële bekendmakingen van gemeenten (open data). Kijk voor inschrijven en afstanden altijd op de site van de organisatie.'),
-              style: TextStyle(color: RwColors.subtle, fontSize: 12.5, height: 1.4),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
             ),
           );
         }
@@ -439,7 +441,7 @@ class RaceDetailScreen extends StatelessWidget {
                   Text(r.name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 30, height: 1.05, color: Colors.white)),
+                      style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 30, height: 1.05, color: Colors.white, letterSpacing: -1.2)),
                 ]),
               ),
             ]),
@@ -494,7 +496,7 @@ class RaceDetailScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               tr('Gevonden in de officiële bekendmakingen van de gemeente (open data). Datum en plaats komen uit de vergunning; controleer ze op de site van de organisatie.'),
-              style: TextStyle(color: RwColors.subtle, fontSize: 12.5, height: 1.4),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
             ),
           ]),
         ),

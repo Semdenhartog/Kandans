@@ -315,9 +315,9 @@ class _ShareStudioScreenState extends State<ShareStudioScreen> {
               style: TextStyle(
                 fontFamily: RwFonts.body,
                 color: c.withValues(alpha: 0.85),
-                fontSize: 10,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.4,
+                letterSpacing: 0,
                 shadows: shadows,
               ),
             ),
@@ -329,11 +329,10 @@ class _ShareStudioScreenState extends State<ShareStudioScreen> {
               fontFamily: RwFonts.display,
               fontFeatures: rwTnum,
               fontSize: 30,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w500,
               height: 1.1,
               color: c,
-              shadows: shadows,
-            ),
+              shadows: shadows, letterSpacing: -1.2),
           ),
         ],
       );
@@ -369,10 +368,9 @@ class _ShareStudioScreenState extends State<ShareStudioScreen> {
               fontFamily: RwFonts.display,
               color: c,
               fontSize: 24,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w500,
               height: 1.1,
-              shadows: shadows,
-            ),
+              shadows: shadows, letterSpacing: -1.0),
           ),
         );
       case StudioPart.logo:
@@ -415,7 +413,7 @@ class _ShareStudioScreenState extends State<ShareStudioScreen> {
             child: Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(RwRadius.s),
                 border: Border.all(color: selected ? const Color(0xE6FFFFFF) : const Color(0x00FFFFFF), width: 1),
               ),
               child: _content(p),

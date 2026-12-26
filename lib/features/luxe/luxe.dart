@@ -76,7 +76,7 @@ class LuxeBadge extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(locked ? Icons.lock : Icons.auto_awesome, size: 10, color: _ink),
           const SizedBox(width: 3),
-          const Text('LUXE', style: TextStyle(color: _ink, fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 0.8)),
+          const Text('LUXE', style: TextStyle(color: _ink, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0)),
         ]),
       );
 }
@@ -90,8 +90,8 @@ Future<bool> showLuxeSheet(BuildContext context, WidgetRef ref) async {
     backgroundColor: const Color(0xFF0D0B08),
     // Altijd donker en goud, ook als de app licht staat.
     builder: (_) => DefaultTextStyle.merge(
-      style: TextStyle(color: rwZandAvond.text),
-      child: IconTheme.merge(data: IconThemeData(color: rwZandAvond.text), child: const _LuxeSheet()),
+      style: TextStyle(color: RwColors.text),
+      child: IconTheme.merge(data: IconThemeData(color: RwColors.text), child: const _LuxeSheet()),
     ),
   );
   return ok ?? false;
@@ -179,11 +179,11 @@ class _LuxeSheetState extends ConsumerState<_LuxeSheet> {
               shaderCallback: (r) => const LinearGradient(colors: [Color(0xFFF3DC95), luxeGold, Color(0xFF9C7A2E)]).createShader(r),
               child: const Text('Luxe-ontwerpen',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: RwFonts.display, fontSize: 30, fontWeight: FontWeight.w800)),
+                  style: TextStyle(fontFamily: RwFonts.display, fontSize: 30, fontWeight: FontWeight.w500, letterSpacing: -1.2)),
             ),
             const SizedBox(height: 6),
             Text('Voor je routeposters en deelkaarten. Eenmalig, voor altijd van jou.',
-                textAlign: TextAlign.center, style: TextStyle(color: rwZandAvond.muted, height: 1.4)),
+                textAlign: TextAlign.center, style: TextStyle(color: RwColors.muted, height: 1.4)),
             const SizedBox(height: 18),
             SizedBox(
               height: 150,
@@ -199,7 +199,7 @@ class _LuxeSheetState extends ConsumerState<_LuxeSheet> {
                       child: SizedBox(width: 96, height: 120, child: RoutePosterArt(data: sample, style: st)),
                     ),
                     const SizedBox(height: 6),
-                    Text(st.label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                    Text(st.label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                   ]);
                 },
               ),
@@ -225,7 +225,7 @@ class _LuxeSheetState extends ConsumerState<_LuxeSheet> {
                 backgroundColor: luxeGold,
                 foregroundColor: _ink,
                 minimumSize: const Size.fromHeight(54),
-                textStyle: const TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w800, fontSize: 16),
+                textStyle: const TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w600, fontSize: 16),
               ),
               onPressed: _busy || !available ? null : _buy,
               child: _busy
@@ -250,7 +250,7 @@ class _LuxeSheetState extends ConsumerState<_LuxeSheet> {
             if (available)
               TextButton(
                 onPressed: _busy ? null : _restore,
-                child: Text('Aankoop herstellen', style: TextStyle(color: rwZandAvond.subtle)),
+                child: Text('Aankoop herstellen', style: TextStyle(color: RwColors.subtle)),
               ),
           ],
         ),

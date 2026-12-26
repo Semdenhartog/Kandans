@@ -21,7 +21,7 @@ class ConfigMissingApp extends StatelessWidget {
               children: [
                 Text(
                   'Kadans is nog niet ingesteld',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, fontFamily: RwFonts.display, fontFeatures: rwTnum),
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -1.0),
                 ),
                 SizedBox(height: 12),
                 Text(

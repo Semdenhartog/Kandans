@@ -267,7 +267,7 @@ Future<void> sendRouteToWatch(BuildContext context, RunRoute r, {VoidCallback? o
                       CircleAvatar(
                         radius: 12,
                         backgroundColor: RwColors.surfaceHigh,
-                        child: Text('${i + 1}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                        child: Text('${i + 1}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                       ),
                       const SizedBox(width: 10),
                       Expanded(child: Text(current.steps[i], style: TextStyle(color: RwColors.muted, height: 1.45))),
@@ -410,7 +410,7 @@ Future<void> _askIfItArrived(BuildContext context, WatchBrand brand) async {
                   CircleAvatar(
                     radius: 12,
                     backgroundColor: RwColors.surfaceHigh,
-                    child: Text('${i + 1}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                    child: Text('${i + 1}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   ),
                   const SizedBox(width: 10),
                   Expanded(child: Text(tips[i], style: TextStyle(color: RwColors.muted, height: 1.45))),

@@ -37,7 +37,7 @@ class AgainCard extends ConsumerWidget {
             Text(last.route.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontFamily: RwFonts.display, fontSize: 18, fontWeight: FontWeight.w800)),
+                style: const TextStyle(fontFamily: RwFonts.display, fontSize: 18, fontWeight: FontWeight.w500, letterSpacing: -0.7)),
             const SizedBox(height: 2),
             Text(
               '${Fmt.km(last.route.distanceMeters, decimals: 1)} · ${daysAgoWords(days)} in ${Fmt.duration(last.run.movingTimeSeconds)}'
@@ -126,7 +126,7 @@ class GoldenHourCard extends ConsumerWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(active ? 'Nu! Tot ${Fmt.time(g.end)}' : '$part ${Fmt.time(g.start)}–${Fmt.time(g.end)}',
-                style: const TextStyle(fontFamily: RwFonts.display, fontSize: 18, fontWeight: FontWeight.w800)),
+                style: const TextStyle(fontFamily: RwFonts.display, fontSize: 18, fontWeight: FontWeight.w500, letterSpacing: -0.7)),
             const SizedBox(height: 2),
             Text(
               s == null
@@ -138,7 +138,7 @@ class GoldenHourCard extends ConsumerWidget {
               Padding(
                 padding: EdgeInsets.only(top: 2),
                 child: Text('Na zonsondergang wordt het snel donker: neem een lampje mee.',
-                    style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                    style: TextStyle(color: RwColors.subtle, fontSize: 13)),
               ),
           ]),
         ),
@@ -268,7 +268,7 @@ class YearGoalCard extends ConsumerWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Text('${done.round()}',
-              style: const TextStyle(fontFamily: RwFonts.display, fontSize: 30, fontWeight: FontWeight.w800, fontFeatures: rwTnum)),
+              style: const TextStyle(fontFamily: RwFonts.display, fontSize: 30, fontWeight: FontWeight.w500, fontFeatures: rwTnum, letterSpacing: -1.2)),
           Text(' / ${target.round()} km', style: TextStyle(color: RwColors.muted, fontSize: 16)),
         ]),
         const SizedBox(height: 8),
@@ -291,7 +291,7 @@ class YearGoalCard extends ConsumerWidget {
           style: TextStyle(color: RwColors.muted, height: 1.4),
         ),
         const SizedBox(height: 6),
-        Text(monthClimbText(runs, now), style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.4)),
+        Text(monthClimbText(runs, now), style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4)),
       ]),
     );
   }

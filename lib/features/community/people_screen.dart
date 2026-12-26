@@ -139,7 +139,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
         contentPadding: EdgeInsets.symmetric(horizontal: 16),
         leading: RunnerAvatar(p.nickname),
         title: Text(p.nickname, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w600)),
-        subtitle: subtitle == null ? null : Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+        subtitle: subtitle == null ? null : Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
         trailing: trailing ?? _followButton(p),
         onTap: () async {
           await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => RunnerProfileScreen(nickname: p.nickname)));
@@ -228,7 +228,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
             padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: Text(
               tr('Anderen zien alleen je bijnaam. Je deelt een run pas als je dat zelf kiest, zonder hartslag en zonder begin en eind van je route.'),
-              style: TextStyle(color: RwColors.subtle, fontSize: 12.5, height: 1.4),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
             ),
           ),
         ],

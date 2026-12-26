@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/i18n.dart';
 import '../../core/theme.dart';
+import '../../shared/film.dart';
 import '../../domain/run_helpers.dart' show sunTimes;
 import '../../data/models/models.dart';
 import '../../shared/art/tilt.dart';
@@ -23,108 +24,21 @@ bool isFoggy(HourWeather? w) {
   return c == 3 || c == 45 || c == 48 || (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || (w.precipitationProbability ?? 0) >= 50;
 }
 
-/// Welke sfeerfoto bij het weer van nu hoort: 's nachts zwart-wit bos, bij regen een nat bospad, bij mist de mistfoto,
-/// bij vorst een bevroren veld en anders de heide.
-String sceneFoto(HourWeather? w) {
-  if (w == null) return 'assets/foto/heide.jpg';
-  final c = w.weatherCode ?? 0, rain = (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || (w.precipitationProbability ?? 0) >= 50;
-  if (!w.isDay) return 'assets/foto/mist_zw.jpg';
-  if (rain) return 'assets/foto/regen.jpg';
-  if (isFoggy(w)) return 'assets/foto/mist.jpg';
-  return (w.feelsLike ?? w.temperature) <= 2 ? 'assets/foto/vorst.jpg' : 'assets/foto/heide.jpg';
-}
-
-/// Het beeld bovenaan Vandaag: een sfeerfoto met daarin je groet en het advies van vandaag.
-/// De advieskaart ligt er half overheen.
+/// Kop van Vandaag als er vandaag geen loopmoment meer is.
 class TodayScene extends StatelessWidget {
-  const TodayScene({required this.greeting, required this.subLine, this.line, this.weather, this.onSpeak, this.overlap = 64, this.peek});
-  final String greeting;
-  final String subLine;
-  final String? line;
+  const TodayScene({super.key, required this.greeting, required this.subLine, this.weather});
+  final String greeting, subLine;
   final HourWeather? weather;
-  final VoidCallback? onSpeak;
-  final double overlap;
-  final Widget? peek;
 
   @override
-  Widget build(BuildContext context) {
-    final w = weather;
-    final night = w != null && !w.isDay;
-    final sky = night
-        ? [Color(0xFF12151C), Color(0xFF2A2721), Color(0xFF3A3226)]
-        : [Color(0xFF4F5A55), Color(0xFF8C8670), Color(0xFFCDB68E)];
-    const white = Color(0xFFFFFBF3);
-    return Semantics(
-      container: true,
-      label: '$greeting ${line ?? ''}',
-      child: Container(
-        constraints: BoxConstraints(minHeight: 250 + overlap),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(RwRadius.l),
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: sky),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Stack(children: [
-          // Sfeerfoto (zoals op kadans.fit), gekozen op het weer van nu (zie sceneFoto).
-          Positioned.fill(
-            child: Image.asset(
-              sceneFoto(w),
-              fit: BoxFit.cover,
-              alignment: Alignment(0, -0.1),
-              color: night ? Colors.black.withValues(alpha: 0.45) : null,
-              colorBlendMode: night ? BlendMode.darken : null,
-              errorBuilder: (_, _, _) => SizedBox.shrink(),
-            ),
-          ),
-          // Donker verloop boven- en onderin, zodat de witte tekst altijd leesbaar is (ook in de zon).
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.black.withValues(alpha: 0.5), Colors.black.withValues(alpha: 0.05), Colors.transparent],
-                  stops: [0, 0.6, 1],
-                ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(18, 10, 6, (peek == null ? 18 : 58) + overlap),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                Expanded(child: Text(subLine.toUpperCase(), maxLines: 2, style: SectionLabel.style(color: white.withValues(alpha: 0.8)).copyWith(fontSize: 10.5))),
-                MeButton(color: white),
-              ]),
-              SizedBox(height: 14),
-              StaggerIn(
-                index: 0,
-                child: Text(greeting,
-                    style: TextStyle(
-                        fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 34, fontWeight: FontWeight.w700, height: 1.02, letterSpacing: -0.4, color: white)),
-              ),
-              if (line != null) ...[
-                SizedBox(height: 10),
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Expanded(
-                    child: Text(line!, style: TextStyle(fontSize: 15.5, height: 1.4, fontWeight: FontWeight.w500, color: white.withValues(alpha: 0.92))),
-                  ),
-                  if (onSpeak != null)
-                    IconButton(
-                      tooltip: tr('Voorlezen'),
-                      visualDensity: VisualDensity.compact,
-                      icon: Icon(Icons.volume_up_outlined, color: white.withValues(alpha: 0.85)),
-                      onPressed: onSpeak,
-                    ),
-                ]),
-              ],
-            ]),
-          ),
-          if (peek != null) Positioned(right: 30, bottom: overlap - 4, child: peek!),
-        ]),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => FilmHero(
+        film: Film.forWeather(weather),
+        height: 300,
+        size: 44,
+        title: greeting,
+        sub: subLine,
+        top: const Row(mainAxisAlignment: MainAxisAlignment.end, children: [MeButton()]),
+      );
 }
 
 /// De advieskaart kantelt een fractie mee met de telefoon (3D-gevoel). Uit bij "minder beweging":
@@ -194,12 +108,12 @@ class FactRow extends StatelessWidget {
           for (final (label, value) in facts)
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(label.toUpperCase(), style: SectionLabel.style(color: RwColors.subtle).copyWith(fontSize: 11)),
+                Text(label, style: SectionLabel.style(color: RwColors.subtle).copyWith(fontSize: 13)),
                 SizedBox(height: 3),
                 Text(value,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 19, fontWeight: FontWeight.w700, color: RwColors.text)),
+                    style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 19, fontWeight: FontWeight.w500, color: RwColors.text, letterSpacing: -0.8)),
               ]),
             ),
         ]),

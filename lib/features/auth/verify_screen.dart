@@ -85,7 +85,7 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
           autofillHints: [AutofillHints.oneTimeCode],
           inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(8)],
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 28, letterSpacing: 8, fontWeight: FontWeight.w700),
+          style: TextStyle(fontSize: 28, letterSpacing: 0, fontWeight: FontWeight.w700),
           decoration: InputDecoration(hintText: tr('123456')),
           onSubmitted: (_) => _verify(),
         ),

@@ -89,7 +89,7 @@ class _LockScreen extends ConsumerWidget {
               const SizedBox(height: 20),
               const Text('Kadans is vergrendeld',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w800)),
+                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w500, letterSpacing: -1.0)),
               const SizedBox(height: 8),
               Text('Gebruik je vingerafdruk, of de pincode van je telefoon.',
                   textAlign: TextAlign.center, style: TextStyle(color: RwColors.muted)),

@@ -221,7 +221,7 @@ class _ReadinessRow extends ConsumerWidget {
                       backgroundColor: RwColors.bar,
                     ),
                   ),
-                  Text('${v.round()}', style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, color: color, fontSize: 17)),
+                  Text('${v.round()}', style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, color: color, fontSize: 17)),
                 ],
               ),
             ),
@@ -231,10 +231,10 @@ class _ReadinessRow extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Klaar-score', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                Text('Klaar-score', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                 Text(ready.title, style: const TextStyle(fontWeight: FontWeight.w700)),
                 if (!hasBody && Platform.isAndroid)
-                  Text('Tik om slaap en HRV van je horloge mee te nemen', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                  Text('Tik om slaap en HRV van je horloge mee te nemen', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
               ],
             ),
           ),
@@ -259,7 +259,7 @@ class _ReadinessSheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Klaar-score ${ready.score}', style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800)),
+            Text('Klaar-score ${ready.score}', style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
             Text(ready.title, style: TextStyle(color: _scoreColor(ready.score), fontWeight: FontWeight.w600)),
             const SizedBox(height: 12),
             for (final f in ready.factors)
@@ -280,7 +280,7 @@ class _ReadinessSheet extends ConsumerWidget {
             Text(
               'De score begint bij 70 en gaat omhoog of omlaag door je slaap, rusthartslag en HRV (vergeleken met jouw normaal) '
               'en hoeveel herstel je nog nodig hebt. Het is een hulpmiddel: luister ook naar je lichaam.',
-              style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.4),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
             ),
             if (!hasBody && Platform.isAndroid) ...[
               const SizedBox(height: 14),
@@ -304,7 +304,7 @@ class _ReadinessSheet extends ConsumerWidget {
               const SizedBox(height: 4),
               Text(
                 'Via Health Connect (bijv. van Samsung Health, Garmin of Oura). Deze gegevens blijven op je telefoon.',
-                style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13),
               ),
             ],
           ],
@@ -330,7 +330,7 @@ class _Mini extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+                Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                 FittedBox(fit: BoxFit.scaleDown, child: Text(value, maxLines: 1, style: TextStyle(fontWeight: FontWeight.w700, color: color == RwColors.muted ? RwColors.text : color))),
               ],
             ),
@@ -442,12 +442,12 @@ class _Stat extends StatelessWidget {
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+          Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           // Krimpt mee bij grote letters (bijv. "2:07:00"), in plaats van uit beeld te vallen.
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: OdometerIn(value, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: 20)),
+            child: OdometerIn(value, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 20, letterSpacing: -0.8)),
           ),
         ],
       );
@@ -498,7 +498,7 @@ class RaceCountdownCard extends ConsumerWidget {
               FlipDigits(text: days == 0 ? '!' : '$days'),
               const SizedBox(height: 4),
               Text(days == 0 ? 'vandaag' : (days == 1 ? 'dag' : 'dagen'),
-                  style: TextStyle(color: RwColors.accent, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.6)),
+                  style: TextStyle(color: RwColors.accent, fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 0)),
             ]),
             const SizedBox(width: 14),
             Expanded(
@@ -506,11 +506,11 @@ class RaceCountdownCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(race.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-                  Text('${Fmt.km(race.distanceMeters, decimals: 1)} · ${Fmt.date(race.raceDate)}', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                  Text('${Fmt.km(race.distanceMeters, decimals: 1)} · ${Fmt.date(race.raceDate)}', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                   const SizedBox(height: 6),
                   Text.rich(TextSpan(children: [
                     TextSpan(text: 'Verwacht ', style: TextStyle(color: RwColors.muted)),
-                    TextSpan(text: Fmt.duration(predicted), style: const TextStyle(fontWeight: FontWeight.w800)),
+                    TextSpan(text: Fmt.duration(predicted), style: const TextStyle(fontWeight: FontWeight.w600)),
                     TextSpan(
                       text: diff.abs() < 15
                           ? ' · precies je doel'
@@ -557,7 +557,7 @@ class YearStoryCard extends ConsumerWidget {
               const SizedBox(width: 14),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Jouw $year in runs', style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: 20, color: Colors.black)),
+                  Text('Jouw $year in runs', style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 20, color: Colors.black, letterSpacing: -0.8)),
                   Text('$n runs. Bekijk je jaar als verhaal.', style: const TextStyle(color: Colors.black87)),
                 ]),
               ),

@@ -33,7 +33,7 @@ class ShopScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pal = rwZandAvond;
+    final pal = RwColors.palette;
     final routes = ref.watch(routesProvider).value ?? <RunRoute>[];
     final runs = ref.watch(activitiesProvider).value ?? <Activity>[];
     final products = ref.watch(posterProductsProvider).value ?? <PosterProduct>[];
@@ -53,7 +53,7 @@ class ShopScreen extends ConsumerWidget {
     final from = products.isEmpty ? null : (products.map((p) => p.priceCents).reduce((a, b) => a < b ? a : b));
     final fromLabel = from == null ? null : 'vanaf € ${(from / 100).toStringAsFixed(2).replaceAll('.', ',')}';
 
-    final body = TextStyle(color: pal.muted, height: 1.45, fontSize: 14);
+    final body = TextStyle(color: pal.muted, height: 1.45, fontSize: 15);
     return Theme(
       data: buildTheme().copyWith(
         scaffoldBackgroundColor: _bg,
@@ -66,7 +66,7 @@ class ShopScreen extends ConsumerWidget {
           body: ListView(
             padding: EdgeInsets.fromLTRB(16, 4, 16, 40),
             children: [
-              Text(tr('KADANS SHOP'), style: TextStyle(color: _gold, letterSpacing: 4, fontWeight: FontWeight.w800, fontSize: 12)),
+              Text(tr('KADANS SHOP'), style: TextStyle(color: _gold, letterSpacing: 0, fontWeight: FontWeight.w600, fontSize: 13)),
               SizedBox(height: 6),
               Text(tr('Jouw rondjes, mooi gemaakt'), style: RwText.title.copyWith(color: pal.text)),
               SizedBox(height: 6),
@@ -136,7 +136,7 @@ class ShopScreen extends ConsumerWidget {
                                   if (r.elevationGainMeters != null) '${r.elevationGainMeters!.round()} hm',
                                 ].join(' · '),
                                 maxLines: 1,
-                                style: TextStyle(color: pal.muted, fontSize: 12),
+                                style: TextStyle(color: pal.muted, fontSize: 13),
                               ),
                             ]),
                           ),
@@ -197,7 +197,7 @@ class ShopScreen extends ConsumerWidget {
                   SizedBox(height: 4),
                   Text(tr('1 maand gratis · daarna € 5 per maand of € 40 per jaar'), style: body.copyWith(color: _goldLight, fontWeight: FontWeight.w600)),
                   SizedBox(height: 4),
-                  Text(tr('Wat gratis is, blijft gratis. Je runs exporteren kan altijd.'), style: body.copyWith(fontSize: 12.5)),
+                  Text(tr('Wat gratis is, blijft gratis. Je runs exporteren kan altijd.'), style: body.copyWith(fontSize: 13)),
                   SizedBox(height: 12),
                   _GoldButton(
                     label: premium ? tr('Je lidmaatschap') : tr('Probeer 1 maand gratis'),
@@ -249,7 +249,7 @@ class ShopScreen extends ConsumerWidget {
               SizedBox(height: 22),
               Text(tr('Posters betaal je via Stripe (iDEAL, bankpas of creditcard). Premium en Luxe lopen via Google Play.'),
                 textAlign: TextAlign.center,
-                style: TextStyle(color: pal.subtle, fontSize: 12, height: 1.4),
+                style: TextStyle(color: pal.subtle, fontSize: 13, height: 1.4),
               ),
             ],
           ),
@@ -331,7 +331,7 @@ class _Header extends StatelessWidget {
         SizedBox(width: 8),
         Expanded(
           child: Text(title,
-              style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 19, color: rwZandAvond.text)),
+              style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 19, color: RwColors.text, letterSpacing: -0.8)),
         ),
         if (trailing != null)
           Container(
@@ -340,7 +340,7 @@ class _Header extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
               border: Border.all(color: ShopScreen._goldDeep),
             ),
-            child: Text(trailing!, style: TextStyle(color: ShopScreen._goldLight, fontSize: 12, fontWeight: FontWeight.w700)),
+            child: Text(trailing!, style: TextStyle(color: ShopScreen._goldLight, fontSize: 13, fontWeight: FontWeight.w700)),
           ),
       ]);
 }
@@ -353,7 +353,7 @@ class _Panel extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: rwZandAvond.surface,
+          color: RwColors.surface,
           borderRadius: BorderRadius.circular(RwRadius.m),
           border: Border.all(color: ShopScreen._goldDeep.withValues(alpha: 0.45)),
         ),
@@ -389,7 +389,7 @@ class _GoldButton extends StatelessWidget {
     return FilledButton(
       style: FilledButton.styleFrom(
         backgroundColor: ShopScreen._gold,
-        foregroundColor: rwZandAvond.accentDark,
+        foregroundColor: RwColors.accentDark,
         minimumSize: Size(0, 46),
       ),
       onPressed: onPressed,
@@ -457,7 +457,7 @@ class _Feature extends StatelessWidget {
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(icon, size: 14, color: const Color(0xFFD9BF92)),
         const SizedBox(width: 6),
-        Flexible(child: Text(text, style: const TextStyle(color: Color(0xFFE9DFCD), fontSize: 12, fontWeight: FontWeight.w600))),
+        Flexible(child: Text(text, style: const TextStyle(color: Color(0xFFE9DFCD), fontSize: 13, fontWeight: FontWeight.w600))),
       ]),
     );
   }

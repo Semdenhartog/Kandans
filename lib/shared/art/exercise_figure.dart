@@ -561,7 +561,7 @@ class _ExerciseFigureState extends State<ExerciseFigure> with SingleTickerProvid
                     left: 18,
                     top: 14,
                     child: Text(widget.label!.toUpperCase(),
-                        style: const TextStyle(color: Color(0xFFCFAA62), fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.6)),
+                        style: const TextStyle(color: Color(0xFFCFAA62), fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0)),
                   ),
               ]),
             ),

@@ -82,13 +82,13 @@ class ElevationCard extends ConsumerWidget {
           children: [
             TableRow(children: [
               for (final l in ['Stijgen', 'Dalen', 'Hoogste', 'Laagste'])
-                Text(l, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                Text(l, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             ]),
             TableRow(children: [
               for (final v in ['${up.round()} m', '${down.round()} m', '${range.max.round()} m', '${range.min.round()} m'])
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
-                  child: Text(v, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: 18)),
+                  child: Text(v, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 18, letterSpacing: -0.7)),
                 ),
             ]),
           ],
@@ -111,9 +111,9 @@ class ElevationCard extends ConsumerWidget {
             defaultVerticalAlignment: TableCellVerticalAlignment.middle,
             children: [
               TableRow(children: [
-                Text('km', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
-                Text('omhoog', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
-                Text('omlaag', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                Text('km', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
+                Text('omhoog', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
+                Text('omlaag', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
               ]),
               for (final k in perKm)
                 TableRow(children: [

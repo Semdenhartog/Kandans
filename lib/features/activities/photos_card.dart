@@ -134,7 +134,7 @@ class _PhotosCardState extends ConsumerState<PhotosCard> {
                             children: [
                               Icon(Icons.add_a_photo_outlined, color: RwColors.accent),
                               SizedBox(height: 6),
-                              Text('Toevoegen', style: TextStyle(color: RwColors.muted, fontSize: 12)),
+                              Text('Toevoegen', style: TextStyle(color: RwColors.muted, fontSize: 13)),
                             ],
                           ),
                   ),

@@ -65,7 +65,7 @@ class KadansEffectRow extends ConsumerWidget {
               ),
             const SizedBox(height: 8),
             Text(tr('Telt mee vanaf 31 oktober 2026: elke run wordt vergeleken met het weer op de andere momenten van die dag.'),
-                style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.35)),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.35)),
           ]),
         ),
       ),

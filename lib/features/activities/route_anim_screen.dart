@@ -324,7 +324,7 @@ class _RouteAnimScreenState extends ConsumerState<RouteAnimScreen> with SingleTi
                       ),
                     ),
                   ),
-                  Text(tr('Sleep de tekst of het logo om ze te verplaatsen'), style: TextStyle(fontSize: 12, color: RwColors.muted)),
+                  Text(tr('Sleep de tekst of het logo om ze te verplaatsen'), style: TextStyle(fontSize: 13, color: RwColors.muted)),
                   RouteAnimControls(
                     styles: styles,
                     style: _style,

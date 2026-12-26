@@ -1,12 +1,9 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../core/format.dart';
 import '../../core/i18n.dart';
@@ -22,21 +19,18 @@ import '../../data/services/rain_service.dart';
 import '../../data/services/weather_service.dart';
 import '../../domain/clothing.dart';
 import '../../domain/geo.dart';
-import '../../domain/route_direction.dart';
 import '../../domain/start_time_scoring.dart';
 import '../../data/services/air_quality_service.dart';
 import '../../domain/run_warnings.dart';
 import '../../data/services/run_recorder_service.dart';
-import '../../domain/run_helpers.dart';
-import '../../shared/art/sun_arc.dart';
 import '../../shared/art/weather_icon.dart';
+import '../../shared/film.dart';
 import '../../shared/first_tips.dart';
 import '../../shared/widgets.dart';
 import '../live/live_share_screen.dart';
 import '../../domain/availability.dart';
 import '../planner/availability_provider.dart';
 import '../planner/week_planner_screen.dart';
-import '../record/record_run_screen.dart';
 import '../../domain/dashboard_layout.dart';
 import '../profile/shoe_replace_card.dart';
 import '../challenges/challenges.dart' show ChallengesCard;
@@ -58,13 +52,10 @@ import 'hours_card.dart';
 import 'week_row.dart';
 import 'ask_cloudy.dart';
 import 'today_scene.dart';
-import '../profile/sources_screen.dart';
 import '../profile/run_pause_tile.dart' show PauseBanner;
 import '../../shared/nav_buttons.dart';
 import '../../shared/art/wolkje.dart';
-import '../planner/this_week_screen.dart';
 import 'package:runwise/core/error_reporter.dart';
-import 'package:runwise/core/motion.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
@@ -211,7 +202,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(tr('Wat ga je lopen?'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800)),
+                  Text(tr('Wat ga je lopen?'), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
                   SizedBox(height: 12),
                   _TypePicker(
                     value: _type,
@@ -292,7 +283,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                         index: 0,
                         child: Text(
                           greeting,
-                          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.5, fontFamily: RwFonts.display, fontFeatures: rwTnum),
+                          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1, fontFamily: RwFonts.display, fontFeatures: rwTnum),
                         ),
                       ),
                     ),
@@ -391,14 +382,6 @@ class _TypePicker extends StatelessWidget {
                 label: Text(t.label),
                 selected: t == value,
                 onSelected: (_) => onChanged(t),
-                selectedColor: RwColors.accent,
-                labelStyle: TextStyle(
-                  color: t == value ? RwColors.accentDark : RwColors.text,
-                  fontWeight: FontWeight.w600,
-                ),
-                backgroundColor: RwColors.surfaceHigh,
-                side: BorderSide(color: RwColors.border),
-                showCheckmark: false,
               ),
           ],
         ),
@@ -546,7 +529,7 @@ class _ResultsState extends State<_Results> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TodayScene(greeting: widget.greeting, subLine: widget.subLine, weather: widget.nowWeather, overlap: 0),
+          TodayScene(greeting: widget.greeting, subLine: widget.subLine, weather: widget.nowWeather),
           SizedBox(height: 12),
           widget.settings,
           SizedBox(height: 20),
@@ -644,7 +627,7 @@ class _ResultsState extends State<_Results> {
             isBest: isBest,
             all: all,
             line: line,
-            nowText: widget.nowWeather == null ? widget.greeting : '${widget.greeting}\nNu ${Fmt.temp(widget.nowWeather!.temperature)}, ${weatherLabel(widget.nowWeather!.weatherCode).toLowerCase()}',
+            nowText: widget.nowWeather == null ? widget.greeting : '${Fmt.date(DateTime.now())}\nNu ${Fmt.temp(widget.nowWeather!.temperature)}, ${weatherLabel(widget.nowWeather!.weatherCode).toLowerCase()}',
             durationMinutes: widget.planner.durationMinutes,
             lat: widget.planner.forecast.latitude,
             lon: widget.planner.forecast.longitude,
@@ -660,13 +643,13 @@ class _ResultsState extends State<_Results> {
           );
         }),
         Padding(
-          padding: EdgeInsets.fromLTRB(16, 22, 16, 0),
+          padding: EdgeInsets.fromLTRB(20, 22, 20, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
         widget.notices,
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 4),
+          padding: EdgeInsets.zero,
           child: MomentDetails(
             verdict: verdict,
             shown: shown,
@@ -783,30 +766,10 @@ class _PlanRow extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-        color: RwColors.surface,
-        shape: StadiumBorder(side: BorderSide(color: RwColors.border)),
-        child: InkWell(
-          customBorder: StadiumBorder(),
-          onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(16, 12, 12, 12),
-            child: Row(
-              children: [
-                Icon(Icons.directions_run, size: 20, color: RwColors.accent),
-                SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    '${type.label} · ${Fmt.duration(durationMinutes * 60)}${route == null ? '' : ' · ${route!.name}'}',
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                ),
-                Text(tr('Wijzig'), style: TextStyle(color: RwColors.accent, fontWeight: FontWeight.w600)),
-                Icon(Icons.chevron_right, color: RwColors.accent, size: 20),
-              ],
-            ),
-          ),
-        ),
+  Widget build(BuildContext context) => FilmRow(
+        title: type.label,
+        sub: '${Fmt.duration(durationMinutes * 60)}${route == null ? '' : ', ${route!.name}'}',
+        value: tr('Wijzig'),
+        onTap: onTap,
       );
 }

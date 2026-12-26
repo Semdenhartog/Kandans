@@ -99,7 +99,7 @@ class _VoiceRow extends StatelessWidget {
               radius: 20,
               backgroundColor: RwColors.accent.withValues(alpha: 0.18),
               child: Text(option.name[0],
-                  style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, color: RwColors.accent)),
+                  style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, color: RwColors.accent)),
             ),
             const SizedBox(width: 12),
             Expanded(

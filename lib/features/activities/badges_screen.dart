@@ -70,7 +70,7 @@ class BadgesScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text('$earned van ${all.length} verdiend',
-              style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w800)),
+              style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w500, letterSpacing: -1.0)),
           const SizedBox(height: 4),
           Text('Tik op een badge voor meer uitleg.', style: TextStyle(color: RwColors.subtle)),
           const SizedBox(height: 10),
@@ -88,12 +88,12 @@ class BadgesScreen extends ConsumerWidget {
               Expanded(child: Text(calmCase(cat.title), style: RwText.overline)),
               Text(
                 '${all.where((b) => b.category == cat && b.earned).length}/${all.where((b) => b.category == cat).length}',
-                style: TextStyle(color: RwColors.subtle, fontSize: 12, fontFeatures: rwTnum),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13, fontFeatures: rwTnum),
               ),
             ]),
             if (cat.subtitle != null) ...[
               const SizedBox(height: 4),
-              Text(cat.subtitle!, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+              Text(cat.subtitle!, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             ],
             const SizedBox(height: 10),
             _Grid(badges: [for (final b in all) if (b.category == cat) b]),
@@ -142,7 +142,7 @@ class BadgeTile extends StatelessWidget {
               children: [
                 _MedalShowcase(badge: b, color: color),
                 const SizedBox(height: 8),
-                Text(b.title, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800)),
+                Text(b.title, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
                 const SizedBox(height: 4),
                 Text(b.description, textAlign: TextAlign.center, style: TextStyle(color: RwColors.muted)),
                 const SizedBox(height: 8),
@@ -171,7 +171,7 @@ class BadgeTile extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: b.earned ? RwColors.text : RwColors.subtle)),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: b.earned ? RwColors.text : RwColors.subtle)),
         ],
       ),
     );
@@ -527,7 +527,7 @@ class BadgeTierLegend extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 6),
-            Text(t.label, style: TextStyle(color: RwColors.muted, fontSize: 12, fontWeight: FontWeight.w600)),
+            Text(t.label, style: TextStyle(color: RwColors.muted, fontSize: 13, fontWeight: FontWeight.w600)),
           ]),
       ]);
 }

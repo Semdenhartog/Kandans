@@ -60,7 +60,7 @@ class SharedRunCard extends StatelessWidget {
                 Row(children: [
                   Flexible(
                     child: Text('${Fmt.date(r.runDate)} · ${communityAgo(r.createdAt)}',
-                        overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                        overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                   ),
                   if (r.mine) ...[
                     SizedBox(width: 6),
@@ -74,7 +74,7 @@ class SharedRunCard extends StatelessWidget {
         ]),
         Padding(
           padding: EdgeInsets.fromLTRB(0, 10, 8, 10),
-          child: Text(r.title, style: TextStyle(fontFamily: RwFonts.display, fontSize: 19, fontWeight: FontWeight.w700, height: 1.2)),
+          child: Text(r.title, style: TextStyle(fontFamily: RwFonts.display, fontSize: 19, fontWeight: FontWeight.w500, height: 1.2, letterSpacing: -0.8)),
         ),
         Padding(
           padding: EdgeInsets.only(right: 8),
@@ -130,7 +130,7 @@ class SharedRunCard extends StatelessWidget {
           ),
           if (!r.mine && r.kudos > 0 && onKudosList != null) ...[
             Spacer(),
-            TextButton(onPressed: onKudosList, child: Text(tr('Wie?'), style: TextStyle(color: RwColors.subtle, fontSize: 12))),
+            TextButton(onPressed: onKudosList, child: Text(tr('Wie?'), style: TextStyle(color: RwColors.subtle, fontSize: 13))),
           ],
         ]),
       ]),
@@ -160,7 +160,7 @@ class SharedRunCard extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(tr('Begin en eind van de route zijn verborgen.'),
-                  textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                  textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             ),
           ),
         ]),
@@ -178,7 +178,7 @@ class _Stat extends StatelessWidget {
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
         Text(label, style: RwText.label),
         SizedBox(height: 2),
-        Text(value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 17, fontWeight: FontWeight.w700)),
+        Text(value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 17, fontWeight: FontWeight.w500)),
       ]);
 }
 
@@ -474,7 +474,7 @@ class _RunThreadState extends ConsumerState<_RunThread> {
                                 SizedBox(width: 10),
                                 Expanded(
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    Text('${x.nickname} · ${communityAgo(x.createdAt)}', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                                    Text('${x.nickname} · ${communityAgo(x.createdAt)}', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                                     SizedBox(height: 2),
                                     MentionText(x.body),
                                     SizedBox(height: 4),

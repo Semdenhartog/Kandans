@@ -414,7 +414,7 @@ class _RouteMapState extends State<RouteMap> with SingleTickerProviderStateMixin
                 color: Colors.black.withValues(alpha: 0.55),
                 child: Text(
                   photo ? 'Luchtfoto © Beeldmateriaal.nl, PDOK' : 'Kaart © Kadaster, PDOK',
-                  style: const TextStyle(fontSize: 9, color: Colors.white70),
+                  style: const TextStyle(fontSize: 13, color: Colors.white70),
                 ),
               ),
             ),
@@ -490,8 +490,8 @@ class _KmBadge extends StatelessWidget {
           '$km',
           style: TextStyle(
             fontFamily: RwFonts.display, fontFeatures: rwTnum,
-            fontWeight: FontWeight.w800,
-            fontSize: 11,
+            fontWeight: FontWeight.w500,
+            fontSize: 13,
             color: RwColors.text,
             height: 1,
           ),
@@ -580,7 +580,7 @@ class _LayerToggle extends StatelessWidget {
                 const SizedBox(width: 5),
                 Text(
                   label,
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: on ? RwColors.accentDark : RwColors.text),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: on ? RwColors.accentDark : RwColors.text),
                 ),
               ],
             ),
@@ -632,7 +632,7 @@ class _WindBadge extends StatelessWidget {
             const SizedBox(width: 5),
             Text(
               compact ? '${speed.round()}' : '${speed.round()} km/u ${Fmt.compass(fromDegrees)}',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: RwColors.text),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: RwColors.text),
             ),
           ],
         ),
@@ -651,7 +651,7 @@ class _Legend extends StatelessWidget {
           children: [
             Container(width: 14, height: 4, decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(2))),
             const SizedBox(width: 4),
-            Text(label, style: TextStyle(fontSize: 11, color: RwColors.text, fontWeight: FontWeight.w600)),
+            Text(label, style: TextStyle(fontSize: 13, color: RwColors.text, fontWeight: FontWeight.w600)),
           ],
         );
 
@@ -802,7 +802,7 @@ Widget _attribution(bool photo) => Positioned(
           color: Colors.black.withValues(alpha: 0.55),
           child: Text(
             photo ? 'Luchtfoto © Beeldmateriaal.nl, PDOK' : 'Kaart © Kadaster, PDOK',
-            style: const TextStyle(fontSize: 9, color: Colors.white70),
+            style: const TextStyle(fontSize: 13, color: Colors.white70),
           ),
         ),
       ),
@@ -1123,7 +1123,7 @@ class DrawRouteMap extends StatelessWidget {
                                   shape: BoxShape.circle,
                                   border: Border.all(color: RwColors.accent, width: 3),
                                 ),
-                                child: Text('$i', style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w800)),
+                                child: Text('$i', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                               ),
                       ),
                     ),

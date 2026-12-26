@@ -98,7 +98,7 @@ class _ElevationProfileChartState extends State<ElevationProfileChart> {
               : '${Fmt.km(atMeters, decimals: 1)} · ${atEle!.round()} m hoog',
           style: TextStyle(
             color: atMeters == null ? RwColors.subtle : RwColors.text,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: atMeters == null ? FontWeight.w400 : FontWeight.w600,
           ),
         ),
@@ -118,7 +118,7 @@ class _Stat extends StatelessWidget {
         children: [
           Icon(icon, size: 15, color: RwColors.accent),
           const SizedBox(width: 4),
-          Text(text, style: TextStyle(fontSize: 12.5, color: RwColors.muted)),
+          Text(text, style: TextStyle(fontSize: 13, color: RwColors.muted)),
         ],
       );
 }

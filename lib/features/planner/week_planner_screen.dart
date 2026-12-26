@@ -151,7 +151,7 @@ class WeekPlannerScreen extends ConsumerWidget {
               const SizedBox(height: 4),
               Text(
                 'Verder vooruit is de verwachting minder zeker. Kijk de dag zelf op Vandaag voor het moment op 5 minuten nauwkeurig.',
-                style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13),
               ),
             ],
           );
@@ -197,7 +197,7 @@ class _Pick extends StatelessWidget {
         ),
         if (s != null) ...[
           const SizedBox(width: 8),
-          Text('${s.score}', style: TextStyle(color: _color(s.score), fontWeight: FontWeight.w800)),
+          Text('${s.score}', style: TextStyle(color: _color(s.score), fontWeight: FontWeight.w600)),
         ],
       ],
     );
@@ -239,8 +239,8 @@ class _DayCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(Fmt.time(e.start),
-                    style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w800, color: RwColors.accent)),
-                Text('score ${e.score}', style: TextStyle(color: _color(e.score), fontSize: 12, fontWeight: FontWeight.w700)),
+                    style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.0)),
+                Text('score ${e.score}', style: TextStyle(color: _color(e.score), fontSize: 13, fontWeight: FontWeight.w700)),
               ],
             ),
         ],

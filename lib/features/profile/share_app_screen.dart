@@ -152,7 +152,7 @@ class _ShareAppScreenState extends ConsumerState<ShareAppScreen> {
                 ? tr('Tip: kies Instagram → Verhaal. Plak de link dan als linksticker.')
                 : tr('De kaart gaat mee als foto, met je tekstje en de link eronder.'),
             textAlign: TextAlign.center,
-            style: TextStyle(color: RwColors.subtle, fontSize: 12),
+            style: TextStyle(color: RwColors.subtle, fontSize: 13),
           ),
         ],
       ),
@@ -190,7 +190,7 @@ class _Card extends StatelessWidget {
   final _YearStats stats;
   final String? code;
 
-  TextStyle _display(double size, {Color color = shareText, FontWeight weight = FontWeight.w800}) =>
+  TextStyle _display(double size, {Color color = shareText, FontWeight weight = FontWeight.w600}) =>
       TextStyle(fontFamily: RwFonts.display, fontSize: size, height: 1.05, color: color, fontWeight: weight, fontFeatures: rwTnum);
 
   TextStyle _body(double size, {Color color = shareMuted}) => TextStyle(fontFamily: RwFonts.body, fontSize: size, height: 1.35, color: color);
@@ -244,7 +244,7 @@ class _Card extends StatelessWidget {
 
   Widget _footer() => Column(children: [
         Text('BESTE MOMENT  ·  WIND OP JE ROUTE  ·  COACH',
-            textAlign: TextAlign.center, style: _display(8.5, color: shareMuted, weight: FontWeight.w700).copyWith(letterSpacing: 1.6)),
+            textAlign: TextAlign.center, style: _display(8.5, color: shareMuted, weight: FontWeight.w700).copyWith(letterSpacing: 0)),
         const SizedBox(height: 6),
         Text(tr('Gratis te proberen · Android'), textAlign: TextAlign.center, style: _body(10)),
       ]);
@@ -295,7 +295,7 @@ class _Card extends StatelessWidget {
           ),
           child: Column(children: [
             Text(code == null ? tr('TIK OP DE LINK') : tr('VRIENDCODE'),
-                style: _display(9, color: shareMuted, weight: FontWeight.w700).copyWith(letterSpacing: 2.4)),
+                style: _display(9, color: shareMuted, weight: FontWeight.w700).copyWith(letterSpacing: 0)),
             const SizedBox(height: 6),
             Text(code == null ? tr('Probeer Kadans') : code!.split('').join(' '), style: _display(28, color: shareGoldLight)),
           ]),

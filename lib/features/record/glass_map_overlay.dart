@@ -23,7 +23,6 @@ class GlassMapOverlay extends StatelessWidget {
               right: 10,
               bottom: 30,
               child: GlassPanel(
-                radius: 22,
                 padding: const EdgeInsets.fromLTRB(8, 12, 8, 8),
                 child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
               ),

@@ -396,7 +396,7 @@ class _MapAndProfileState extends ConsumerState<_MapAndProfile> {
               ? 'Pijltjes tonen de looprichting. Tik op de kaart om hem groot te openen.'
               : 'Pijltjes tonen de beste richting van nu: ${widget.directionLabel}. Tik op de kaart om hem groot te openen.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: RwColors.subtle, fontSize: 12),
+          style: TextStyle(color: RwColors.subtle, fontSize: 13),
         ),
         if (profile.length >= 3) ...[
           SizedBox(height: 12),
@@ -542,7 +542,7 @@ class _RouteHistoryCard extends ConsumerWidget {
                       child: Text(
                         r.activity.windSpeedKmh == null ? '' : '${r.activity.windSpeedKmh!.round()} km/u',
                         textAlign: TextAlign.right,
-                        style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                        style: TextStyle(color: RwColors.subtle, fontSize: 13),
                       ),
                     ),
                   ],
@@ -551,7 +551,7 @@ class _RouteHistoryCard extends ConsumerWidget {
             ),
           SizedBox(height: 4),
           Text(tr('Balk: tempo gecorrigeerd voor het weer (langer = sneller). Goud = beste prestatie.'),
-            style: TextStyle(color: RwColors.subtle, fontSize: 11),
+            style: TextStyle(color: RwColors.subtle, fontSize: 13),
           ),
         ],
       ),
@@ -638,7 +638,7 @@ class _PoiCard extends StatelessWidget {
                           ),
                         SizedBox(height: 6),
                         Text(tr('Controleer ter plekke of een kraan werkt.'),
-                          style: TextStyle(color: RwColors.subtle, fontSize: 11),
+                          style: TextStyle(color: RwColors.subtle, fontSize: 13),
                         ),
                         SourcesLink(),
                       ],
@@ -697,7 +697,7 @@ class _LightingCard extends ConsumerWidget {
             Text(advice, style: TextStyle(color: RwColors.muted, height: 1.4)),
             SizedBox(height: 4),
             Text(tr('Niet van elke weg is bekend of er lantaarnpalen staan.'),
-                style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             SourcesLink(),
           ]);
         },
@@ -769,7 +769,7 @@ class _SurfaceCard extends ConsumerWidget {
               if (guessedPct > 0)
                 Text('Waarvan $guessedPct% geschat: waar de kaart geen ondergrond noemt, kijkt Kadans naar het soort weg '
                     '(straat en fietspad = verhard, stoep = tegels, bosweg = halfverhard, pad = onverhard).',
-                    style: TextStyle(color: RwColors.muted, fontSize: 12, height: 1.35)),
+                    style: TextStyle(color: RwColors.muted, fontSize: 13, height: 1.35)),
               SizedBox(height: 2),
               SourcesLink(),
             ],

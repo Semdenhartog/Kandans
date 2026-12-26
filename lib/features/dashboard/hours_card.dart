@@ -79,7 +79,7 @@ class _HoursCardState extends State<HoursCard> {
                   HourMetric.temp => tr('Gevoelstemperatuur per uur · tik op een uur'),
                   HourMetric.rain => tr('Kans op regen per uur · tik op een uur'),
                 },
-                style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13),
               ),
             ),
           SimilarWeatherTable(weather: widget.shown.weather),
@@ -111,9 +111,9 @@ class _Readout extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: Text(value, maxLines: 1,
-                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w700, fontSize: 20, height: 1.1))),
+                      style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 20, height: 1.1, letterSpacing: -0.8))),
             ),
-            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ]),
         );
     return Semantics(

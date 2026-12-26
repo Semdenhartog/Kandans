@@ -479,7 +479,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
               SizedBox(width: 6),
               Expanded(
                 child: Text(tr('Op volgorde van tijd, zonder reclame'),
-                    style: TextStyle(color: RwColors.subtle, fontSize: 12.5)),
+                    style: TextStyle(color: RwColors.subtle, fontSize: 13)),
               ),
               ]),
             ]);
@@ -607,7 +607,7 @@ class _PostCard extends StatelessWidget {
                 child: Text(p.nickname, style: TextStyle(fontWeight: FontWeight.w700)),
               ),
               Text('${tr(communityTopics[p.topic] ?? p.topic)} · ${communityAgo(p.createdAt)}',
-                  style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                  style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             ]),
           ),
           IconButton(tooltip: tr('Meer'), icon: Icon(Icons.more_horiz, color: RwColors.subtle), onPressed: onMenu),
@@ -723,7 +723,7 @@ class _ComposerState extends ConsumerState<_Composer> {
             ),
             SizedBox(height: 6),
             Text(tr('Anderen zien je bijnaam en dit bericht. Deel geen adres, telefoonnummer of wanneer je alleen loopt.'),
-                textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ]),
         ),
       );
@@ -846,7 +846,7 @@ class _ThreadState extends ConsumerState<_Thread> {
                                 SizedBox(width: 10),
                                 Expanded(
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    Text('${x.nickname} · ${communityAgo(x.createdAt)}', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                                    Text('${x.nickname} · ${communityAgo(x.createdAt)}', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                                     SizedBox(height: 2),
                                     Text(x.body, style: TextStyle(height: 1.4)),
                                   ]),

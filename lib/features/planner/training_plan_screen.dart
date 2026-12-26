@@ -203,7 +203,7 @@ class _PlanView extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(race.title, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800)),
+              Text(race.title, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
               const SizedBox(height: 4),
               Text(
                 daysLeft > 0 ? 'Nog $daysLeft dagen · ${Fmt.dateLong(race.date)}' : (daysLeft == 0 ? 'Vandaag is het zover!' : 'Je schema is afgelopen.'),
@@ -216,7 +216,7 @@ class _PlanView extends ConsumerWidget {
                   child: LinearProgressIndicator(value: donePast / past.length, minHeight: 8, color: RwColors.accent, backgroundColor: RwColors.bar),
                 ),
                 const SizedBox(height: 4),
-                Text('$donePast van ${past.length} trainingen tot nu toe gedaan', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                Text('$donePast van ${past.length} trainingen tot nu toe gedaan', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
               ],
             ],
           ),
@@ -248,7 +248,7 @@ class _PlanView extends ConsumerWidget {
                         ),
                         f >= 1
                             ? Icon(Icons.check_rounded, size: 20, color: c)
-                            : Text('${e.key}', style: const TextStyle(fontWeight: FontWeight.w800)),
+                            : Text('${e.key}', style: const TextStyle(fontWeight: FontWeight.w600)),
                       ]),
                     );
                   }),
@@ -271,7 +271,7 @@ class _PlanView extends ConsumerWidget {
                   fontSize: 13,
                   color: e.key == currentWeek ? RwColors.accent : RwColors.subtle,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 0.4,
+                  letterSpacing: 0,
                 ),
               ),
             ),
@@ -281,7 +281,7 @@ class _PlanView extends ConsumerWidget {
         Text(
           'Het schema bouwt geleidelijk op, met elke 4e week wat rustiger en de laatste 2 weken afbouwen. '
           'Mis je een training? Geen probleem, ga gewoon verder met de volgende.',
-          style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.4),
+          style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
         ),
       ],
     );
@@ -459,7 +459,7 @@ class _PlanSetupViewState extends ConsumerState<_PlanSetupView> {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(tr('Schema op maat'),
-                          style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 20, color: Color(0xFFD9BF92))),
+                          style: const TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, color: Color(0xFFD9BF92), letterSpacing: -0.8)),
                       const SizedBox(height: 2),
                       Text(tr('Jouw doel, dagen en wensen. Met kracht, tempo\'s, wedstrijdplan en als PDF.'),
                           style: const TextStyle(color: Color(0xFFBDB1A0), fontSize: 13)),
@@ -521,7 +521,7 @@ class _PlanSetupViewState extends ConsumerState<_PlanSetupView> {
             ),
             SizedBox(width: 72, child: Text('$_weeks weken', style: const TextStyle(fontWeight: FontWeight.w700))),
           ]),
-          Text('Meer weken = rustiger opbouwen. Twijfel je? Kies wat langer.', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+          Text('Meer weken = rustiger opbouwen. Twijfel je? Kies wat langer.', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
         ],
         if (_program == null && races.isNotEmpty) ...[
           _label('WEDSTRIJD'),
@@ -765,7 +765,7 @@ Future<void> showSessionBriefing(BuildContext context, PlanSession session, {int
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(calmCase('JOUW TRAINING'), style: TextStyle(color: RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w600)),
-                    Text(s.title, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800, height: 1.15)),
+                    Text(s.title, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, height: 1.15, letterSpacing: -0.9)),
                   ]),
                 ),
               ]),
@@ -854,10 +854,10 @@ class _PlanReplay extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('SCHEMA AFGEROND', style: TextStyle(color: RwColors.accent, fontWeight: FontWeight.w800, letterSpacing: 0.6, fontSize: 12)),
+            Text('SCHEMA AFGEROND', style: TextStyle(color: RwColors.accent, fontWeight: FontWeight.w600, letterSpacing: 0, fontSize: 13)),
             const SizedBox(height: 4),
             Text(doneCount >= sessions.length * 0.8 ? 'Wat een prestatie!' : 'Je bent er doorheen!',
-                style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w800)),
+                style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w500, letterSpacing: -1.0)),
             const SizedBox(height: 12),
             Row(children: [
               Expanded(child: StatTile(label: 'Trainingen', value: '$doneCount/${sessions.length}')),
@@ -872,7 +872,7 @@ class _PlanReplay extends StatelessWidget {
             if (p0 > 0 && p1 > 0 && p0 - p1 >= 3)
               Text('Je gemiddelde tempo ging van ${Fmt.pace(p0)} naar ${Fmt.pace(p1)}.', style: TextStyle(color: RwColors.good, fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),
-            Text('Klaar voor het volgende doel? Kies rechtsboven "Nieuw schema maken".', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+            Text('Klaar voor het volgende doel? Kies rechtsboven "Nieuw schema maken".', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ],
         ),
       ),

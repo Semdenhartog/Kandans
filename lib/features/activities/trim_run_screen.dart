@@ -224,10 +224,10 @@ class _Stat extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(color: RwColors.muted, fontSize: 12)),
+        Text(label, style: TextStyle(color: RwColors.muted, fontSize: 13)),
         Text(value,
-            style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800)),
-        Text('was $was', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+            style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w500, letterSpacing: -0.9)),
+        Text('was $was', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
       ],
     );
   }

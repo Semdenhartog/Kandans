@@ -37,7 +37,7 @@ void showWhySheet(BuildContext context, RunVerdict v) {
             const SizedBox(height: 14),
             Text(
               tr('De score telt temperatuur, wind, regen, licht en je eigen gewoontes mee. Hoger is beter.'),
-              style: TextStyle(color: RwColors.subtle, fontSize: 12.5, height: 1.4),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
             ),
           ],
         ),

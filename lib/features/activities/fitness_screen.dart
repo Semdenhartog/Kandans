@@ -36,7 +36,7 @@ class FitnessScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(advice.title, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w800, color: RwColors.accent)),
+                  Text(advice.title, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, color: RwColors.accent, letterSpacing: -1.1)),
                   const SizedBox(height: 4),
                   Text(advice.text, style: TextStyle(color: RwColors.muted, height: 1.4)),
                   const SizedBox(height: 14),
@@ -114,7 +114,7 @@ class FitnessScreen extends ConsumerWidget {
                     const SizedBox(height: 4),
                     Text(
                       'Goede lopers doen zo\'n 80% van hun tijd rustig. Rustig = onder 80% van je maximale hartslag, of zonder hartslag duidelijk trager dan je drempeltempo.',
-                      style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.4),
+                      style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
                     ),
                   ],
                 ),
@@ -147,7 +147,7 @@ class _Legend extends StatelessWidget {
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
         Container(width: 14, height: 4, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2))),
         const SizedBox(width: 6),
-        Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+        Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
       ]);
 }
 
@@ -238,7 +238,7 @@ class _FitnessPainter extends CustomPainter {
     for (var i = 0; i < days.length; i++) {
       if (days[i].day.day != 1) continue;
       final tp = TextPainter(
-        text: TextSpan(text: months[days[i].day.month - 1], style: TextStyle(fontFamily: RwFonts.body, color: RwColors.subtle, fontSize: 10)),
+        text: TextSpan(text: months[days[i].day.month - 1], style: TextStyle(fontFamily: RwFonts.body, color: RwColors.subtle, fontSize: 13)),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset((x(i) - tp.width / 2).clamp(0, size.width - tp.width), h + 3));

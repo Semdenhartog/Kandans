@@ -38,7 +38,7 @@ Future<(PainSpot, int)?> askPain(BuildContext context) async {
             const SizedBox(height: 14),
             Text(trf('Hoe erg: {n} van 10', {'n': sev.round()}), style: const TextStyle(fontWeight: FontWeight.w700)),
             Slider(value: sev, min: 1, max: 10, divisions: 9, onChanged: (v) => set(() => sev = v)),
-            Text(tr('1 = merk je net, 5 = hinderlijk, 8 = je loopt er anders door.'), style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+            Text(tr('1 = merk je net, 5 = hinderlijk, 8 = je loopt er anders door.'), style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             const SizedBox(height: 12),
             FilledButton(onPressed: () => Navigator.pop(ctx, (spot, sev.round())), child: Text(tr('Bewaren'))),
           ]),
@@ -125,7 +125,7 @@ class PainScreen extends ConsumerWidget {
                     leading: CircleAvatar(
                       radius: 14,
                       backgroundColor: (e.severity >= 6 ? RwColors.warning : RwColors.accent).withValues(alpha: 0.2),
-                      child: Text('${e.severity}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                      child: Text('${e.severity}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                     ),
                     title: Text(tr(e.spot.label)),
                     subtitle: Text('${Fmt.date(e.run.startedAt)} · ${Fmt.km(e.run.distanceMeters, decimals: 1)}'),
@@ -136,7 +136,7 @@ class PainScreen extends ConsumerWidget {
           ],
           const SizedBox(height: 10),
           Text(tr('Dit is geen medisch advies. Bij twijfel of pijn die niet weggaat: naar de huisarts of fysio.'),
-              style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13)),
         ],
       ),
     );

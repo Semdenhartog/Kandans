@@ -250,7 +250,7 @@ List<Widget> homeDestinations() => [
   NavigationDestination(icon: Icon(Icons.wb_sunny_outlined), selectedIcon: Icon(Icons.wb_sunny), label: tr('Vandaag')),
   NavigationDestination(icon: Icon(Icons.route_outlined), selectedIcon: Icon(Icons.route), label: tr('Routes')),
   const _RunButton(),
-  NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: tr('Logboek')),
+  NavigationDestination(icon: Icon(Icons.bar_chart_outlined), selectedIcon: Icon(Icons.bar_chart), label: tr('Logboek')),
   NavigationDestination(icon: Icon(Icons.groups_outlined), selectedIcon: Icon(Icons.groups), label: tr('Samen')),
     ];
 
@@ -268,19 +268,11 @@ class _RunButton extends ConsumerWidget {
           message: tr('Run starten (lang drukken: snelmenu)'),
           child: Material(
             shape: const CircleBorder(),
-            elevation: 3,
             color: Colors.transparent,
             child: Ink(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color.lerp(navGold, Colors.white, 0.35)!, navGold],
-                ),
-              ),
+              width: 58,
+              height: 58,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: RwColors.text),
               child: InkWell(
                 customBorder: const CircleBorder(),
                 onTap: () {
@@ -288,7 +280,7 @@ class _RunButton extends ConsumerWidget {
                   openRecorder(context);
                 },
                 onLongPress: () => showQuickStart(context, ref),
-                child: const Icon(Icons.play_arrow_rounded, size: 32, color: navInk),
+                child: Icon(Icons.play_arrow_rounded, size: 34, color: RwColors.accentDark),
               ),
             ),
           ),

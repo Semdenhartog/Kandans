@@ -69,7 +69,7 @@ class _RunChartState extends State<RunChart> {
 
   Widget _hint() => Align(
         alignment: Alignment.centerLeft,
-        child: Text(tr('Tik of sleep over de grafiek'), style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+        child: Text(tr('Tik of sleep over de grafiek'), style: TextStyle(color: RwColors.subtle, fontSize: 13)),
       );
 
   Widget _readout(RunPoint p) {
@@ -77,8 +77,8 @@ class _RunChartState extends State<RunChart> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(value,
                 maxLines: 1,
-                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w700, fontSize: 17, color: color, height: 1.1)),
-            Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+                style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 17, color: color, height: 1.1)),
+            Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ]),
         );
     return Row(children: [
@@ -196,7 +196,7 @@ class RunChartPainter extends CustomPainter {
     final kmStep = total <= 8000 ? 1000.0 : total <= 21000 ? 5000.0 : 10000.0;
     for (var m = kmStep; m < total; m += kmStep) {
       final tp = TextPainter(
-        text: TextSpan(text: '${(m / 1000).round()}', style: TextStyle(fontFamily: RwFonts.body, color: RwColors.subtle, fontSize: 10)),
+        text: TextSpan(text: '${(m / 1000).round()}', style: TextStyle(fontFamily: RwFonts.body, color: RwColors.subtle, fontSize: 13)),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(x(m) - tp.width / 2, h + 2));

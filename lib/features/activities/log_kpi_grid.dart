@@ -59,7 +59,7 @@ class _Tile extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
       decoration: BoxDecoration(
         color: RwColors.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(RwRadius.s),
         border: Border.all(color: RwColors.hairline),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -75,13 +75,13 @@ class _Tile extends StatelessWidget {
                   : CountUpText(value: v, from: v * 0.6, format: format, style: _big),
             ),
           ),
-          if (unit != null && v != null) Text(' $unit', style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+          if (unit != null && v != null) Text(' $unit', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
         ]),
         Text(
           pct == null ? tr('geen vergelijking') : '${pct >= 0 ? '+' : '−'}${pct.abs().round()}% ${tr('t.o.v. ervoor')}',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600),
+          style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 6),
         SizedBox(height: 26, width: double.infinity, child: _Spark(values: kpi.weeks)),
@@ -89,7 +89,7 @@ class _Tile extends StatelessWidget {
     );
   }
 
-  static TextStyle get _big => TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w700, fontSize: 24, height: 1.1);
+  static TextStyle get _big => TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 24, height: 1.1, letterSpacing: -1.0);
 }
 
 /// Lijntje over 8 weken (lege weken worden overgeslagen), tekent zich in ruim een halve seconde.

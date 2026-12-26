@@ -168,9 +168,9 @@ class RainCard extends StatelessWidget {
           SizedBox(height: 6),
           Row(
             children: [
-              Text(Fmt.time(rain.points.first.time), style: TextStyle(fontSize: 11, color: RwColors.subtle)),
+              Text(Fmt.time(rain.points.first.time), style: TextStyle(fontSize: 13, color: RwColors.subtle)),
               Spacer(),
-              Text(Fmt.time(rain.points.last.time), style: TextStyle(fontSize: 11, color: RwColors.subtle)),
+              Text(Fmt.time(rain.points.last.time), style: TextStyle(fontSize: 13, color: RwColors.subtle)),
             ],
           ),
           SizedBox(height: 8),

@@ -48,10 +48,10 @@ class ShopTile extends StatelessWidget {
               const SizedBox(width: 14),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Shop', style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 18, color: rwZandAvond.text)),
+                  Text('Shop', style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 18, color: RwColors.text, letterSpacing: -0.7)),
                   const SizedBox(height: 2),
                   Text('Routeposters, Luxe-ontwerpen en schoenen',
-                      style: TextStyle(color: rwZandAvond.muted, fontSize: 13), maxLines: 2, overflow: TextOverflow.ellipsis),
+                      style: TextStyle(color: RwColors.muted, fontSize: 13), maxLines: 2, overflow: TextOverflow.ellipsis),
                 ]),
               ),
               const Icon(Icons.chevron_right, color: gold),

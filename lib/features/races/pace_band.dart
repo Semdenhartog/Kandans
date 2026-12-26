@@ -36,8 +36,8 @@ Future<Uint8List> paceBandPng({
     tp.paint(c, Offset(x, y));
   }
 
-  text('KADANS · TEMPOBAND', 24, 22, size: 14, color: RwColors.accent, weight: FontWeight.w800);
-  text(title, 24, 44, size: 28, weight: FontWeight.w800);
+  text('KADANS · TEMPOBAND', 24, 22, size: 14, color: RwColors.accent, weight: FontWeight.w600);
+  text(title, 24, 44, size: 28, weight: FontWeight.w600);
   text(subtitle, 24, 82, size: 16, color: RwColors.muted, weight: FontWeight.w500);
   for (var i = 0; i < plan.length; i++) {
     final sp = plan[i];
@@ -45,7 +45,7 @@ Future<Uint8List> paceBandPng({
     if (i.isOdd) c.drawRect(Rect.fromLTWH(0, y, width, rowH), Paint()..color = RwColors.surface);
     final label = sp.meters < 999 ? (sp.km - 1 + sp.meters / 1000).toStringAsFixed(1).replaceAll('.', ',') : 'km ${sp.km}';
     text(label, 24, y + 10, size: 20, color: RwColors.subtle);
-    text(Fmt.pace(sp.pace), 150, y + 9, size: 22, weight: FontWeight.w800);
+    text(Fmt.pace(sp.pace), 150, y + 9, size: 22, weight: FontWeight.w600);
     text(Fmt.duration(sp.cumulative.round()), 300, y + 9, size: 22, color: RwColors.accentLight, maxW: 156, align: TextAlign.right);
   }
   text('Succes! Begin rustig, eindig sterk.', 24, height - footH + 14, size: 15, color: RwColors.subtle, weight: FontWeight.w500);

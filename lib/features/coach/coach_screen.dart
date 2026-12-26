@@ -386,7 +386,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                 _freeLeft == 0
                     ? 'Dit was je laatste gratis vraag.'
                     : 'Nog $_freeLeft gratis vra${_freeLeft == 1 ? 'ag' : 'gen'}',
-                style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13),
               ),
             ),
           SafeArea(
@@ -439,7 +439,7 @@ class _Intro extends StatelessWidget {
         const Center(child: CoachMark(size: 64)),
         const SizedBox(height: 16),
         const Text('Je persoonlijke hardloopcoach',
-            textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, fontFamily: RwFonts.display, fontFeatures: rwTnum)),
+            textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -0.9)),
         const SizedBox(height: 8),
         Text(
           'De coach kijkt mee naar je runs, je wedstrijden en het weer. '
@@ -470,7 +470,7 @@ class _Intro extends StatelessWidget {
         Text(
           'De coach is een AI en kan zich vergissen. Geen medisch advies: bij pijn of klachten ga je naar je huisarts of fysio.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.5),
+          style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.5),
         ),
       ],
     );
@@ -536,7 +536,7 @@ class _Bubble extends StatelessWidget {
                   bubble,
                   Padding(
                     padding: const EdgeInsets.only(left: 6, bottom: 4),
-                    child: Text(bron, style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+                    child: Text(bron, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                   ),
                 ]),
         ),
@@ -628,7 +628,7 @@ class _GoldPill extends StatelessWidget {
             child: const Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.workspace_premium, size: 16, color: Color(0xFF1C1405)),
               SizedBox(width: 4),
-              Text('Premium', style: TextStyle(color: Color(0xFF1C1405), fontWeight: FontWeight.w800, fontSize: 13)),
+              Text('Premium', style: TextStyle(color: Color(0xFF1C1405), fontWeight: FontWeight.w600, fontSize: 13)),
             ]),
           ),
         ),
@@ -672,7 +672,7 @@ class _RichReply extends StatelessWidget {
         children.add(Padding(
           padding: const EdgeInsets.only(top: 4, bottom: 2),
           child: Text(t.substring(heading.end).replaceAll('**', ''),
-              style: base.copyWith(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: 17)),
+              style: base.copyWith(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w600, fontSize: 17)),
         ));
       } else if (bullet != null || number != null) {
         final m = (bullet ?? number)!;

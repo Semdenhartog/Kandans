@@ -149,7 +149,7 @@ class HelpScreen extends StatelessWidget {
           // Versie bij een bugmelding: dan weten we welke build het was.
           Center(
             child: SelectableText(versie,
-                style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ),
         ],
       ),

@@ -117,7 +117,7 @@ class _PauseSheetState extends ConsumerState<PauseSheet> {
               SizedBox(height: 14),
               Text(
                 tr('Twijfel je of je weer mag lopen? Vraag het een huisarts of fysiotherapeut.'),
-                style: TextStyle(color: RwColors.subtle, fontSize: 12.5, height: 1.4),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.4),
               ),
             ],
             SizedBox(height: 20),

@@ -260,7 +260,7 @@ class _PosterOrderScreenState extends ConsumerState<PosterOrderScreen> {
                             backgroundColor: luxeGold,
                             foregroundColor: _ink,
                             minimumSize: const Size.fromHeight(56),
-                            textStyle: const TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w800, fontSize: 16),
+                            textStyle: const TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w600, fontSize: 16),
                           ),
                           onPressed: busy || product == null ? null : _pay,
                           child: busy
@@ -306,7 +306,7 @@ class _Heading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: Text(text, style: const TextStyle(color: luxeGold, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1.6)),
+        child: Text(text, style: const TextStyle(color: luxeGold, fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 0)),
       );
 }
 
@@ -350,11 +350,11 @@ class _FormatTile extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(product.label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   if (product.description != null)
-                    Text(product.description!, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                    Text(product.description!, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                 ]),
               ),
               Text(product.priceLabel,
-                  style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 18, fontWeight: FontWeight.w800)),
+                  style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 18, fontWeight: FontWeight.w500, letterSpacing: -0.7)),
             ]),
           ),
         ),

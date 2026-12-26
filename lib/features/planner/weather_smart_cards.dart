@@ -113,7 +113,7 @@ class _PlanSwapCardState extends ConsumerState<PlanSwapCard> {
               ),
             ),
           ],
-          Text(tr('Zware trainingen komen nooit op twee dagen achter elkaar.'), style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+          Text(tr('Zware trainingen komen nooit op twee dagen achter elkaar.'), style: TextStyle(color: RwColors.subtle, fontSize: 13)),
         ]),
       ),
     );

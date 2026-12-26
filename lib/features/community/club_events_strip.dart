@@ -70,7 +70,7 @@ class _ConnectCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   tr('Koppel de agenda van je loopclub of plan een groepsrun. Trainingen en wedstrijden komen dan vanzelf hier.'),
-                  style: TextStyle(color: RwColors.muted, fontSize: 13.5, height: 1.35),
+                  style: TextStyle(color: RwColors.muted, fontSize: 15, height: 1.35),
                 ),
               ),
             ]),
@@ -109,7 +109,7 @@ class DateTile extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.only(top: 2),
-          child: Text('${date.day}', style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontSize: 28, height: 1.1, color: RwColors.text)),
+          child: Text('${date.day}', style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 28, height: 1.1, color: RwColors.text, letterSpacing: -1.1)),
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: 5),
@@ -149,7 +149,7 @@ class ClubEventCard extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                 Text(e.title, maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w700, fontSize: 17, color: RwColors.text)),
+                    style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 17, color: RwColors.text)),
                 const SizedBox(height: 3),
                 Row(children: [
                   Icon(group ? Icons.groups_outlined : Icons.event_outlined, size: 15, color: RwColors.accent),
@@ -191,13 +191,13 @@ Future<void> openClubEvent(BuildContext context, WidgetRef ref, ClubEvent e) asy
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(e.title, style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w700, fontSize: 20, color: RwColors.text)),
+                Text(e.title, style: TextStyle(fontFamily: RwFonts.display, fontWeight: FontWeight.w500, fontSize: 20, color: RwColors.text, letterSpacing: -0.8)),
                 const SizedBox(height: 2),
                 Text(
                   e.allDay
                       ? '${Fmt.dateLong(e.start)} · ${tr('Hele dag')}'
                       : '${Fmt.dateLong(e.start)} · ${Fmt.time(e.start)}${e.end != null ? '–${Fmt.time(e.end!)}' : ''}',
-                  style: TextStyle(color: RwColors.muted, fontSize: 13.5),
+                  style: TextStyle(color: RwColors.muted, fontSize: 15),
                 ),
               ]),
             ),
@@ -261,7 +261,7 @@ class _ClubEventsScreenState extends ConsumerState<ClubEventsScreen> {
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
             tr('Plak de agenda-link (iCal, eindigt vaak op .ics of begint met webcal://). Die vind je op de site van je club, bij "Agenda" of "Abonneren".'),
-            style: TextStyle(color: RwColors.muted, fontSize: 13.5, height: 1.35),
+            style: TextStyle(color: RwColors.muted, fontSize: 15, height: 1.35),
           ),
           const SizedBox(height: 12),
           TextField(
@@ -353,7 +353,7 @@ class _ClubEventsScreenState extends ConsumerState<ClubEventsScreen> {
                       ),
                     Text(
                       tr('De agenda-link blijft op je telefoon en wordt elke 6 uur ververst.'),
-                      style: TextStyle(color: RwColors.subtle, fontSize: 12.5),
+                      style: TextStyle(color: RwColors.subtle, fontSize: 13),
                     ),
                   ],
                 ],

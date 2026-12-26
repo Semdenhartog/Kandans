@@ -97,7 +97,7 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
             value: _withInfo,
             onChanged: (v) => setState(() => _withInfo = v),
             title: const Text('Appversie en toestel meesturen'),
-            subtitle: Text(feedbackFooter(), style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+            subtitle: Text(feedbackFooter(), style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           ),
           const SizedBox(height: 6),
           FilledButton.icon(
@@ -107,7 +107,7 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
           ),
           const SizedBox(height: 6),
           Text('Je kiest zelf hoe je het verstuurt (mail, WhatsApp…). Er gaan geen andere gegevens mee.',
-              textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+              textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
         ]),
       ),
     );

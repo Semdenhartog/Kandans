@@ -106,7 +106,7 @@ class ShoesScreen extends ConsumerWidget {
               const SizedBox(height: 12),
               Text(
                 'Runs zonder schoen tellen mee voor je standaardschoen. Bij een run kies je ook een andere schoen.',
-                style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13),
               ),
             ],
           );
@@ -142,7 +142,7 @@ class _ShoeCard extends StatelessWidget {
                     color: RwColors.accent.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(999),
                   ),
-                  child: Text('Standaard', style: TextStyle(color: RwColors.accent, fontSize: 12, fontWeight: FontWeight.w700)),
+                  child: Text('Standaard', style: TextStyle(color: RwColors.accent, fontSize: 13, fontWeight: FontWeight.w700)),
                 ),
               PopupMenuButton<String>(
                 onSelected: (v) => v == 'default' ? onDefault?.call() : onRetire(),
@@ -168,8 +168,8 @@ class _ShoeCard extends StatelessWidget {
                   child: Center(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                       Text('${((1 - v) * 100).round()}%',
-                          style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w800, color: color)),
-                      Text('over', style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+                          style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, color: color, letterSpacing: -0.8)),
+                      Text('over', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                     ]),
                   ),
                 ),
@@ -181,7 +181,7 @@ class _ShoeCard extends StatelessWidget {
                 Text.rich(TextSpan(children: [
                   TextSpan(
                     text: '${km.round()}',
-                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w800),
+                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w500, letterSpacing: -1.1),
                   ),
                   TextSpan(text: ' / ${shoe.limitKm} km', style: TextStyle(color: RwColors.muted)),
                 ])),
@@ -235,7 +235,7 @@ class _ShoeSheetState extends State<_ShoeSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('Schoen toevoegen', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, fontFamily: RwFonts.display, fontFeatures: rwTnum)),
+          const Text('Schoen toevoegen', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500, fontFamily: RwFonts.display, fontFeatures: rwTnum, letterSpacing: -0.8)),
           const SizedBox(height: 14),
           TextField(
             controller: _name,

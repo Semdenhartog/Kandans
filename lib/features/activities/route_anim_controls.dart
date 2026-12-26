@@ -46,7 +46,7 @@ class RouteAnimControls extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(hasPhoto ? tr('Sleep de tekst, of de foto om hem te verschuiven. Knijp om in te zoomen') : tr('Sleep de tekst of het logo om ze te verplaatsen'), style: TextStyle(fontSize: 12, color: RwColors.muted)),
+        Text(hasPhoto ? tr('Sleep de tekst, of de foto om hem te verschuiven. Knijp om in te zoomen') : tr('Sleep de tekst of het logo om ze te verplaatsen'), style: TextStyle(fontSize: 13, color: RwColors.muted)),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
           child: Column(

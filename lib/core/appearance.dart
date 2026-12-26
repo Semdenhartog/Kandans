@@ -1,29 +1,13 @@
-import 'dart:ui' show PlatformDispatcher;
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'theme.dart';
 import 'package:runwise/core/error_reporter.dart';
 
-/// Weergave: volg de telefoon, of altijd licht (Zand) of altijd donker (Zand avond).
-enum Appearance {
-  system('Automatisch'),
-  light('Licht'),
-  dark('Donker');
-
-  const Appearance(this.label);
-  final String label;
-}
-
-/// Bewaart de gekozen weergave en zet de juiste kleuren klaar.
+/// Kleine voorkeuren voor hoe de app opent. De stijl zelf is overal gelijk (Filmrol).
 class AppearanceController extends ChangeNotifier {
   AppearanceController._();
   static final instance = AppearanceController._();
-  static const _key = 'appearance';
-
-  Appearance _mode = Appearance.system;
-  Appearance get mode => _mode;
 
   /// Met welk tabblad de app opent: /today, /runs of /routes.
   static const startTabs = {'/today': 'Vandaag', '/runs': 'Logboek', '/routes': 'Routes'};
@@ -41,38 +25,9 @@ class AppearanceController extends ChangeNotifier {
 
   Future<void> load() async {
     try {
-      final p = await SharedPreferences.getInstance();
-      final v = p.getString(_key);
-      _mode = Appearance.values.firstWhere((a) => a.name == v, orElse: () => Appearance.system);
-      final tab = p.getString('start_tab');
+      final tab = (await SharedPreferences.getInstance()).getString('start_tab');
       if (tab != null && startTabs.containsKey(tab)) _startTab = tab;
     } catch (qE, qSt) { ErrorReporter.quiet(qE, qSt, 'appearance.dart'); }
-    apply(PlatformDispatcher.instance.platformBrightness);
-  }
-
-  Future<void> set(Appearance mode) async {
-    _mode = mode;
-    apply(PlatformDispatcher.instance.platformBrightness);
-    notifyListeners();
-    try {
-      final p = await SharedPreferences.getInstance();
-      await p.setString(_key, mode.name);
-    } catch (qE, qSt) { ErrorReporter.quiet(qE, qSt, 'appearance.dart'); }
-  }
-
-  /// Kleurenset voor deze weergave en de stand van de telefoon.
-  RwPalette paletteFor(Brightness platform) => switch (_mode) {
-        Appearance.light => rwZand,
-        Appearance.dark => rwZandAvond,
-        Appearance.system => platform == Brightness.dark ? rwZandAvond : rwZand,
-      };
-
-  /// Zet de kleuren; true als ze veranderd zijn.
-  bool apply(Brightness platform) {
-    final p = paletteFor(platform);
-    if (identical(p, RwColors.palette)) return false;
-    RwColors.use(p);
-    return true;
   }
 }
 

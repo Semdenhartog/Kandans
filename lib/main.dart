@@ -27,8 +27,7 @@ void main() {
     ErrorReporter.install();
     // Licenties van de meegeleverde lettertypes (SIL Open Font License).
     LicenseRegistry.addLicense(() async* {
-      yield LicenseEntryWithLineBreaks(['Saira'], await rootBundle.loadString('assets/fonts/OFL-Saira.txt'));
-      yield LicenseEntryWithLineBreaks(['DM Sans'], await rootBundle.loadString('assets/fonts/OFL-DMSans.txt'));
+      yield LicenseEntryWithLineBreaks(['Schibsted Grotesk'], await rootBundle.loadString('assets/fonts/OFL-SchibstedGrotesk.txt'));
     });
 
     // Toon fouten in schermen als leesbare tekst (in plaats van een leeg/grijs scherm).

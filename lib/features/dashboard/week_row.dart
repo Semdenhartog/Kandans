@@ -95,13 +95,13 @@ class WeekRow extends ConsumerWidget {
                   ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(calmCase(dayLabel(p.date).toUpperCase()), maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: SectionLabel.style(color: soft).copyWith(fontSize: 11)),
+                        style: SectionLabel.style(color: soft).copyWith(fontSize: 13)),
                     Spacer(),
                     Text(t == null ? (p.distanceMeters == null ? (RegExp(r'\d.*').stringMatch(p.title) ?? p.kind.label) : Fmt.km(p.distanceMeters!)) : Fmt.time(t),
                         maxLines: 1,
-                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w700, color: fg)),
+                        style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w500, color: fg, letterSpacing: -1.0)),
                     Spacer(),
-                    Text(p.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, height: 1.3, color: soft)),
+                    Text(p.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, height: 1.3, color: soft)),
                   ]),
                 ),
               );

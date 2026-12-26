@@ -84,7 +84,7 @@ class MarkersCard extends ConsumerWidget {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(tr(m.title), style: const TextStyle(fontWeight: FontWeight.w600)),
                     Text('${Fmt.km(m.meters, decimals: 1)} · ${Fmt.duration(m.seconds)}',
-                        style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                        style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                   ]),
                 ),
                 if (m.photo != null && urls[m.photo] != null)

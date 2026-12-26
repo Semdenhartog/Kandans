@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../core/i18n.dart';
 import '../../domain/custom_plan.dart';
 import '../../domain/training_plan.dart';
+import '../../core/theme.dart';
 
 /// Het hele schema op maat als PDF (A4, papierwit met goud en espresso), en delen/opslaan.
 Future<void> shareCustomPlanPdf(CustomPlan plan) async {
@@ -56,11 +57,11 @@ PdfColor _phase(PlanPhase p) => switch (p) {
 
 Future<Uint8List> buildCustomPlanPdf(CustomPlan plan) async {
   Future<pw.Font> font(String path) async => pw.Font.ttf(await rootBundle.load(path));
-  final display = await font('assets/fonts/Saira-ExtraBold.ttf');
-  final displayBold = await font('assets/fonts/Saira-Bold.ttf');
-  final body = await font('assets/fonts/DMSans-Regular.ttf');
-  final bodyBold = await font('assets/fonts/DMSans-Bold.ttf');
-  final mono = await font('assets/fonts/DejaVuSansMono.ttf');
+  final display = await font('assets/fonts/SchibstedGrotesk-Medium.ttf');
+  final displayBold = await font('assets/fonts/SchibstedGrotesk-Bold.ttf');
+  final body = await font('assets/fonts/SchibstedGrotesk-Regular.ttf');
+  final bodyBold = await font('assets/fonts/SchibstedGrotesk-Bold.ttf');
+  final mono = await font('assets/fonts/SchibstedGrotesk-Regular.ttf');
 
   final w = plan.wishes;
   final title = w.raceName ?? tr(w.goal.label);
@@ -70,7 +71,7 @@ Future<Uint8List> buildCustomPlanPdf(CustomPlan plan) async {
 
   pw.Widget label(String t) => pw.Padding(
         padding: const pw.EdgeInsets.only(top: 18, bottom: 8),
-        child: pw.Text(t, style: pw.TextStyle(font: mono, fontSize: 8, letterSpacing: 1.4, color: _subtle)),
+        child: pw.Text(t, style: pw.TextStyle(font: mono, fontSize: 8, letterSpacing: 0, color: _subtle)),
       );
 
   pw.Widget stat(String value, String text) => pw.Expanded(
@@ -93,12 +94,12 @@ Future<Uint8List> buildCustomPlanPdf(CustomPlan plan) async {
     build: (ctx) => pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
       pw.Container(
         padding: const pw.EdgeInsets.fromLTRB(26, 26, 26, 24),
-        decoration: const pw.BoxDecoration(color: _espresso, borderRadius: pw.BorderRadius.all(pw.Radius.circular(14))),
+        decoration: const pw.BoxDecoration(color: _espresso, borderRadius: pw.BorderRadius.all(pw.Radius.circular(RwRadius.s))),
         child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
           pw.Row(children: [
             pw.Container(width: 8, height: 8, color: const PdfColor.fromInt(0xFFD9BF92)),
             pw.SizedBox(width: 8),
-            pw.Text('KADANS  ·  ${tr('SCHEMA OP MAAT')}', style: pw.TextStyle(font: mono, fontSize: 8, letterSpacing: 1.6, color: const PdfColor.fromInt(0xFF94897A))),
+            pw.Text('KADANS  ·  ${tr('SCHEMA OP MAAT')}', style: pw.TextStyle(font: mono, fontSize: 8, letterSpacing: 0, color: const PdfColor.fromInt(0xFF94897A))),
           ]),
           pw.SizedBox(height: 18),
           pw.Text(title, style: pw.TextStyle(font: display, fontSize: 38, color: const PdfColor.fromInt(0xFFD9BF92))),
@@ -124,7 +125,7 @@ Future<Uint8List> buildCustomPlanPdf(CustomPlan plan) async {
         pw.Container(
           margin: const pw.EdgeInsets.only(top: 10),
           padding: const pw.EdgeInsets.all(10),
-          decoration: pw.BoxDecoration(color: _goldLight, borderRadius: const pw.BorderRadius.all(pw.Radius.circular(8))),
+          decoration: pw.BoxDecoration(color: _goldLight, borderRadius: const pw.BorderRadius.all(pw.Radius.circular(RwRadius.s))),
           child: pw.Text(tr(warn), style: const pw.TextStyle(fontSize: 9, color: _ink, lineSpacing: 2)),
         ),
       label('01  ${tr('FASES')}'),
@@ -204,7 +205,7 @@ Future<Uint8List> buildCustomPlanPdf(CustomPlan plan) async {
   doc.addPage(pw.MultiPage(
     pageTheme: page,
     footer: (ctx) => pw.Row(children: [
-      pw.Text('KADANS  ·  ${title.toUpperCase()}', style: pw.TextStyle(font: mono, fontSize: 7, letterSpacing: 1.2, color: _subtle)),
+      pw.Text('KADANS  ·  ${title.toUpperCase()}', style: pw.TextStyle(font: mono, fontSize: 7, letterSpacing: 0, color: _subtle)),
       pw.Spacer(),
       pw.Text('${ctx.pageNumber} / ${ctx.pagesCount}', style: pw.TextStyle(font: mono, fontSize: 7, color: _subtle)),
     ]),
@@ -295,7 +296,7 @@ List<pw.Widget> _week(PlanWeek wk, {required pw.Font display, required pw.Font b
       pw.Padding(
         padding: const pw.EdgeInsets.only(bottom: 2),
         child: pw.Text(tr(wk.phase.label).toUpperCase() + (wk.recovery && wk.phase != PlanPhase.herstel ? '  ·  ${tr('RUSTWEEK')}' : ''),
-            style: pw.TextStyle(font: mono, fontSize: 7.5, letterSpacing: 1.2, color: _muted)),
+            style: pw.TextStyle(font: mono, fontSize: 7.5, letterSpacing: 0, color: _muted)),
       ),
       pw.Spacer(),
       pw.Padding(

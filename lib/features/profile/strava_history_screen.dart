@@ -166,8 +166,8 @@ class _StravaHistoryScreenState extends ConsumerState<StravaHistoryScreen> {
               child: Center(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Text('$_total',
-                      style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 46, fontWeight: FontWeight.w800, height: 1)),
-                  Text('runs opgehaald', style: TextStyle(color: RwColors.muted, fontSize: 12)),
+                      style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 46, fontWeight: FontWeight.w500, height: 1, letterSpacing: -1.8)),
+                  Text('runs opgehaald', style: TextStyle(color: RwColors.muted, fontSize: 13)),
                 ]),
               ),
             ),
@@ -198,7 +198,7 @@ class _StravaHistoryScreenState extends ConsumerState<StravaHistoryScreen> {
           const _Point(Icons.auto_awesome_outlined, 'Runs uit Strava gaan niet naar de AI-coach (voorwaarden van Strava).'),
           const _Point(Icons.save_outlined, 'Je voortgang wordt bewaard. Stoppen en later verdergaan kan altijd.'),
           const SizedBox(height: 10),
-          Text('Gegevens via Strava', textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+          Text('Gegevens via Strava', textAlign: TextAlign.center, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
         ],
       ),
     );

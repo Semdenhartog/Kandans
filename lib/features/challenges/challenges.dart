@@ -273,7 +273,7 @@ class _OverCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(c.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
             const SizedBox(height: 2),
-            Text(_value(progress), style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800)),
+            Text(_value(progress), style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500)),
             const SizedBox(height: 2),
             Text(trf('Afgelopen: {p}% gehaald. Kies een nieuwe uitdaging.', {'p': '$pct'}),
                 style: TextStyle(color: RwColors.muted, fontSize: 13)),
@@ -304,7 +304,7 @@ class _ActiveCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(c.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
             const SizedBox(height: 2),
-            Text(_value(progress), style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800)),
+            Text(_value(progress), style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500)),
             const SizedBox(height: 2),
             Text(
               failed
@@ -343,7 +343,7 @@ class _OfferTile extends StatelessWidget {
               const SizedBox(height: 2),
               Text(challenge.description, style: TextStyle(color: RwColors.muted, fontSize: 13, height: 1.35)),
               const SizedBox(height: 2),
-              Text(_period(challenge), style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+              Text(_period(challenge), style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             ]),
           ),
           const SizedBox(width: 8),
@@ -382,7 +382,7 @@ class ChallengeMedal extends StatelessWidget {
             child: Icon(badgeIcon(c.icon), color: const Color(0xFF1C1405), size: size * 0.32),
           ),
           const SizedBox(height: 6),
-          Text(c.title, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+          Text(c.title, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
         ]),
       ),
     );
@@ -424,7 +424,7 @@ class ChallengesCard extends ConsumerWidget {
               if (active.length > 2)
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: Text('+ ${active.length - 2} meer', style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                  child: Text('+ ${active.length - 2} meer', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
                 ),
             ]),
     );

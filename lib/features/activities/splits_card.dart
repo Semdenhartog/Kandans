@@ -71,7 +71,7 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
         const SizedBox(width: 8),
         Expanded(
           child: Text(useHr ? tr('lage → hoge hartslag') : tr('rustig → snel'),
-              style: TextStyle(color: RwColors.muted, fontSize: 12)),
+              style: TextStyle(color: RwColors.muted, fontSize: 13)),
         ),
         if (hrOk)
           SegmentedButton<bool>(
@@ -165,10 +165,10 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
               for (final sp in splits) _row(sp, ex, hasHr, hasEle, hasWind, hasCad, _avgPace(splits)),
               const SizedBox(height: 6),
               Text('${switch (a.source) { 'strava' => 'Gegevens via Strava', 'manual' => 'Uit een geïmporteerd bestand', _ => 'Opgenomen met Kadans' }}.${hasWind ? ' Wind = het weer bij de start van je run.' : ''}${s.baroAltitude != null ? ' Hoogtemeters gemeten met de barometer van je telefoon.' : ''}${s.cadence != null ? ' Cadans van je loopsensor.' : ''}',
-                  style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+                  style: TextStyle(color: RwColors.subtle, fontSize: 13)),
               if (GpsQuality.fromJson(s.gpsQuality) case final q?) ...[
                 const SizedBox(height: 2),
-                Text(q.text, style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+                Text(q.text, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
               ],
               ..._efforts(s, ref),
               ..._drift(s),
@@ -227,7 +227,7 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
       const SizedBox(height: 8),
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('${d.percent.toStringAsFixed(1).replaceAll('.', ',')}%',
-            style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w800, color: c)),
+            style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 26, fontWeight: FontWeight.w500, color: c, letterSpacing: -1.0)),
         const SizedBox(width: 12),
         Expanded(
           child: Text(
@@ -281,14 +281,14 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
     ];
   }
 
-  static TextStyle get _head => TextStyle(color: RwColors.subtle, fontSize: 12, fontWeight: FontWeight.w600);
+  static TextStyle get _head => TextStyle(color: RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w600);
 
   Widget _legend(Color c, String label) => Padding(
         padding: const EdgeInsets.only(right: 14),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Container(width: 12, height: 4, decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(2))),
           const SizedBox(width: 5),
-          Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 11)),
+          Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
         ]),
       );
 
@@ -367,10 +367,10 @@ class _SplitsCardState extends ConsumerState<SplitsCard> {
                     color: isFast ? (RwColors.isDark ? const Color(0xFFF2D892) : const Color(0xFF8A6A22)) : (isSlow ? RwColors.warning : RwColors.text),
                   )),
               if (isFast)
-                Text('  snelst', style: TextStyle(color: RwColors.isDark ? const Color(0xFFD9B45A) : const Color(0xFF8A6A22), fontSize: 12, fontWeight: FontWeight.w700))
+                Text('  snelst', style: TextStyle(color: RwColors.isDark ? const Color(0xFFD9B45A) : const Color(0xFF8A6A22), fontSize: 13, fontWeight: FontWeight.w700))
               else if (diff != null && diff.abs() > 3)
                 Text('  ${diff < 0 ? '−' : '+'}${diff.abs() ~/ 60}:${(diff.abs() % 60).toString().padLeft(2, '0')}',
-                    style: TextStyle(color: diff < 0 ? RwColors.good : RwColors.warning, fontSize: 12, fontWeight: FontWeight.w600)),
+                    style: TextStyle(color: diff < 0 ? RwColors.good : RwColors.warning, fontSize: 13, fontWeight: FontWeight.w600)),
             ]),
           ),
           if (hasCad)
@@ -451,7 +451,7 @@ class PaceLegend extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 7),
-          Text(tr('rustig → snel'), style: TextStyle(color: RwColors.muted, fontSize: 11.5)),
+          Text(tr('rustig → snel'), style: TextStyle(color: RwColors.muted, fontSize: 13)),
         ]),
       );
 }

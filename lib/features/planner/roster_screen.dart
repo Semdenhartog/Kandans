@@ -212,7 +212,7 @@ class _RosterScreenState extends ConsumerState<RosterScreen> {
                   r.fromFile
                       ? tr('Uit een bestand: kies opnieuw een bestand als je rooster verandert.')
                       : tr('Wordt elke 6 uur bijgewerkt.'),
-                  style: TextStyle(color: RwColors.subtle, fontSize: 12),
+                  style: TextStyle(color: RwColors.subtle, fontSize: 13),
                 ),
               ]),
             ),
@@ -229,7 +229,7 @@ class _RosterScreenState extends ConsumerState<RosterScreen> {
           const SizedBox(height: 8),
           Text(
             tr('Je rooster blijft op je telefoon; het gaat niet naar Kadans-servers.'),
-            style: TextStyle(color: RwColors.subtle, fontSize: 12),
+            style: TextStyle(color: RwColors.subtle, fontSize: 13),
           ),
         ],
       ),

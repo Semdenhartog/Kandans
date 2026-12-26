@@ -335,7 +335,7 @@ class ProfileScreen extends ConsumerWidget {
           SizedBox(height: 20),
           Center(
             child: TextButton(
-              style: TextButton.styleFrom(foregroundColor: RwColors.subtle, textStyle: TextStyle(fontSize: 12)),
+              style: TextButton.styleFrom(foregroundColor: RwColors.subtle, textStyle: TextStyle(fontSize: 13)),
               onPressed: () => openSources(context),
               child: Text(tr('Kadans · bronnen en licenties')),
             ),
@@ -460,7 +460,7 @@ class _BucketChart extends StatelessWidget {
                     // Hoeveel sneller dan bij je langzaamste temperatuur.
                     Text(
                       speeds[k] / minS - 1 < 0.005 ? '–' : '+${((speeds[k] / minS - 1) * 100).round()}%',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, fontFeatures: rwTnum,
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, fontFeatures: rwTnum,
                           color: speeds[k] == maxS ? RwColors.accent : RwColors.subtle),
                     ),
                     SizedBox(height: 3),
@@ -480,7 +480,7 @@ class _BucketChart extends StatelessWidget {
                     SizedBox(height: 4),
                     Text('${b[k].from.round()}–${b[k].to.round()}°',
                         maxLines: 1, overflow: TextOverflow.visible, softWrap: false,
-                        style: TextStyle(fontSize: 11, color: RwColors.subtle)),
+                        style: TextStyle(fontSize: 13, color: RwColors.subtle)),
                   ],
                 ),
               ),
@@ -518,7 +518,7 @@ Future<void> _pickRain(BuildContext context, WidgetRef ref) async {
             Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Text(tr('Hoe erg vind je regen?'),
-                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w800)),
+                  style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
             ),
             for (final r in RainPreference.values)
               ListTile(
@@ -532,7 +532,7 @@ Future<void> _pickRain(BuildContext context, WidgetRef ref) async {
             Padding(
               padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
               child: Text(tr('Onweer en gladheid blijven altijd zwaar meetellen.'),
-                  style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+                  style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             ),
           ],
         ),
@@ -563,7 +563,7 @@ Future<void> _pickOption<T>(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
             padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Text(tr(title), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w800)),
+            child: Text(tr(title), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
           ),
           for (final v in values)
             ListTile(

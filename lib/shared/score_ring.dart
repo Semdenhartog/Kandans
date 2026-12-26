@@ -38,7 +38,7 @@ class MiniArc extends StatelessWidget {
                 marker: ((hour - arcFrom) / (arcTo - arcFrom)).clamp(0.0, 1.0),
                 now: null,
                 progress: p,
-                labelStyle: TextStyle(fontFamily: RwFonts.body, fontSize: 11, fontWeight: FontWeight.w600, color: color.withValues(alpha: 0.7)),
+                labelStyle: TextStyle(fontFamily: RwFonts.body, fontSize: 13, fontWeight: FontWeight.w600, color: color.withValues(alpha: 0.7)),
               ),
             ),
           ),
@@ -47,7 +47,7 @@ class MiniArc extends StatelessWidget {
             child: Text(time,
                 textScaler: TextScaler.noScaling,
                 style: TextStyle(
-                    fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: height * 0.36, fontWeight: FontWeight.w800, height: 1, letterSpacing: -1, color: color)),
+                    fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: height * 0.36, fontWeight: FontWeight.w500, height: 1, letterSpacing: -1, color: color)),
           ),
         ]),
       ),

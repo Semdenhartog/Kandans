@@ -143,12 +143,12 @@ class _ShoeReplaceCardState extends ConsumerState<ShoeReplaceCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text('TIJD VOOR NIEUWE SCHOENEN',
-                          style: TextStyle(color: _gold, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.6)),
+                          style: TextStyle(color: _gold, fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 0)),
                       const SizedBox(height: 4),
                       Text(s.name,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w800, height: 1.1)),
+                          style: const TextStyle(fontFamily: RwFonts.display, fontSize: 22, fontWeight: FontWeight.w500, height: 1.1, letterSpacing: -0.9)),
                       const SizedBox(height: 2),
                       Text('${pick.km.round()} van ${s.limitKm} km',
                           style: TextStyle(color: RwColors.muted, fontFeatures: rwTnum)),
@@ -193,7 +193,7 @@ class _ShoeReplaceCardState extends ConsumerState<ShoeReplaceCard> {
               Text(
                 'Partnerlink: Kadans krijgt een kleine vergoeding als je iets koopt. Jij betaalt niets extra.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: RwColors.subtle, fontSize: 11),
+                style: TextStyle(color: RwColors.subtle, fontSize: 13),
               ),
           ],
         ),
@@ -222,7 +222,7 @@ class _WearRing extends StatelessWidget {
               const Icon(Icons.directions_run, size: 18, color: _gold),
               FittedBox(
                 child: Text(label,
-                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w800, fontSize: 15)),
+                    style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontWeight: FontWeight.w500, fontSize: 15)),
               ),
             ]),
           ),

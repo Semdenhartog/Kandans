@@ -220,7 +220,7 @@ class _RoutePosterScreenState extends ConsumerState<RoutePosterScreen> {
                       const SizedBox(height: 4),
                       Text(st.label,
                           style: TextStyle(
-                              fontSize: 11, fontWeight: sel ? FontWeight.w700 : FontWeight.w500, color: sel ? RwColors.text : RwColors.subtle)),
+                              fontSize: 13, fontWeight: sel ? FontWeight.w700 : FontWeight.w500, color: sel ? RwColors.text : RwColors.subtle)),
                     ]),
                   ),
                 );

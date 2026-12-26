@@ -78,7 +78,7 @@ class PrivacyScreen extends StatelessWidget {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(b.text, style: const TextStyle(fontWeight: FontWeight.w700, height: 1.35)),
                     const SizedBox(height: 4),
-                    Text.rich(TextSpan(children: _rich(b.detail ?? '', body.copyWith(fontSize: 14)))),
+                    Text.rich(TextSpan(children: _rich(b.detail ?? '', body.copyWith(fontSize: 15)))),
                   ]),
                 );
               default:

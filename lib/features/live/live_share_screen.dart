@@ -311,6 +311,6 @@ class _Privacy extends StatelessWidget {
   Widget build(BuildContext context) => Text(
         'Privacy: alleen wie de link heeft, kan meekijken. Bij stoppen wissen we je route en locatie direct van de server. '
         'Zolang je deelt, staat er een melding op je telefoon, ook als Kadans op de achtergrond draait.',
-        style: TextStyle(color: RwColors.subtle, fontSize: 12, height: 1.5),
+        style: TextStyle(color: RwColors.subtle, fontSize: 13, height: 1.5),
       );
 }

@@ -63,7 +63,7 @@ class GpsSpikeCard extends ConsumerWidget {
           ),
           const SizedBox(height: 4),
           Text('Jij kiest: herstellen of zo laten. We passen niets aan zonder het te vragen.',
-              style: TextStyle(color: RwColors.subtle, fontSize: 12.5)),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           const SizedBox(height: 10),
           Row(children: [
             Expanded(

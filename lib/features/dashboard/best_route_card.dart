@@ -52,7 +52,7 @@ class BestRouteNowCard extends ConsumerWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(best.route.name,
-                    style: const TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w800)),
+                    style: const TextStyle(fontFamily: RwFonts.display, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.8)),
               ),
               if (route != null) Text(Fmt.km(route.distanceMeters, decimals: 1), style: TextStyle(color: RwColors.muted)),
             ],
@@ -60,7 +60,7 @@ class BestRouteNowCard extends ConsumerWidget {
           const SizedBox(height: 6),
           Text(best.summary, style: TextStyle(color: RwColors.muted, height: 1.4)),
           Text('Vergeleken met ${best.compared - 1} andere routes in de buurt.',
-              style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+              style: TextStyle(color: RwColors.subtle, fontSize: 13)),
           if (route != null) ...[
             const SizedBox(height: 10),
             Align(

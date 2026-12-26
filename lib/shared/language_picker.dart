@@ -22,7 +22,7 @@ Future<void> showLanguagePicker(BuildContext context) async {
             leading: Icon(l == current ? Icons.radio_button_checked : Icons.radio_button_unchecked,
                 color: l == current ? RwColors.accent : RwColors.subtle),
             title: Text(l.label),
-            subtitle: l == AppLanguage.nl ? null : Text(_beta[l]!, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
+            subtitle: l == AppLanguage.nl ? null : Text(_beta[l]!, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             onTap: () => Navigator.pop(ctx, l),
           ),
       ])),

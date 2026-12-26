@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
-import 'control_themes.dart';
-import '../shared/glass_page.dart';
+export 'film_theme.dart' show buildTheme;
 
-/// Eén kleurenset. Kadans heeft er twee: Zand (licht, overdag) en Zand avond (donker).
+/// De kleuren van Filmrol: bijna zwart, wit en één geel accent. De foto's geven de kleur, niet de vlakken.
 class RwPalette {
   const RwPalette({
     required this.brightness,
@@ -12,90 +10,54 @@ class RwPalette {
     required this.surface,
     required this.surfaceHigh,
     required this.border,
-    required this.hairline,
-    required this.accent,
-    required this.accentDeep,
-    required this.accentLight,
-    required this.accentDark,
     required this.text,
     required this.muted,
     required this.subtle,
     required this.bar,
+    required this.spark,
     required this.good,
     required this.danger,
     required this.warning,
-    required this.signal,
-    required this.sheet,
-    required this.snack,
-    required this.focusFill,
-    required this.scrim,
-    required this.shadow,
+    required this.onText,
   });
   final Brightness brightness;
-  final Color background, surface, surfaceHigh, border, hairline;
-  final Color accent, accentDeep, accentLight, accentDark;
+
+  /// Ondergrond, vlak (veld, keuze, blad) en het hogere vlak (tweede knop).
+  final Color background, surface, surfaceHigh;
+
+  /// Lijn tussen rijen.
+  final Color border;
   final Color text, muted, subtle, bar;
-  final Color good, danger, warning, signal;
-  final Color sheet, snack, focusFill, scrim, shadow;
+
+  /// Het ene accent: alleen voor nu, het beste moment, een record en jouw plek.
+  final Color spark;
+  final Color good, danger, warning;
+
+  /// Letters op een vlak in de tekstkleur (hoofdknop, gekozen stand).
+  final Color onText;
 }
 
-/// Zand: warm zand met brons en espresso. Rustig voor de ogen, goed leesbaar buiten.
-const rwZand = RwPalette(
-  brightness: Brightness.light,
-  background: Color(0xFFF6F5F2),
-  surface: Color(0xFFFFFFFF),
-  surfaceHigh: Color(0xFFECEAE5),
-  border: Color(0xFFE2DFD8),
-  hairline: Color(0x14171310),
-  accent: Color(0xFFA85A00),
-  accentDeep: Color(0xFF8A4700),
-  accentLight: Color(0xFFB56200),
-  accentDark: Color(0xFFFFFFFF),
-  text: Color(0xFF17130E),
-  muted: Color(0xFF544E45),
-  subtle: Color(0xFF6B645A),
-  bar: Color(0xFFDFDBD3),
-  good: Color(0xFF1C7440),
-  danger: Color(0xFFA93A35),
-  warning: Color(0xFF7E5B0E),
-  signal: Color(0xFFA44A18),
-  sheet: Color(0xFFFFFFFF),
-  snack: Color(0xFF1E1A15),
-  focusFill: Color(0xFFFFFFFF),
-  scrim: Color(0x8C211A13),
-  shadow: Color(0x24402A12),
-);
-
-/// Zand avond: de donkere tegenhanger, voor 's avonds en in het donker.
-const rwZandAvond = RwPalette(
+/// Filmrol, de stijl van de hele app.
+const rwFilm = RwPalette(
   brightness: Brightness.dark,
-  background: Color(0xFF0D0C0B),
-  surface: Color(0xFF1A1816),
-  surfaceHigh: Color(0xFF26231F),
-  border: Color(0xFF35312B),
-  hairline: Color(0x14FFFFFF),
-  accent: Color(0xFFF2C46B),
-  accentDeep: Color(0xFFD9A441),
-  accentLight: Color(0xFFFFD98F),
-  accentDark: Color(0xFF17130E),
-  text: Color(0xFFF7F4EF),
-  muted: Color(0xFFBFB8AD),
-  subtle: Color(0xFF978F83),
-  bar: Color(0xFF37322B),
-  good: Color(0xFF6FD391),
-  danger: Color(0xFFEF7F78),
-  warning: Color(0xFFE6C16A),
-  signal: Color(0xFFE0884E),
-  sheet: Color(0xFF1A1816),
-  snack: Color(0xFF2B2723),
-  focusFill: Color(0xFF2B2723),
-  scrim: Color(0xB3000000),
-  shadow: Color(0x66000000),
+  background: Color(0xFF0A0A0A),
+  surface: Color(0xFF1A1A19),
+  surfaceHigh: Color(0xFF2A2A28),
+  border: Color(0xFF2C2C2A),
+  text: Color(0xFFFFFFFF),
+  muted: Color(0xFFD0D0CC),
+  subtle: Color(0xFFADADA8),
+  bar: Color(0xFF3A3A37),
+  spark: Color(0xFFF4FF61),
+  good: Color(0xFF86DBA3),
+  danger: Color(0xFFFF8A7A),
+  warning: Color(0xFFFFC76B),
+  onText: Color(0xFF0A0A0A),
 );
 
-/// Kleuren van de huidige set. Wisselt mee met licht/donker (zie [RwColors.use]).
+/// Kleuren van de app. Altijd via deze namen, nooit een losse kleurcode in een scherm.
 class RwColors {
-  static RwPalette _p = rwZand;
+  static RwPalette _p = rwFilm;
   static RwPalette get palette => _p;
   static void use(RwPalette p) => _p = p;
   static bool get isDark => _p.brightness == Brightness.dark;
@@ -104,313 +66,78 @@ class RwColors {
   static Color get surface => _p.surface;
   static Color get surfaceHigh => _p.surfaceHigh;
   static Color get border => _p.border;
+  static Color get hairline => _p.border;
 
-  /// Fijne rand om kaarten en panelen.
-  static Color get hairline => _p.hairline;
+  /// Nadruk is wit. Tekst op een wit vlak: [accentDark].
+  static Color get accent => _p.text;
+  static Color get accentDeep => _p.text;
+  static Color get accentLight => _p.text;
+  static Color get accentDark => _p.onText;
+  static Color get button => _p.text;
 
-  /// Merkkleur (brons overdag, champagne 's avonds). Tekst erop: [accentDark].
-  static Color get accent => _p.accent;
-  static Color get accentDeep => _p.accentDeep;
-  static Color get accentLight => _p.accentLight;
-  static Color get accentDark => _p.accentDark;
-  /// Vlak van een hoofdknop of gekozen stand: overdag inkt, 's avonds goud. Tekst erop: [accentDark].
-  static Color get button => isDark ? _p.accent : _p.text;
+  /// Geel: alleen voor nu, het beste moment, een record en jouw plek.
+  static Color get spark => _p.spark;
 
   static Color get text => _p.text;
   static Color get muted => _p.muted;
   static Color get subtle => _p.subtle;
   static Color get bar => _p.bar;
-
   static Color get good => _p.good;
   static Color get danger => _p.danger;
   static Color get warning => _p.warning;
 
-  /// Sportief oranje, alleen voor wat nú gebeurt (opnemen, live delen).
-  static Color get signal => _p.signal;
+  /// Wat nú gebeurt (opnemen, live delen).
+  static Color get signal => _p.spark;
 }
 
-/// Lettertypes: Saira voor koppen en grote getallen (past bij het logo),
-/// DM Sans voor alle gewone tekst. Meegeleverd in assets/fonts (OFL-licentie).
-/// Cijfers even breed (Saira heeft 'tnum'), zodat tijden en tempo's niet verspringen als ze veranderen.
+/// Cijfers even breed, zodat tijden en tempo's niet verspringen als ze veranderen.
 const rwTnum = <FontFeature>[FontFeature.tabularFigures()];
 
-/// Kleur per hartslagzone (1–5), in de huisstijl: van rustig (zand) via groen en goud naar oranje en rood.
-/// Zones staan er altijd ook als nummer/tekst bij, zodat je ze niet alleen aan de kleur hoeft te herkennen.
+/// Kleur per hartslagzone (1–5): van grijs via wit naar geel en rood. Het zonenummer staat er altijd bij.
 Color rwZoneColor(int zone) => switch (zone) {
-      1 => RwColors.subtle,
-      2 => RwColors.good,
-      3 => RwColors.warning,
-      4 => RwColors.signal,
+      1 => RwColors.bar,
+      2 => RwColors.subtle,
+      3 => RwColors.text,
+      4 => RwColors.spark,
       5 => RwColors.danger,
-      _ => RwColors.subtle,
+      _ => RwColors.bar,
     };
 
-class RwText {
-  /// Sectiekop in hoofdletters, met ruime spatiëring (zoals in horloges en luxe-apps).
-  static TextStyle get overline => TextStyle(
-    fontFamily: RwFonts.body,
-    fontSize: 17,
-    color: RwColors.text,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.1,
-  );
+/// Eén letterfamilie: Schibsted Grotesk (OFL, meegeleverd). Koppen en grote getallen medium, tekst gewoon.
+class RwFonts {
+  static const display = 'Schibsted';
+  static const body = 'Schibsted';
+}
 
-  /// Grote kop van een scherm of blad.
-  static const title = TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 24, fontWeight: FontWeight.w800, height: 1.15);
+class RwText {
+  /// Kop boven een blok.
+  static TextStyle get overline =>
+      TextStyle(fontFamily: RwFonts.body, fontSize: 20, color: RwColors.text, fontWeight: FontWeight.w600, letterSpacing: -0.3, height: 1.2);
+
+  /// Kop van een scherm of blad.
+  static const title = TextStyle(fontFamily: RwFonts.display, fontSize: 30, fontWeight: FontWeight.w500, height: 1.08, letterSpacing: -1);
 
   /// Groot getal (afstand, tijd).
-  static const number = TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 28, fontWeight: FontWeight.w800, height: 1);
+  static const number = TextStyle(fontFamily: RwFonts.display, fontSize: 32, fontWeight: FontWeight.w500, height: 1.05, letterSpacing: -1.2);
 
-  /// Klein label onder een getal.
-  static TextStyle get label => TextStyle(fontFamily: RwFonts.body, fontSize: 12, color: RwColors.subtle);
-}
+  /// Bijschrift onder een getal.
+  static TextStyle get label => TextStyle(fontFamily: RwFonts.body, fontSize: 15, color: RwColors.subtle);
 
-class RwFonts {
-  static const display = 'Saira';
-  static const body = 'DMSans';
-}
-
-ThemeData buildTheme() {
-  final dark = RwColors.isDark;
-  final scheme = ColorScheme.fromSeed(
-    seedColor: RwColors.accent,
-    brightness: RwColors.palette.brightness,
-  ).copyWith(
-    primary: RwColors.accent,
-    onPrimary: RwColors.accentDark,
-    secondary: RwColors.accent,
-    onSecondary: RwColors.accentDark,
-    surface: RwColors.surface,
-    onSurface: RwColors.text,
-    error: RwColors.danger,
-  );
-
-  final base = ThemeData(
-    useMaterial3: true,
-    colorScheme: scheme,
-    scaffoldBackgroundColor: Colors.transparent,
-    fontFamily: RwFonts.body,
-  );
-  TextStyle? display(TextStyle? s) => s?.copyWith(fontFamily: RwFonts.display, fontWeight: FontWeight.w800, fontFeatures: rwTnum);
-
-  return base.copyWith(
-    textTheme: base.textTheme
-        .copyWith(
-          displayLarge: display(base.textTheme.displayLarge),
-          displayMedium: display(base.textTheme.displayMedium),
-          displaySmall: display(base.textTheme.displaySmall),
-          headlineLarge: display(base.textTheme.headlineLarge),
-          headlineMedium: display(base.textTheme.headlineMedium),
-          headlineSmall: display(base.textTheme.headlineSmall),
-        )
-        .apply(bodyColor: RwColors.text, displayColor: RwColors.text),
-    appBarTheme: AppBarTheme(
-      systemOverlayStyle: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(statusBarColor: Colors.transparent),
-      // Doorzichtig, zodat de aura bovenin doorschijnt (de schermen zelf hebben hun eigen achtergrond).
-      backgroundColor: Colors.transparent,
-      surfaceTintColor: Colors.transparent,
-      foregroundColor: RwColors.text,
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      centerTitle: false,
-      titleTextStyle: TextStyle(
+  /// Kop of getal in elke maat: hoe groter, hoe dichter de letters op elkaar.
+  static TextStyle big(double size, {Color? color}) => TextStyle(
         fontFamily: RwFonts.display,
-        fontFeatures: rwTnum,
-        fontWeight: FontWeight.w800,
-        fontSize: 30,
-        color: RwColors.text,
-        letterSpacing: -0.4,
-      ),
-    ),
-    listTileTheme: ListTileThemeData(
-      iconColor: RwColors.muted,
-      titleTextStyle: TextStyle(fontFamily: RwFonts.body, fontSize: 16, fontWeight: FontWeight.w600, color: RwColors.text),
-      subtitleTextStyle: TextStyle(fontFamily: RwFonts.body, fontSize: 13, color: RwColors.subtle, height: 1.35),
-    ),
-    chipTheme: ChipThemeData(
-      backgroundColor: RwColors.surfaceHigh,
-      selectedColor: dark ? RwColors.accent : const Color(0xFFF6E2B6),
-      side: BorderSide.none,
-      labelStyle: TextStyle(
-        fontFamily: RwFonts.body,
-        fontWeight: FontWeight.w600,
-        color: WidgetStateColor.resolveWith((st) => st.contains(WidgetState.selected) && dark ? RwColors.accentDark : RwColors.text),
-      ),
-      secondaryLabelStyle: TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w600, color: dark ? RwColors.accentDark : RwColors.text),
-      shape: const StadiumBorder(),
-      showCheckmark: false,
-    ),
-    segmentedButtonTheme: SegmentedButtonThemeData(
-      style: ButtonStyle(
-        textStyle: WidgetStateProperty.all(const TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w600)),
-        backgroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? RwColors.button : RwColors.surface),
-        foregroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? RwColors.accentDark : RwColors.text),
-        iconColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? RwColors.accentDark : RwColors.muted),
-        side: WidgetStateProperty.all(BorderSide(color: RwColors.border)),
-        shape: WidgetStateProperty.all(const StadiumBorder()),
-      ),
-    ),
-    textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        foregroundColor: RwColors.accent,
-        textStyle: const TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w600, fontSize: 15),
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: RwColors.surface,
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      // Zelfde rand als RwCard, zodat lijstkaarten (Ik, schema) en RwCards één familie zijn.
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(RwRadius.m),
-        side: BorderSide.none,
-      ),
-    ),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: RwColors.surface,
-      indicatorColor: RwColors.accent,
-      indicatorShape: const StadiumBorder(),
-      iconTheme: WidgetStateProperty.resolveWith(
-        (states) => IconThemeData(
-          color: states.contains(WidgetState.selected)
-              ? RwColors.accentDark
-              : RwColors.muted,
-        ),
-      ),
-      labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => TextStyle(
-          fontFamily: RwFonts.body,
-          fontSize: 12,
-          fontWeight: states.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
-          color: states.contains(WidgetState.selected) ? RwColors.text : RwColors.muted,
-        ),
-      ),
-      height: 68,
-    ),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      // Veld licht iets op zodra je erin typt.
-      fillColor: WidgetStateColor.resolveWith(
-        (st) => (st.contains(WidgetState.focused) ? RwColors.palette.focusFill : RwColors.surfaceHigh).withValues(alpha: 0.7),
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-      labelStyle: TextStyle(color: RwColors.muted),
-      floatingLabelStyle: WidgetStateTextStyle.resolveWith(
-        (st) => TextStyle(
-          color: st.contains(WidgetState.error)
-              ? RwColors.danger
-              : (st.contains(WidgetState.focused) ? RwColors.accent : RwColors.muted),
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.3,
-        ),
-      ),
-      hintStyle: TextStyle(color: RwColors.subtle),
-      prefixIconColor: WidgetStateColor.resolveWith((st) => st.contains(WidgetState.focused) ? RwColors.accent : RwColors.subtle),
-      suffixIconColor: WidgetStateColor.resolveWith((st) => st.contains(WidgetState.focused) ? RwColors.accent : RwColors.subtle),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: RwColors.border),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: RwColors.hairline),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: RwColors.accent, width: 1.6),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: RwColors.danger.withValues(alpha: 0.7)),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: RwColors.danger, width: 1.6),
-      ),
-    ),
-    textSelectionTheme: TextSelectionThemeData(
-      cursorColor: RwColors.accent,
-      selectionColor: RwColors.accent.withValues(alpha: 0.3),
-      selectionHandleColor: RwColors.accent,
-    ),
-    filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        backgroundColor: RwColors.button,
-        foregroundColor: RwColors.accentDark,
-        minimumSize: const Size.fromHeight(56),
-        shape: const StadiumBorder(),
-        textStyle: const TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w700, fontSize: 16, letterSpacing: 0.2),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: RwColors.text,
-        minimumSize: const Size.fromHeight(52),
-        shape: const StadiumBorder(),
-        side: BorderSide(color: RwColors.border, width: 1.5),
-        textStyle: const TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w700, fontSize: 15, letterSpacing: 0.2),
-      ),
-    ),
-    floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: RwColors.button,
-      foregroundColor: RwColors.accentDark,
-      elevation: 2,
-      highlightElevation: 4,
-      extendedTextStyle: TextStyle(fontFamily: RwFonts.body, fontWeight: FontWeight.w700, fontSize: 16),
-    ),
-    snackBarTheme: SnackBarThemeData(
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: RwColors.palette.snack,
-      elevation: 6,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28), side: BorderSide(color: RwColors.hairline)),
-      insetPadding: EdgeInsets.fromLTRB(16, 0, 16, 14),
-      contentTextStyle: TextStyle(fontFamily: RwFonts.body, color: dark ? RwColors.text : const Color(0xFFF7F2EA), fontWeight: FontWeight.w500),
-    ),
-    switchTheme: kadansSwitchTheme(),
-    progressIndicatorTheme: ProgressIndicatorThemeData(
-      color: RwColors.accent,
-      refreshBackgroundColor: RwColors.surfaceHigh,
-      linearTrackColor: RwColors.bar,
-    ),
-    bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: RwColors.palette.sheet,
-      surfaceTintColor: Colors.transparent,
-      modalBarrierColor: RwColors.palette.scrim,
-      showDragHandle: true,
-      dragHandleColor: RwColors.border,
-      dragHandleSize: Size(40, 4),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(RwRadius.l)),
-        side: BorderSide(color: RwColors.hairline),
-      ),
-    ),
-    dialogTheme: DialogThemeData(
-      backgroundColor: RwColors.palette.sheet,
-      surfaceTintColor: Colors.transparent,
-      barrierColor: RwColors.palette.scrim,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(RwRadius.l)),
-        side: BorderSide(color: RwColors.hairline),
-      ),
-      titleTextStyle: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800, color: RwColors.text),
-      contentTextStyle: TextStyle(fontFamily: RwFonts.body, fontSize: 15, color: RwColors.muted, height: 1.45),
-    ),
-    dividerTheme: DividerThemeData(color: RwColors.border),
-    // Vloeiende overgangen tussen schermen (vervagen en schuiven, zoals de nieuwste Android-stijl).
-    pageTransitionsTheme: const PageTransitionsTheme(builders: {
-      TargetPlatform.android: GlassPageTransitions(),
-    }),
-  );
+        fontSize: size,
+        fontWeight: FontWeight.w500,
+        height: size > 60 ? 0.95 : 1.05,
+        letterSpacing: -size * 0.045,
+        color: color ?? RwColors.text,
+      );
 }
 
-/// Vaste afrondingen (unslop-ronde): klein 8, middel 16, groot 24. Knoppen zijn sinds 12-11-2026 een blok (8), net als
-/// [KadansButton] en kadans.fit; pil (999) alleen nog voor chips en voortgangsbalkjes.
+/// Eén hoek voor alles wat een vlak is. Rond blijven alleen: de startknop, schakelaars, gezichten en stippen.
 class RwRadius {
   RwRadius._();
-  static const double s = 12;
-  static const double m = 20;
-  static const double l = 32;
+  static const double s = 4;
+  static const double m = 4;
+  static const double l = 4;
 }

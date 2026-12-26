@@ -23,10 +23,10 @@ class SourcesLink extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            if (prefix != null) Text(prefix!, style: TextStyle(fontSize: 11, color: RwColors.subtle)),
+            if (prefix != null) Text(prefix!, style: TextStyle(fontSize: 13, color: RwColors.subtle)),
             Icon(Icons.info_outline, size: 12, color: RwColors.subtle),
             const SizedBox(width: 3),
-            Text('bronnen', style: TextStyle(fontSize: 11, color: RwColors.subtle)),
+            Text('bronnen', style: TextStyle(fontSize: 13, color: RwColors.subtle)),
           ]),
         ),
       );
