@@ -471,7 +471,7 @@ class _PlanSetupViewState extends ConsumerState<_PlanSetupView> {
             padding: const EdgeInsets.only(bottom: 8),
             child: FlatCard(
               child: ListTile(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m)),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.m)),
                 tileColor: _program == p ? RwColors.button : RwColors.surface,
                 leading: Icon(icon, color: _program == p ? RwColors.accentDark : RwColors.muted),
                 title: Text(title, style: TextStyle(color: _program == p ? RwColors.accentDark : null)),
