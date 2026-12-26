@@ -5,11 +5,9 @@ import '../../core/format.dart';
 import '../../core/i18n.dart';
 import '../../core/theme.dart';
 import '../../data/repositories/repositories.dart';
-import '../../domain/geo.dart';
 import '../../domain/start_time_scoring.dart';
 import '../../shared/widgets.dart';
 import '../../domain/training_plan.dart';
-import '../../shared/art/wolkje.dart';
 import '../planner/this_week_screen.dart';
 
 class WeekRow extends ConsumerWidget {
@@ -83,8 +81,8 @@ class WeekRow extends ConsumerWidget {
               final p = next[i];
               final first = i == 0;
               final t = bestOn(p.date);
-              final fg = first ? Color(0xFFF1E9DC) : RwColors.text;
-              final soft = first ? Color(0xFFBDB1A0) : RwColors.muted;
+              final fg = first && !RwColors.isDark ? Colors.white : RwColors.text;
+              final soft = first && !RwColors.isDark ? Colors.white70 : RwColors.muted;
               return GestureDetector(
  behavior: HitTestBehavior.opaque,
                 onTap: () => openThisWeek(context),
@@ -92,12 +90,11 @@ class WeekRow extends ConsumerWidget {
                   width: cardW,
                   padding: EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: first ? Color(0xFF211A14) : RwColors.surface,
+                    color: first ? (RwColors.isDark ? RwColors.surfaceHigh : RwColors.text) : RwColors.surface,
                     borderRadius: BorderRadius.circular(RwRadius.m),
-                    border: Border.all(color: first ? Color(0xFF211A14) : RwColors.hairline),
                   ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(dayLabel(p.date).toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis,
+                    Text(calmCase(dayLabel(p.date).toUpperCase()), maxLines: 1, overflow: TextOverflow.ellipsis,
                         style: SectionLabel.style(color: soft).copyWith(fontSize: 11)),
                     Spacer(),
                     Text(t == null ? (p.distanceMeters == null ? (RegExp(r'\d.*').stringMatch(p.title) ?? p.kind.label) : Fmt.km(p.distanceMeters!)) : Fmt.time(t),

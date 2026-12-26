@@ -2274,7 +2274,7 @@ class _KmMomentState extends State<_KmMoment> {
             child: s == null
                 ? SizedBox.shrink()
                 : Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text(tr('KILOMETER'), style: RwText.overline),
+                    Text(calmCase(tr('KILOMETER')), style: RwText.overline),
                     Text('${s.km}',
                         style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 140, fontWeight: FontWeight.w800, color: RwColors.accent, height: 1)),
                     Text(Fmt.pace(s.split), style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 40, fontWeight: FontWeight.w800)),

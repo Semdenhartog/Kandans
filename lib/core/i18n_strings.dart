@@ -1592,4 +1592,8 @@ const kTranslations = <String, List<String>>{
   'Voorbeeld': ['Example', 'Beispiel', 'Exemple', 'Ejemplo'],
   'Morgen is het 3 graden en nat. Wat trek ik aan?': ['It will be 3 degrees and wet tomorrow. What do I wear?', 'Morgen sind es 3 Grad und es ist nass. Was ziehe ich an?', 'Demain il fera 3 degrés et humide. Je mets quoi ?', 'Mañana habrá 3 grados y lluvia. ¿Qué me pongo?'],
   'Een lange tight, een thermoshirt en een dun regenjack. Neem handschoenen mee en vertrek rustig.': ['Long tights, a thermal shirt and a light rain jacket. Bring gloves and start easy.', 'Eine lange Tight, ein Thermoshirt und eine dünne Regenjacke. Nimm Handschuhe mit und starte locker.', 'Un collant long, un haut thermique et une veste de pluie légère. Prends des gants et pars doucement.', 'Mallas largas, camiseta térmica y un chubasquero fino. Lleva guantes y sal con calma.'],
+  'Je bekijkt een ander uur. Het beste moment is {tijd}.': ['You are viewing another hour. The best moment is {tijd}.', 'Du siehst eine andere Stunde. Der beste Moment ist {tijd}.', 'Tu regardes une autre heure. Le meilleur moment est {tijd}.', 'Estás viendo otra hora. El mejor momento es {tijd}.'],
+  'Wind': ['Wind', 'Wind', 'Vent', 'Viento'],
+  'Gevoel': ['Feels like', 'Gefühlt', 'Ressenti', 'Sensación'],
+  'Hoger is beter · tik of sleep om te vergelijken': ['Higher is better · tap or drag to compare', 'Höher ist besser · tippen oder ziehen zum Vergleichen', 'Plus haut, mieux c’est · touche ou glisse pour comparer', 'Más alto es mejor · toca o desliza para comparar'],
 };

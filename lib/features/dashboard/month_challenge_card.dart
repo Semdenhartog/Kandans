@@ -166,7 +166,7 @@ class _RingPainter extends CustomPainter {
         false,
         Paint()
           ..shader = SweepGradient(
-            colors: [RwColors.accentLight, RwColors.accent, RwColors.accentDeep],
+            colors: [RwColors.accent, RwColors.accent],
             transform: GradientRotation(-math.pi / 2),
           ).createShader(rect)
           ..style = PaintingStyle.stroke

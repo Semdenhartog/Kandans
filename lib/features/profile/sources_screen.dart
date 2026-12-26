@@ -62,7 +62,7 @@ class SourcesScreen extends StatelessWidget {
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(what.toUpperCase(), style: RwText.overline),
+                      Text(calmCase(what.toUpperCase()), style: RwText.overline),
                       const SizedBox(height: 4),
                       Text(who, style: const TextStyle(fontWeight: FontWeight.w700)),
                       const SizedBox(height: 2),

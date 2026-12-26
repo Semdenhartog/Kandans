@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/i18n.dart';
@@ -47,7 +48,7 @@ class SeasonBanner extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 44),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text(month.toUpperCase(), style: RwText.overline),
+              Text(calmCase(month.toUpperCase()), style: RwText.overline),
               const SizedBox(height: 2),
               Text(tr(_lines[now.month]!), style: TextStyle(fontWeight: FontWeight.w600, color: RwColors.text, height: 1.3)),
             ]),

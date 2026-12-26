@@ -46,7 +46,7 @@ class PhotoWallScreen extends ConsumerWidget {
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
                   sliver: SliverToBoxAdapter(
-                    child: Text('${m.key.toUpperCase()} · ${m.value.length}', style: RwText.overline),
+                    child: Text(calmCase('${m.key.toUpperCase()} · ${m.value.length}'), style: RwText.overline),
                   ),
                 ),
                 SliverPadding(

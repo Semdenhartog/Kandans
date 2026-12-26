@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../shared/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/format.dart';
@@ -25,7 +26,7 @@ class SimilarWeatherTable extends ConsumerWidget {
       padding: const EdgeInsets.only(top: 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          Expanded(child: Text(tr('ZO LIEP JE BIJ DIT WEER'), style: head.copyWith(letterSpacing: 1.2))),
+          Expanded(child: Text(calmCase(tr('ZO LIEP JE BIJ DIT WEER')), style: head.copyWith(fontSize: 15, color: RwColors.text))),
           Text(trf('verwacht {tempo}', {'tempo': Fmt.pace(expect)}),
               style: TextStyle(color: RwColors.good, fontWeight: FontWeight.w700, fontSize: 13, fontFeatures: rwTnum)),
         ]),

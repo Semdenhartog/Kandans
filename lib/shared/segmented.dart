@@ -43,7 +43,7 @@ class RwSegmented<T> extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [RwColors.accentLight, RwColors.accent, RwColors.accentDeep],
+                  colors: [RwColors.button, RwColors.button],
                 ),
                 boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, spreadRadius: -2)],
               ),

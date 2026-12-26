@@ -199,7 +199,7 @@ class _Heading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: Text(text, style: RwText.overline),
+        child: Text(calmCase(text), style: RwText.overline),
       );
 }
 

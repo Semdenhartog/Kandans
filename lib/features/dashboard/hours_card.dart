@@ -36,7 +36,8 @@ class _HoursCardState extends State<HoursCard> {
 
   @override
   Widget build(BuildContext context) {
-    final bars = widget.bars;
+    // Alleen de gekozen dag: zo past alles in beeld, zonder opzij te vegen.
+    final bars = [for (final b in widget.bars) if (b.start.day == widget.shown.start.day) b];
     return RwCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -74,7 +75,7 @@ class _HoursCardState extends State<HoursCard> {
               padding: const EdgeInsets.only(top: 8),
               child: Text(
                 switch (_metric) {
-                  HourMetric.score => tr('Hoger en warmer = beter moment · tik op een uur, of houd vast en sleep door de dag'),
+                  HourMetric.score => tr('Hoger is beter · tik of sleep om te vergelijken'),
                   HourMetric.temp => tr('Gevoelstemperatuur per uur · tik op een uur'),
                   HourMetric.rain => tr('Kans op regen per uur · tik op een uur'),
                 },

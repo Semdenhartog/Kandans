@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../core/theme.dart';
 
 /// Donker espresso en champagne-goud, zoals de Kadans-knop en de ledenkaart (in licht én donker gelijk).
-const navInk = Color(0xFF211A14);
-const navGold = Color(0xFFD9BF92);
+const navInk = Color(0xFF17130E);
+const navGold = Color(0xFFFFCF70);
 
 /// Zwevende navigatiebalk: een slanke, donkere capsule met gouden accenten.
 ///
@@ -34,9 +34,8 @@ class GlassNavBar extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: navInk,
+            color: RwColors.isDark ? RwColors.surfaceHigh : navInk,
             borderRadius: shape,
-            border: Border.all(color: navGold.withValues(alpha: 0.22)),
             boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.22), blurRadius: 22, offset: const Offset(0, 8))],
           ),
           child: ClipRRect(

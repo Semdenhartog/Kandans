@@ -432,7 +432,7 @@ class _PlanSetupViewState extends ConsumerState<_PlanSetupView> {
 
   Widget _label(String t) => Padding(
         padding: const EdgeInsets.only(top: 18, bottom: 8),
-        child: Text(t, style: RwText.overline),
+        child: Text(calmCase(t), style: RwText.overline),
       );
 
   @override
@@ -764,7 +764,7 @@ Future<void> showSessionBriefing(BuildContext context, PlanSession session, {int
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('JOUW TRAINING', style: TextStyle(color: RwColors.subtle, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 0.5)),
+                    Text(calmCase('JOUW TRAINING'), style: TextStyle(color: RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w600)),
                     Text(s.title, style: const TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 22, fontWeight: FontWeight.w800, height: 1.15)),
                   ]),
                 ),

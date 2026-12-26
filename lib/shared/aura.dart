@@ -4,7 +4,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
-import 'achtergrond.dart';
 
 /// Achtergrond onder alle schermen: een eigen beeld met zachte kleurvlakken (standaard `glas_vlekken`), waar het matglas van de kaarten overheen ligt.
 class RwAura extends StatelessWidget {
@@ -12,19 +11,7 @@ class RwAura extends StatelessWidget {
   final String beeld;
 
   @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: ExcludeSemantics(
-        child: DecoratedBox(
-          decoration: achtergrondBox(beeld),
-          child: Stack(children: [
-            // Lichte papierstructuur (zoals kadans.fit): één keer getekend, kost geen accu.
-            Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: PaperGrainPainter(dark: RwColors.isDark)))),
-          ]),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => IgnorePointer(child: ColoredBox(color: RwColors.background, child: const SizedBox.expand()));
 }
 
 /// Fijne korrel als op papier: vaste puntjes, licht en donker door elkaar.

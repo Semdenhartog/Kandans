@@ -329,7 +329,7 @@ class RunShareCard extends StatelessWidget {
               ? LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [RwColors.accentLight, RwColors.accent, RwColors.accentDeep],
+                  colors: [RwColors.accent, RwColors.accent],
                 )
               : gold
                   ? LinearGradient(

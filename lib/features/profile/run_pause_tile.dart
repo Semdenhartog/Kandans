@@ -88,14 +88,14 @@ class _PauseSheetState extends ConsumerState<PauseSheet> {
               Text(trf('Nu: {pauze}', {'pauze': pauseLabel(current)}), style: TextStyle(fontWeight: FontWeight.w700)),
             ],
             SizedBox(height: 16),
-            Text(tr('WAAROM?'), style: RwText.overline),
+            Text(calmCase(tr('WAAROM?')), style: RwText.overline),
             SizedBox(height: 8),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final r in PauseReason.values)
                 ChoiceChip(label: Text(tr(r.label)), selected: _reason == r, onSelected: (_) => setState(() => _reason = r)),
             ]),
             SizedBox(height: 16),
-            Text(tr('HOE LANG?'), style: RwText.overline),
+            Text(calmCase(tr('HOE LANG?')), style: RwText.overline),
             SizedBox(height: 8),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final d in const [3, 7, 14, 28, null])

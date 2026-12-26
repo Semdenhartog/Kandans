@@ -19,7 +19,6 @@ import '../../data/models/models.dart';
 import '../../data/repositories/repositories.dart';
 import '../../data/services/sync_service.dart';
 import 'photo_wall_screen.dart';
-import '../../shared/art/season_banner.dart';
 import '../../shared/segmented.dart';
 import '../../shared/first_tips.dart';
 import '../../shared/widgets.dart';
@@ -398,7 +397,7 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
               itemCount: rows.length + 2,
               separatorBuilder: (_, _) => SizedBox(height: 8),
               itemBuilder: (context, i) => StaggerIn(index: i, since: _since, child: Builder(builder: (context) {
-                if (i == 0) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [SeasonBanner(), SizedBox(height: 8), _Overview(activities: list), LogKpiGrid(activities: list)]);
+                if (i == 0) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_Overview(activities: list), LogKpiGrid(activities: list)]);
                 if (i == 1) {
                   if (_filter.isEmpty) return SizedBox.shrink();
                   return Padding(
@@ -559,8 +558,7 @@ class _OverviewState extends ConsumerState<_Overview> {
           Row(
             children: [
               Expanded(
-                child: Text(tr('DEZE WEEK'),
-                    style: RwText.overline),
+                child: Text(calmCase(tr('DEZE WEEK')), style: RwText.overline),
               ),
               Text(Fmt.km(weekKm * 1000, decimals: 1), style: TextStyle(fontWeight: FontWeight.w700, color: RwColors.accent)),
             ],
@@ -593,7 +591,7 @@ class _OverviewState extends ConsumerState<_Overview> {
                                 ? LinearGradient(
                                     begin: Alignment.topLeft,
                                     end: Alignment.bottomRight,
-                                    colors: [RwColors.accentLight, RwColors.accent, RwColors.accentDeep],
+                                    colors: [RwColors.accent, RwColors.accent],
                                   )
                                 : null,
                             boxShadow: d.runs > 0
@@ -767,7 +765,7 @@ class _OverviewState extends ConsumerState<_Overview> {
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
                                     colors: i == totals.length - 1
-                                        ? [RwColors.accentLight, RwColors.accent, RwColors.accentDeep]
+                                        ? [RwColors.accent, RwColors.accent]
                                         : [RwColors.accent.withValues(alpha: 0.55), RwColors.accent.withValues(alpha: 0.35)],
                                   ),
                                   boxShadow: i == totals.length - 1 && w.km > 0
@@ -817,7 +815,7 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
 
   Widget _label(String t) => Padding(
         padding: EdgeInsets.only(top: 16, bottom: 8),
-        child: Text(t, style: RwText.overline),
+        child: Text(calmCase(t), style: RwText.overline),
       );
 
   @override
@@ -1085,7 +1083,7 @@ class _WeekHeader extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(label, style: RwText.overline),
+            child: Text(calmCase(label), style: RwText.overline),
           ),
           Text('${km.toStringAsFixed(1).replaceAll('.', ',')} km · $runs ${runs == 1 ? 'run' : 'runs'}',
               style: TextStyle(fontSize: 13, color: RwColors.subtle)),

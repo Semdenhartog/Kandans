@@ -63,7 +63,7 @@ class _Tile extends StatelessWidget {
         border: Border.all(color: RwColors.hairline),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label, style: TextStyle(color: RwColors.subtle, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1)),
+        Text(calmCase(label), style: TextStyle(color: RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
         Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
           Flexible(

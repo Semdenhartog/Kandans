@@ -498,7 +498,7 @@ class _SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: EdgeInsets.fromLTRB(4, 24, 4, 8),
-        child: Text(tr(text), style: RwText.overline),
+        child: Text(calmCase(tr(text)), style: RwText.overline),
       );
 }
 

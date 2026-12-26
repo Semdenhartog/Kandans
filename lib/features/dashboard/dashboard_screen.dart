@@ -26,12 +26,9 @@ import '../../domain/route_direction.dart';
 import '../../domain/start_time_scoring.dart';
 import '../../data/services/air_quality_service.dart';
 import '../../domain/run_warnings.dart';
-import '../../shared/alarm.dart';
 import '../../data/services/run_recorder_service.dart';
 import '../../domain/run_helpers.dart';
-import '../../shared/calendar.dart';
 import '../../shared/art/sun_arc.dart';
-import '../../shared/art/tilt.dart';
 import '../../shared/art/weather_icon.dart';
 import '../../shared/first_tips.dart';
 import '../../shared/widgets.dart';
@@ -45,7 +42,6 @@ import '../profile/shoe_replace_card.dart';
 import '../challenges/challenges.dart' show ChallengesCard;
 import '../../domain/training_plan.dart';
 import '../../domain/verdict.dart';
-import 'confidence_chip.dart';
 import 'dashboard_layout_sheet.dart';
 import 'best_route_card.dart';
 import 'bingo_card.dart';
@@ -54,8 +50,8 @@ import 'month_challenge_card.dart';
 import 'today_card.dart';
 import 'dashboard_providers.dart';
 import 'record_weather_card.dart';
-import 'weather_ambience.dart';
 import 'hero_card.dart';
+import 'moment_hero.dart';
 import 'weather_cards.dart';
 import 'hour_bars.dart';
 import 'hours_card.dart';
@@ -278,21 +274,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       // Starten gaat via de grote Lopen-knop in de balk (lang drukken: snelmenu).
-      body: SafeArea(
+      body: HeroStatusBar(active: scene, child: SafeArea(
+        top: !scene,
         child: FabScrollWatcher(
         extended: _fabExtended,
         child: RefreshIndicator(
           onRefresh: _refresh,
           child: ListView(
-            padding: EdgeInsets.fromLTRB(scene ? 10 : 20, scene ? 8 : 20, scene ? 10 : 20, scene ? 40 : 96),
+            padding: scene ? EdgeInsets.only(bottom: 40) : EdgeInsets.fromLTRB(20, 20, 20, 96),
             children: [
-              FirstTip(
-                id: 'today',
-                icon: Icons.wb_sunny_outlined,
-                padding: EdgeInsets.only(bottom: 14),
-                text: 'Dit is je beste moment om te lopen. Tik in de grafiek op een uur om het te vergelijken.',
-              ),
-              PauseBanner(),
               if (!scene) ...[
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -360,6 +350,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       greeting: greeting,
                       subLine: subLine,
                       nowWeather: nowW,
+                      notices: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              FirstTip(
+                id: 'today',
+                icon: Icons.wb_sunny_outlined,
+                padding: EdgeInsets.only(bottom: 14),
+                text: 'Dit is je beste moment om te lopen. Tik in de grafiek op een uur om het te vergelijken.',
+              ),
+              PauseBanner(),
+                      ]),
                     ),
                   ];
                 },
@@ -368,7 +367,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ),
         ),
         ),
-      ),
+      )),
     );
   }
 }
@@ -473,6 +472,7 @@ class _RouteAndDuration extends StatelessWidget {
 
 class _Results extends StatefulWidget {
   const _Results({
+    required this.notices,
     required this.planner,
     required this.type,
     required this.insightsPersonal,
@@ -504,6 +504,7 @@ class _Results extends StatefulWidget {
   final Widget settings;
   final DashLayout layout;
   final Map<DashCard, Widget> extras;
+  final Widget notices;
 
   @override
   State<_Results> createState() => _ResultsState();
@@ -628,7 +629,6 @@ class _ResultsState extends State<_Results> {
           _ => widget.extras[c],
         };
 
-    const overlap = 64.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -638,14 +638,17 @@ class _ResultsState extends State<_Results> {
           final today = DateTime(now.year, now.month, now.day);
           final session = plan.where((x) => x.date == today).firstOrNull;
           final line = personalLine(verdict, session, restDay: plan.isNotEmpty && session == null);
-          return TodayScene(
-            greeting: widget.greeting,
-            subLine: widget.subLine,
+          return MomentHero(
+            verdict: verdict,
+            shown: shown,
+            isBest: isBest,
+            all: all,
             line: line,
-            weather: widget.nowWeather,
-            overlap: overlap,
-            // Cloudy gluurt over de kaart (bui = weer van nu). Hij staat in de scène zelf: buiten de kaart zou een tik er niet doorkomen.
-            peek: AskCloudy(mood: wolkjeVoorWeer(widget.nowWeather ?? shown.weather)),
+            nowText: widget.nowWeather == null ? widget.greeting : '${widget.greeting}\nNu ${Fmt.temp(widget.nowWeather!.temperature)}, ${weatherLabel(widget.nowWeather!.weatherCode).toLowerCase()}',
+            durationMinutes: widget.planner.durationMinutes,
+            lat: widget.planner.forecast.latitude,
+            lon: widget.planner.forecast.longitude,
+            onSelect: (s) => setState(() => _selected = s?.start),
             onSpeak: () {
               HapticFeedback.selectionClick();
               final w = verdict.best.weather;
@@ -656,44 +659,31 @@ class _ResultsState extends State<_Results> {
             },
           );
         }),
-        // Alles hieronder schuift omhoog, zodat de advieskaart half over het beeld ligt.
-        Transform.translate(
-          offset: Offset(0, -overlap),
+        Padding(
+          padding: EdgeInsets.fromLTRB(16, 22, 16, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+        widget.notices,
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 12),
-          child: Stack(clipBehavior: Clip.none, fit: StackFit.passthrough, children: [
-            TiltCard(
-              child: HeroCard(
-                verdict: verdict,
-                shown: shown,
-                isBest: isBest,
-                onShowBest: () => setState(() => _selected = null),
-                durationMinutes: widget.planner.durationMinutes,
-                lat: widget.planner.forecast.latitude,
-                lon: widget.planner.forecast.longitude,
-              ),
-            ),
-          ]),
+          padding: EdgeInsets.symmetric(horizontal: 4),
+          child: MomentDetails(
+            verdict: verdict,
+            shown: shown,
+            isBest: isBest,
+            durationMinutes: widget.planner.durationMinutes,
+            lat: widget.planner.forecast.latitude,
+            lon: widget.planner.forecast.longitude,
+          ),
         ),
         // Het weercijfer per uur staat altijd op Vandaag, direct onder het advies (Sems keuze, 8-11).
-        if (card(DashCard.hours) case final hours?) ...[
-          SizedBox(height: 12),
-          Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: hours),
-        ],
+        if (card(DashCard.hours) case final hours?) ...[SizedBox(height: 16), hours],
         SizedBox(height: 12),
-        Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: widget.settings),
-        Padding(
-          padding: EdgeInsets.fromLTRB(10, 22, 10, 0),
-          child: WeekRow(scores: all, type: widget.type),
-        ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
+        widget.settings,
+        SizedBox(height: 12),
+        AskCloudy(mood: wolkjeVoorWeer(widget.nowWeather ?? shown.weather)),
+        SizedBox(height: 28),
+        WeekRow(scores: all, type: widget.type),
         SizedBox(height: 12),
         TodayCard(),
         RaceCountdownCard(),
@@ -744,9 +734,6 @@ class _ResultsState extends State<_Results> {
               : 'Log minimaal 8 runs om het advies op jouw eigen prestaties af te stemmen.',
           style: TextStyle(color: RwColors.subtle, fontSize: 13),
           textAlign: TextAlign.center,
-        ),
-            ],
-          ),
         ),
             ],
           ),

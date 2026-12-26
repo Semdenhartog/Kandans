@@ -42,7 +42,7 @@ class _RwCardState extends State<RwCard> {
           if (w.title != null) ...[
             Row(
               children: [
-                Expanded(child: Text(w.title!, style: RwText.overline)),
+                Expanded(child: Text(calmCase(w.title!), style: RwText.overline)),
                 if (w.trailing != null) w.trailing!,
               ],
             ),
@@ -57,25 +57,16 @@ class _RwCardState extends State<RwCard> {
       duration: Duration(milliseconds: 140),
       curve: Curves.easeOut,
       child: DecoratedBox(
-        // Matglas: fijne witte rand, geen schaduw (die scheen als grijs vlak door het glas); de achtergrond (aura) schijnt door de vulling.
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(RwRadius.m),
-          border: Border.all(color: Colors.white.withValues(alpha: RwColors.isDark ? 0.14 : 0.85)),
-        ),
+        // Effen vlak zonder rand: het verschil met de achtergrond is genoeg.
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(RwRadius.m)),
         child: Padding(
-          padding: EdgeInsets.all(1),
+          padding: EdgeInsets.zero,
           child: Material(
-            color: RwColors.surface.withValues(alpha: RwColors.isDark ? 0.62 : 0.68),
+            color: RwColors.surface,
             borderRadius: BorderRadius.circular(RwRadius.m),
             clipBehavior: Clip.antiAlias,
             child: Ink(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.white.withValues(alpha: RwColors.isDark ? 0.05 : 0.3), Colors.transparent],
-                ),
-              ),
+              decoration: const BoxDecoration(),
               child: w.onTap == null
                   ? content
                   : InkWell(
@@ -116,10 +107,10 @@ class StatTile extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           // Altijd op één regel: lange waarden (bijv. "0,0 km") worden iets kleiner in plaats van af te breken.
-          FittedBox(
-            fit: BoxFit.scaleDown,
+          Container(
+            height: MediaQuery.textScalerOf(context).scale(24),
             alignment: Alignment.centerLeft,
-            child: OdometerIn(value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 19, fontWeight: FontWeight.w700)),
+            child: FittedBox(fit: BoxFit.scaleDown, child: OdometerIn(value, style: TextStyle(fontFamily: RwFonts.display, fontFeatures: rwTnum, fontSize: 19, fontWeight: FontWeight.w700))),
           ),
         ],
       ),
@@ -534,7 +525,7 @@ class RwFab extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [RwColors.accentLight, RwColors.accent, RwColors.accentDeep],
+              colors: [RwColors.accent, RwColors.accent],
             ),
             boxShadow: [
               BoxShadow(color: Colors.black.withValues(alpha: 0.07), blurRadius: 22, spreadRadius: -8, offset: Offset(0, 8)),
@@ -700,39 +691,37 @@ class _BackToTopState extends State<BackToTop> {
       ]);
 }
 
-/// Sectielabel in typemachine-stijl, zoals op kadans.fit: "01  LATER LOPEN".
+/// "JIJ VANDAAG" → "Jij vandaag": geen schreeuwende hoofdletters. Afkortingen blijven staan.
+String calmCase(String s) {
+  if (s != s.toUpperCase() || s == s.toLowerCase()) return s;
+  const keep = {'GPS', 'HRV', 'PR', 'UV', 'AI', 'GPX', 'CSV', 'SOS'};
+  const names = {'STRAVA', 'GARMIN', 'KADANS', 'CLOUDY', 'INSTAGRAM'};
+  final words = [for (final w in s.split(' ')) keep.contains(w) ? w : names.contains(w) ? w[0] + w.substring(1).toLowerCase() : w.toLowerCase()];
+  final out = words.join(' ');
+  return out[0].toUpperCase() + out.substring(1);
+}
+
+/// Kop boven een blok: gewone letters, geen nummers. [number] blijft bestaan voor de volgorde in de code, maar is niet te zien.
 class SectionLabel extends StatelessWidget {
   const SectionLabel(this.text, {super.key, this.number, this.color});
   final String text;
   final int? number;
   final Color? color;
 
-  static TextStyle style({Color? color}) => TextStyle(
-        fontFamily: 'KadansMono',
-        fontSize: 11.5,
-        letterSpacing: 1.6,
-        fontWeight: FontWeight.w500,
-        color: color ?? RwColors.muted,
-      );
+  /// Klein bijschrift (datum, bron, plaats).
+  static TextStyle style({Color? color}) =>
+      TextStyle(fontFamily: RwFonts.body, fontSize: 13, letterSpacing: 0, fontWeight: FontWeight.w600, color: color ?? RwColors.muted);
 
   @override
-  Widget build(BuildContext context) {
-    final c = color ?? RwColors.muted;
-    return Text.rich(
-      TextSpan(children: [
-        if (number != null)
-          TextSpan(text: '${number.toString().padLeft(2, '0')}  ', style: TextStyle(color: color ?? RwColors.accentDeep)),
-        TextSpan(text: text.toUpperCase()),
-      ]),
-      style: style(color: c),
-      maxLines: 2,
-      overflow: TextOverflow.ellipsis,
-    );
-  }
+  Widget build(BuildContext context) => Text(
+        calmCase(text),
+        style: number == null ? style(color: color ?? RwColors.text).copyWith(fontSize: 17, fontWeight: FontWeight.w700) : RwText.overline.copyWith(color: color),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      );
 }
 
-/// Hoofdknop in huisstijl: donker blok met tekst in typemachine-letters + goud vierkant met pijl
-/// (dezelfde knop als op kadans.fit). In donkere weergave een licht blok.
+/// Hoofdknop: één volle vorm met tekst en icoon. Overdag inkt, 's avonds goud.
 class KadansButton extends StatefulWidget {
   const KadansButton({super.key, required this.label, required this.onPressed, this.icon = Icons.arrow_forward});
   final String label;
@@ -749,9 +738,8 @@ class _KadansButtonState extends State<KadansButton> {
   @override
   Widget build(BuildContext context) {
     final dark = RwColors.isDark;
-    final block = dark ? Color(0xFFF1E9DC) : Color(0xFF211A14);
-    final onBlock = dark ? Color(0xFF211A14) : Color(0xFFF1E9DC);
-    const gold = Color(0xFFD9BF92);
+    final block = dark ? RwColors.accent : RwColors.text;
+    final onBlock = dark ? RwColors.accentDark : Colors.white;
     final enabled = widget.onPressed != null;
     return Semantics(
       button: true,
@@ -773,28 +761,19 @@ class _KadansButtonState extends State<KadansButton> {
           child: Opacity(
             opacity: enabled ? 1 : 0.5,
             child: ExcludeSemantics(
-              child: Row(children: [
-                Expanded(
-                  child: Container(
-                    constraints: BoxConstraints(minHeight: 56),
-                    alignment: Alignment.center,
-                    padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                    decoration: BoxDecoration(color: block, borderRadius: BorderRadius.circular(RwRadius.s)),
-                    child: Text(
-                      widget.label.toUpperCase(),
-                      textAlign: TextAlign.center,
-                      style: SectionLabel.style(color: onBlock).copyWith(fontSize: 13, letterSpacing: 2),
-                    ),
+              child: Container(
+                constraints: BoxConstraints(minHeight: 56),
+                padding: EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+                decoration: BoxDecoration(color: block, borderRadius: BorderRadius.circular(28)),
+                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Flexible(
+                    child: Text(widget.label,
+                        textAlign: TextAlign.center, style: TextStyle(fontFamily: RwFonts.body, fontSize: 16, fontWeight: FontWeight.w700, color: onBlock)),
                   ),
-                ),
-                SizedBox(width: 6),
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(color: gold, borderRadius: BorderRadius.circular(RwRadius.s)),
-                  child: Icon(widget.icon, color: Color(0xFF211A14), size: 22),
-                ),
-              ]),
+                  SizedBox(width: 10),
+                  Icon(widget.icon, color: onBlock, size: 20),
+                ]),
+              ),
             ),
           ),
         ),

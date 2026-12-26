@@ -104,7 +104,7 @@ class ElevationCard extends ConsumerWidget {
             child: ExpansionTile(
               tilePadding: EdgeInsets.zero,
               childrenPadding: const EdgeInsets.only(bottom: 6),
-              title: Text('OMHOOG EN OMLAAG PER KM', style: RwText.overline),
+              title: Text(calmCase('OMHOOG EN OMLAAG PER KM'), style: RwText.overline),
               children: [
           Table(
             columnWidths: const {0: FixedColumnWidth(52), 1: FlexColumnWidth(), 2: FlexColumnWidth()},

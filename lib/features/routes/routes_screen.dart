@@ -433,7 +433,7 @@ class _CreateTile extends StatelessWidget {
                   ? LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [RwColors.accentLight, RwColors.accent, RwColors.accentDeep],
+                      colors: [RwColors.button, RwColors.button],
                     )
                   : null,
               color: primary ? null : RwColors.surface,
@@ -478,7 +478,7 @@ class _RouteIdeas extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('IDEEËN', style: RwText.overline),
+        Text(calmCase('IDEEËN'), style: RwText.overline),
         const SizedBox(height: 8),
         idea(Icons.image_outlined, 'Je rondje aan de muur', 'Laat een route drukken als poster, in de stijl die jij kiest.', () => context.push('/shop')),
         const SizedBox(height: 10),

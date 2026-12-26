@@ -197,7 +197,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
           for (final p in _results!) _tile(p, subtitle: p.followsMe ? tr('Volgt jou') : null),
         ] else ...[
           if (_requests.isNotEmpty) ...[
-            Padding(padding: EdgeInsets.fromLTRB(16, 12, 16, 4), child: Text(tr('VOLGVERZOEKEN'), style: RwText.overline)),
+            Padding(padding: EdgeInsets.fromLTRB(16, 12, 16, 4), child: Text(calmCase(tr('VOLGVERZOEKEN')), style: RwText.overline)),
             for (final p in _requests)
               _tile(
                 p,
@@ -217,7 +217,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
               ),
             Divider(height: 24),
           ],
-          Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, 4), child: Text(tr('PRIVACY'), style: RwText.overline)),
+          Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, 4), child: Text(calmCase(tr('PRIVACY')), style: RwText.overline)),
           SwitchListTile(
             value: _settings?.approveFollowers ?? false,
             onChanged: _setApprove,

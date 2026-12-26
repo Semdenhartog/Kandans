@@ -1,41 +1,26 @@
 import 'package:flutter/material.dart';
+
 import '../../core/format.dart';
 import '../../core/i18n.dart';
 import '../../core/theme.dart';
-import '../../data/services/weather_service.dart';
-import '../../domain/start_time_scoring.dart';
-import '../../shared/alarm.dart';
 import '../../domain/run_helpers.dart';
-import '../../shared/calendar.dart';
-import '../../shared/glass.dart';
-import '../../shared/score_ring.dart';
-import '../profile/share_app_screen.dart';
+import '../../domain/start_time_scoring.dart';
+import '../../domain/verdict.dart';
 import '../../shared/art/sun_arc.dart';
-import '../../shared/art/weather_icon.dart';
-import '../../shared/widgets.dart';
 import '../planner/week_planner_screen.dart';
 import '../record/record_run_screen.dart';
-import '../../domain/verdict.dart';
 import 'confidence_chip.dart';
 import 'live_countdown.dart';
-import 'weather_ambience.dart';
-import 'hour_bars.dart';
-import 'why_sheet.dart';
 import 'today_scene.dart';
+import 'why_sheet.dart';
 
-Color scoreColor(int score) {
-  if (score >= 70) return RwColors.good;
-  if (score >= 45) return RwColors.warning;
-  return RwColors.danger;
-}
-
-/// Hoofdkaart: één oordeel, het beste moment en het weer dan (vervangt de losse oordeel-, beste- en nu-kaarten).
-class HeroCard extends StatelessWidget {
-  const HeroCard({
+/// Onder de lucht: waarom dit moment, hoe zeker het is en wat je verder moet weten. Kort; de rest klapt uit.
+class MomentDetails extends StatelessWidget {
+  const MomentDetails({
+    super.key,
     required this.verdict,
     required this.shown,
     required this.isBest,
-    required this.onShowBest,
     required this.durationMinutes,
     required this.lat,
     required this.lon,
@@ -45,246 +30,61 @@ class HeroCard extends StatelessWidget {
   final RunVerdict verdict;
   final StartTimeScore shown;
   final bool isBest;
-  final VoidCallback onShowBest;
 
   @override
   Widget build(BuildContext context) {
     final v = verdict;
-    final (color, label) = switch (v.kind) {
-      VerdictKind.goNow => (RwColors.good, 'NU LOPEN'),
-      VerdictKind.later => (RwColors.accent, 'LATER LOPEN'),
-      VerdictKind.tough => (RwColors.warning, 'LASTIGE DAG'),
-    };
-    final goNowShown = isBest && v.kind == VerdictKind.goNow;
-    // Bij "Nu lopen" gaan dag, weer en cijfers over nú, niet over het (latere) beste moment.
-    final s = goNowShown ? v.now : shown;
-    final w = s.weather;
-    final remindAt = s.start.subtract(Duration(minutes: 15));
+    final goNow = isBest && v.kind == VerdictKind.goNow;
+    final s = goNow ? v.now : shown;
+    final start = goNow ? DateTime.now() : s.start;
+    final back = start.add(Duration(minutes: durationMinutes));
+    final dark = darkWarning(start, Duration(minutes: durationMinutes), lat, lon);
     final gain = v.best.score - v.now.score;
-    // Redenen die nog niet in de tekst hierboven staan.
     final shownText = isBest ? v.detail.toLowerCase() : '';
-    final extraReasons = [
+    final extra = [
       for (final r in s.reasons)
-        // Wind en regenkans staan al groot in de cijfers; hier alleen wat nieuw is.
+        // Wind en regenkans staan al groot in de lucht; hier alleen wat nieuw is.
         if (!r.startsWith('Prima') && !r.startsWith('Wind (') && !r.startsWith('Kans op regen') && !shownText.contains(r.toLowerCase())) r,
     ];
-    return Semantics(
-      container: true,
-      label: '${v.title}. ${v.detail}',
-      child: GlassFrame(
-        radius: RwRadius.l,
-        child: Stack(children: [
-          Positioned.fill(child: WeatherAmbience(weather: w, golden: isGoldenHour(s.start, lat, lon))),
-          Padding(
-        padding: EdgeInsets.fromLTRB(20, 18, 20, 18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ExcludeSemantics(
-              child: Row(
-                children: [
-                  Expanded(child: SectionLabel(isBest ? label : tr('Gekozen moment'), number: 1, color: color)),
-                  IconButton(
-                    tooltip: tr('Deel dit moment'),
-                    icon: Icon(Icons.ios_share, size: 21, color: RwColors.accent),
-                    onPressed: () {
-                      final day = dayLabel(s.start), time = Fmt.time(s.start);
-                      openShareApp(
-                        context,
-                        name: '',
-                        note: trf('Zin om mee te lopen? {dag} om {tijd} is het beste moment.', {'dag': day, 'tijd': time}),
-                        moment: ShareMoment(day: day, time: time, temp: Fmt.temp(w.feelsLike ?? w.temperature), wind: Fmt.wind(w.windSpeed), score: s.score),
-                      );
-                    },
-                  ),
-                  SizedBox(width: 2),
-                  Column(mainAxisSize: MainAxisSize.min, children: [
-                    ScoreRing(score: s.score, color: scoreColor(s.score), track: scoreColor(s.score).withValues(alpha: 0.16)),
-                    SizedBox(height: 3),
-                    Text(s.verdict, style: TextStyle(color: scoreColor(s.score), fontSize: 12, fontWeight: FontWeight.w700)),
-                  ]),
-                ],
-              ),
-            ),
-            ExcludeSemantics(
-              // Wrap: met grote letters gaat "Morgen / bewolkt" netjes onder de tijd in plaats van letter voor letter.
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.end,
-                spacing: 12,
-                runSpacing: 4,
-                children: [
-                  CountClock(
-                    time: goNowShown ? null : s.start,
-                    style: TextStyle(
-                      fontFamily: RwFonts.display, fontFeatures: rwTnum,
-                      fontSize: 76,
-                      fontWeight: FontWeight.w800,
-                      color: RwColors.text,
-                      height: 1,
-                      letterSpacing: -1.5,
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 10),
-                    child: AnimatedWeatherIcon(code: w.weatherCode, day: w.isDay, size: 40),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 8),
-                    child: Text(
-                      '${dayLabel(s.start)}\n${weatherLabel(w.weatherCode)}',
-                      style: TextStyle(color: RwColors.muted, height: 1.3),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (!goNowShown && LiveCountdown.applies(s.start)) Padding(padding: EdgeInsets.only(bottom: 8), child: LiveCountdown(at: s.start)),
-            ConfidenceChip(lat: lat, lon: lon, start: s.start, minutes: durationMinutes, weather: w, isBest: isBest),
-            SizedBox(height: 8),
-            Text(isBest ? v.detail : 'Je bekijkt ${Fmt.time(s.start)}. Het beste moment is ${Fmt.time(v.best.start)} (score ${v.best.score}).',
-                style: TextStyle(color: RwColors.muted, height: 1.4)),
-            SizedBox(height: 14),
-            FactRow(facts: [
-              ('Gevoel', Fmt.temp(w.feelsLike ?? w.temperature)),
-              ('Wind', w.windDirection == null ? Fmt.wind(w.windSpeed) : '${w.windSpeed.round()} ${Fmt.compass(w.windDirection!)}'),
-              ('Regen', Fmt.pct(w.precipitationProbability)),
-            ]),
-            if (extraReasons.isNotEmpty) ...[
-              SizedBox(height: 4),
-              for (final r in extraReasons.take(2))
-                Padding(
-                  padding: EdgeInsets.only(top: 3),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.info_outline, size: 15, color: RwColors.subtle)),
-                      SizedBox(width: 8),
-                      Expanded(child: Text(r, style: TextStyle(color: RwColors.muted, fontSize: 13))),
-                    ],
-                  ),
-                ),
-            ],
-            SizedBox(height: 10),
-            // Wanneer ben je terug, en is het dan nog licht?
-            Builder(builder: (context) {
-              final start = goNowShown ? DateTime.now() : s.start;
-              final back = start.add(Duration(minutes: durationMinutes));
-              final dark = darkWarning(start, Duration(minutes: durationMinutes), lat, lon);
-              final home = Row(children: [
-                  Icon(Icons.home_outlined, size: 16, color: RwColors.subtle),
-                  SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      '${goNowShown ? 'Ga je nu' : 'Ga je om ${Fmt.time(start)}'}, dan ben je rond ${Fmt.time(back)} terug ($durationMinutes min).',
-                      style: TextStyle(color: RwColors.muted, fontSize: 13),
-                    ),
-                  ),
-                ]);
-              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                if (dark != null)
-                  Padding(
-                    padding: EdgeInsets.only(top: 4),
-                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Padding(padding: EdgeInsets.only(top: 1), child: Icon(Icons.nights_stay_outlined, size: 16, color: RwColors.warning)),
-                      SizedBox(width: 6),
-                      Expanded(child: Text(dark, style: TextStyle(color: RwColors.warning, fontSize: 13, height: 1.35))),
-                    ]),
-                  ),
-                MoreDetails(child: Column(children: [home, SizedBox(height: 10), SunArc(start: s.start, minutes: durationMinutes, lat: lat, lon: lon)])),
-              ]);
-            }),
-            SizedBox(height: 10),
-            Row(
-              children: [
-                if (goNowShown)
-                  Expanded(
-                    // Glas-stijl: de oranje hoofdknop "Start run" zweeft al onderin.
-                    child: KadansButton(label: tr('Start run'), icon: Icons.play_arrow, onPressed: () => openRecorder(context)),
-                  )
-                else if (remindAt.isAfter(DateTime.now()))
-                  Expanded(
-                    // Secundair (glas met oranje rand): de oranje hoofdknop is "Start run".
-                    child: KadansButton(
-                      label: 'Wekker ${Fmt.time(remindAt)}',
-                      icon: Icons.alarm_add_outlined,
-                      onPressed: () async {
-                        final ok = await setAlarm(remindAt, 'Kadans: om ${Fmt.time(s.start)} lopen');
-                        if (!ok && context.mounted) {
-                          showMessage(context, 'Kon geen wekker zetten. Zet hem zelf op ${Fmt.time(remindAt)}.', error: true);
-                        }
-                      },
-                    ),
-                  )
-                else
-                  Expanded(
-                    child: KadansButton(label: tr('Start run'), icon: Icons.play_arrow, onPressed: () => openRecorder(context)),
-                  ),
-                if (!goNowShown) ...[
-                  SizedBox(width: 8),
-                  IconButton.outlined(
-                    tooltip: tr('In je agenda zetten'),
-                    style: IconButton.styleFrom(
-                      minimumSize: Size(56, 56),
-                      side: BorderSide(color: RwColors.hairline),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RwRadius.s)),
-                    ),
-                    onPressed: () => addToCalendar(
-                      context,
-                      title: tr('Hardlopen (Kadans)'),
-                      start: s.start,
-                      minutes: durationMinutes,
-                      details: 'Beste moment volgens Kadans: score ${s.score}. ${Fmt.temp(w.feelsLike ?? w.temperature)} gevoel, wind ${Fmt.wind(w.windSpeed)}.',
-                    ),
-                    icon: Icon(Icons.event_available_outlined, color: RwColors.accentLight),
-                  ),
-                ],
-                if (v.kind == VerdictKind.tough) ...[
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => openWeekPlanner(context),
-                      child: Text(tr('Betere dag')),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-            if (isBest && v.best.reasons.isNotEmpty)
-              Center(
-                child: TextButton(
-                  style: TextButton.styleFrom(visualDensity: VisualDensity.compact, foregroundColor: RwColors.subtle),
-                  onPressed: () => showWhySheet(context, v),
-                  child: Text(tr('Waarom dit moment?')),
-                ),
-              ),
-            if (!isBest)
-              Center(child: TextButton(onPressed: onShowBest, child: Text(tr('Terug naar het beste moment'))))
-            else if (v.kind != VerdictKind.goNow && gain > 0)
-              Padding(
-                padding: EdgeInsets.only(top: 10),
-                child: Row(
-                  children: [
-                    Icon(Icons.directions_run, size: 16, color: RwColors.subtle),
-                    SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                          'Nu vertrekken kan ook: ${gain <= 3 ? 'bijna even goed' : (gain >= 25 ? 'een stuk minder' : 'iets minder')}.'
-                          '${whyNotNow(v) == null ? '' : '\n${whyNotNow(v)}.'}',
-                          style: TextStyle(color: RwColors.subtle, fontSize: 13)),
-                    ),
-                    TextButton(
-                      style: TextButton.styleFrom(visualDensity: VisualDensity.compact, foregroundColor: RwColors.accent),
-                      onPressed: () => openRecorder(context),
-                      child: Text(tr('Toch nu')),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        ),
-          ),
+    final body = TextStyle(color: RwColors.muted, fontSize: 15, height: 1.45);
+    Widget row(IconData icon, String text, {Color? color}) => Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(padding: const EdgeInsets.only(top: 2), child: Icon(icon, size: 18, color: color ?? RwColors.subtle)),
+            const SizedBox(width: 10),
+            Expanded(child: Text(text, style: body.copyWith(color: color))),
+          ]),
+        );
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (isBest) Text(v.detail, style: TextStyle(color: RwColors.text, fontSize: 18, fontWeight: FontWeight.w700, height: 1.35)),
+      if (!goNow && LiveCountdown.applies(s.start)) Padding(padding: const EdgeInsets.only(top: 8), child: LiveCountdown(at: s.start)),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: ConfidenceChip(lat: lat, lon: lon, start: s.start, minutes: durationMinutes, weather: s.weather, isBest: isBest),
+      ),
+      if (dark != null) row(Icons.nights_stay_outlined, dark, color: RwColors.warning),
+      for (final r in extra.take(2)) row(Icons.info_outline, r),
+      if (isBest && v.kind != VerdictKind.goNow && gain > 0 && whyNotNow(v) != null) row(Icons.schedule, '${whyNotNow(v)}.'),
+      const SizedBox(height: 6),
+      MoreDetails(
+        child: Column(children: [
+          row(Icons.home_outlined, '${goNow ? 'Ga je nu' : 'Ga je om ${Fmt.time(start)}'}, dan ben je rond ${Fmt.time(back)} terug ($durationMinutes min).'),
+          const SizedBox(height: 12),
+          SunArc(start: s.start, minutes: durationMinutes, lat: lat, lon: lon),
         ]),
       ),
-    );
+      Wrap(spacing: 4, children: [
+        if (isBest && v.best.reasons.isNotEmpty)
+          TextButton(
+            style: TextButton.styleFrom(padding: const EdgeInsets.only(right: 12)),
+            onPressed: () => showWhySheet(context, v),
+            child: Text(tr('Waarom dit moment?')),
+          ),
+        if (v.kind == VerdictKind.tough)
+          TextButton(onPressed: () => openWeekPlanner(context), child: Text(tr('Betere dag')))
+        else if (isBest && v.kind != VerdictKind.goNow)
+          TextButton(onPressed: () => openRecorder(context), child: Text(tr('Toch nu'))),
+      ]),
+    ]);
   }
 }

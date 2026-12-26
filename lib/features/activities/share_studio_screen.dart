@@ -466,7 +466,7 @@ class _ShareStudioScreenState extends State<ShareStudioScreen> {
 
   Widget _label(String text) => Padding(
         padding: const EdgeInsets.only(top: 14, bottom: 6),
-        child: Text(text.toUpperCase(), style: RwText.overline),
+        child: Text(calmCase(text.toUpperCase()), style: RwText.overline),
       );
 
   Widget _swatchRow(int current, ValueChanged<int> onPick) => Wrap(

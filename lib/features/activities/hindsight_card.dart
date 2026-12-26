@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../shared/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/i18n.dart';
@@ -76,7 +77,7 @@ class _HindsightCardState extends ConsumerState<HindsightCard> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(tr('GOED GEKOZEN?'), style: TextStyle(color: RwColors.subtle, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.8)),
+                    Text(calmCase(tr('GOED GEKOZEN?')), style: TextStyle(color: RwColors.subtle, fontSize: 13, fontWeight: FontWeight.w600)),
                     const SizedBox(height: 2),
                     Text(h.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                     const SizedBox(height: 4),

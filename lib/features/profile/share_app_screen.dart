@@ -251,10 +251,7 @@ class _Card extends StatelessWidget {
 
   Widget _moment() => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(tr('Ik loop op het beste moment.'), textAlign: TextAlign.center, style: _display(story ? 34 : 30)),
-        const SizedBox(height: 10),
-        Text(tr('Kadans kijkt naar weer, wind op je route en buien, en zegt wanneer je het best kunt gaan.'),
-            textAlign: TextAlign.center, style: _body(12.5)),
-        SizedBox(height: story ? 34 : 22),
+        SizedBox(height: story ? 34 : 18),
         ShareMomentBox(moment: moment),
       ]);
 

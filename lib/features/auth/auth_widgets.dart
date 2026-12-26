@@ -40,12 +40,11 @@ class AuthScaffold extends StatelessWidget {
                   const _GlowLogo(),
                   SizedBox(height: 40),
                   Text(
-                    tr(eyebrow).toUpperCase(),
+                    tr(eyebrow),
                     style: TextStyle(
                       color: RwColors.accent,
                       fontWeight: FontWeight.w600,
-                      letterSpacing: 1.2,
-                      fontSize: 13,
+                      fontSize: 15,
                     ),
                   ),
                   SizedBox(height: 8),

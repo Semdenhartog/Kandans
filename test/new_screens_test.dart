@@ -86,7 +86,7 @@ void main() {
       await t.pumpWidget(_app(TrimRunScreen(activity: run), overrides: [repositoryProvider.overrideWithValue(_FakeRepo(streams))]));
       await _settle(t);
       expect(t.takeException(), isNull);
-      expect(find.text('NA HET BIJSNIJDEN'), findsOneWidget);
+      expect(find.text('Na het bijsnijden'), findsOneWidget);
       expect(find.byType(RangeSlider), findsOneWidget);
       expect(find.text('Bijsnijden en opslaan'), findsOneWidget);
       expect(find.textContaining('was '), findsWidgets);

@@ -63,8 +63,6 @@ import 'package:runwise/features/dashboard/dashboard_screen.dart';
 import 'package:runwise/features/dashboard/month_challenge_card.dart';
 import 'package:runwise/features/planner/availability_provider.dart';
 import 'package:runwise/features/planner/training_plan_screen.dart';
-import 'package:runwise/domain/performance_model.dart';
-import 'package:runwise/domain/start_time_scoring.dart';
 import 'package:runwise/features/auth/login_screen.dart';
 import 'package:runwise/features/auth/welcome_screen.dart';
 import 'package:runwise/features/onboarding/onboarding_screen.dart';
@@ -376,8 +374,7 @@ List<Override> _overrides({bool emptyPlan = false, bool newUser = false, bool wo
       racesProvider.overrideWith((ref) => newUser ? const <RaceEvent>[] : [RaceEvent(id: 'w1', name: 'Singelloop', raceDate: _now.add(const Duration(days: 38)), distanceMeters: 10000, goalTimeSeconds: 2880)]),
       coachMessagesProvider.overrideWith((ref) => newUser ? const <CoachMessage>[] : _coach),
       forecastProvider.overrideWith((ref) => _forecast),
-      welcomeMomentProvider.overrideWith((ref) async =>
-          StartTimePlanner(forecast: _forecast, profile: PerformanceInsights.defaults, durationMinutes: 45).bestPrecise(TrainingType.easy)),
+      welcomeMomentProvider.overrideWith((ref) async => welcomeMoment(_forecast)),
       weekForecastProvider.overrideWith((ref) => _forecast),
       weatherLocationProvider.overrideWith((ref) => Coordinates(_home.lat, _home.lon, 'je locatie')),
       rainNowcastProvider.overrideWith((ref) => null),

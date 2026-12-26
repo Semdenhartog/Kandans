@@ -21,7 +21,6 @@ import '../dashboard/dashboard_providers.dart';
 import '../planner/availability_provider.dart';
 import '../planner/roster_screen.dart' show openRosterScreen;
 import '../profile/member_card.dart';
-import '../../shared/achtergrond.dart';
 import 'package:runwise/core/error_reporter.dart';
 import 'package:runwise/core/motion.dart';
 
@@ -211,7 +210,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           backgroundColor: dark ? _ink : RwColors.background,
           body: AnimatedContainer(
             duration: const Duration(milliseconds: 420),
-            decoration: achtergrondBox('zonsopkomst', dark ? _ink : null),
+            decoration: BoxDecoration(color: dark ? _ink : RwColors.background),
             child: SafeArea(
               child: Column(children: [
                 Padding(
@@ -229,7 +228,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(
-                        '${(_page + 1).toString().padLeft(2, '0')} / ${_count.toString().padLeft(2, '0')}',
+                        '', // de lijn eronder toont al hoe ver je bent
                         style: SectionLabel.style(color: soft),
                       ),
                     ),
@@ -422,9 +421,9 @@ class _DarkButton extends StatelessWidget {
                     constraints: const BoxConstraints(minHeight: 56),
                     alignment: Alignment.center,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                    child: Text(label.toUpperCase(),
+                    child: Text(label,
                         textAlign: TextAlign.center,
-                        style: SectionLabel.style(color: _ink).copyWith(fontSize: 13, letterSpacing: 2.2)),
+                        style: const TextStyle(color: _ink, fontSize: 16, fontWeight: FontWeight.w700)),
                   ),
                 ),
               ),
@@ -500,8 +499,8 @@ class _Choice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final darkBlock = RwColors.isDark ? _cream : const Color(0xFF211A14);
-    final onBlock = RwColors.isDark ? _ink : _cream;
+    final darkBlock = RwColors.button;
+    final onBlock = RwColors.accentDark;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       decoration: BoxDecoration(
@@ -520,12 +519,12 @@ class _Choice extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
             child: Row(children: [
-              if (icon != null) ...[Icon(icon, size: 20, color: selected ? _gold : RwColors.accent), const SizedBox(width: 12)],
+              if (icon != null) ...[Icon(icon, size: 20, color: selected ? onBlock : RwColors.accent), const SizedBox(width: 12)],
               Expanded(
                 child: Text(label,
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: selected ? onBlock : RwColors.text)),
               ),
-              if (selected) const Icon(Icons.check, size: 20, color: _gold),
+              if (selected) Icon(Icons.check, size: 20, color: onBlock),
             ]),
           ),
         ),

@@ -18,7 +18,7 @@ void main() {
     await t.pump(const Duration(seconds: 2));
     expect(find.text('Maak een gratis account'), findsOneWidget);
     expect(find.text('Ik heb al een account'), findsOneWidget);
-    expect(find.byType(ScoreRing), findsNothing);
+    expect(find.byType(MiniArc), findsNothing);
   });
 
   testWidgets('deelkaart toont het echte moment', (t) async {
@@ -29,7 +29,7 @@ void main() {
     ));
     await t.pump(const Duration(seconds: 2));
     expect(find.text('09:35'), findsOneWidget);
-    expect(find.text('88'), findsOneWidget);
+    expect(find.textContaining('17 km/u'), findsOneWidget);
     expect(find.text('18:40'), findsNothing);
   });
 }

@@ -78,14 +78,14 @@ class BadgesScreen extends ConsumerWidget {
           // Medailles van gehaalde uitdagingen.
           if (ref.watch(challengeMedalsProvider) case final medals when medals.isNotEmpty) ...[
             const SizedBox(height: 20),
-            Text('UITDAGINGEN', style: RwText.overline),
+            Text(calmCase('UITDAGINGEN'), style: RwText.overline),
             const SizedBox(height: 10),
             Wrap(spacing: 12, runSpacing: 12, children: [for (final m in medals) ChallengeMedal(progress: m)]),
           ],
           for (final cat in bd.BadgeCategory.values) ...[
             const SizedBox(height: 20),
             Row(children: [
-              Expanded(child: Text(cat.title, style: RwText.overline)),
+              Expanded(child: Text(calmCase(cat.title), style: RwText.overline)),
               Text(
                 '${all.where((b) => b.category == cat && b.earned).length}/${all.where((b) => b.category == cat).length}',
                 style: TextStyle(color: RwColors.subtle, fontSize: 12, fontFeatures: rwTnum),

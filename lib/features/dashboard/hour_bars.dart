@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/format.dart';
@@ -53,22 +55,13 @@ class HourBars extends StatefulWidget {
 }
 
 class HourBarsState extends State<HourBars> {
-  /// Breedte van één uur: staafje (30) + tussenruimte (6).
-  static const double _step = 36;
-  final _scroll = ScrollController();
   int _last = -1;
 
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
-  }
-
-  /// Vasthouden en slepen (zoals op kadans.fit): het uur onder je vinger wordt gekozen, met een tikje per uur.
-  void _scrub(double dx) {
+  /// Tikken of slepen: het uur onder je vinger wordt gekozen, met een tikje per uur.
+  void _scrub(double dx, double step) {
     final scores = widget.scores;
-    if (scores.isEmpty || !_scroll.hasClients) return;
-    final i = ((dx + _scroll.offset) / _step).floor().clamp(0, scores.length - 1);
+    if (scores.isEmpty) return;
+    final i = (dx / step).floor().clamp(0, scores.length - 1);
     if (i == _last) return;
     _last = i;
     HapticFeedback.selectionClick();
@@ -78,121 +71,80 @@ class HourBarsState extends State<HourBars> {
   @override
   Widget build(BuildContext context) {
     final scores = widget.scores;
-    final best = widget.best;
-    final selected = widget.selected;
-    final onTap = widget.onTap;
-    return SizedBox(
-      height: 146,
-      child: GestureDetector(
-        onLongPressStart: (d) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    return LayoutBuilder(builder: (context, c) {
+      final step = math.min(c.maxWidth / scores.length, 44.0);
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (d) {
           _last = -1;
-          _scrub(d.localPosition.dx);
+          _scrub(d.localPosition.dx, step);
         },
-        onLongPressMoveUpdate: (d) => _scrub(d.localPosition.dx),
-        child: ListView.separated(
-        controller: _scroll,
-        scrollDirection: Axis.horizontal,
-        itemCount: scores.length,
-        separatorBuilder: (_, _) => SizedBox(width: 6),
-        itemBuilder: (context, i) {
-          final s = scores[i];
-          final isSel = s.start == selected;
-          final isBest = s.start.day == best.start.day && s.start.hour == best.start.hour;
-          final newDay = i == 0 || scores[i - 1].start.day != s.start.day;
-          final (frac, top) = hourValue(s, widget.metric);
-          final plain = widget.metric != HourMetric.score;
-          // Voor TalkBack: elk staafje als knop met tijd en score, in plaats van alleen het uur.
-          return Semantics(
-            button: true,
-            selected: isSel,
-            excludeSemantics: true,
-            label: '${dayLabel(s.start)} ${Fmt.time(s.start)}, score ${s.score}, ${s.verdict.toLowerCase()}${isBest ? ', beste moment' : ''}',
-            child: GestureDetector(
- behavior: HitTestBehavior.opaque,
-            onTap: () {
-              if (!isSel) HapticFeedback.selectionClick();
-              onTap(s);
-            },
-            child: SizedBox(
-              width: 30,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Text(
-                    newDay ? (dayLabel(s.start) == 'Vandaag' ? 'nu' : dayLabel(s.start).toLowerCase()) : '',
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.visible,
-                    style: TextStyle(fontSize: 11, color: RwColors.accent, fontWeight: FontWeight.w700),
+        onHorizontalDragUpdate: (d) => _scrub(d.localPosition.dx, step),
+        child: SizedBox(
+          height: 150,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (final (i, s) in scores.indexed) SizedBox(width: step, child: _bar(i, s, step, still)),
+          ]),
+        ),
+      );
+    });
+  }
+
+  Widget _bar(int i, StartTimeScore s, double step, bool still) {
+    final best = widget.best;
+    final isSel = s.start.hour == widget.selected.hour && s.start.day == widget.selected.day;
+    final isBest = s.start.day == best.start.day && s.start.hour == best.start.hour;
+    // Staat de zon op het beste moment (op 5 minuten nauwkeurig), dan hoort hier hetzelfde cijfer als boven.
+    final (frac, top) = hourValue(widget.selected == best.start && isBest ? best : s, widget.metric);
+    final good = widget.metric != HourMetric.score || s.score >= 70;
+    final label = isSel || s.start.hour % 3 == 0;
+    // Voor TalkBack: elk staafje als knop met tijd en score, in plaats van alleen het uur.
+    return Semantics(
+      button: true,
+      selected: isSel,
+      excludeSemantics: true,
+      label: '${dayLabel(s.start)} ${Fmt.time(s.start)}, score ${s.score}, ${s.verdict.toLowerCase()}${isBest ? ', beste moment' : ''}',
+      onTap: () => widget.onTap(s),
+      child: Column(children: [
+        SizedBox(
+          height: 20,
+          child: isSel ? OverflowBox(maxWidth: 60, child: Text(top, maxLines: 1, style: TextStyle(fontSize: 13, fontFeatures: rwTnum, fontWeight: FontWeight.w800, color: RwColors.text))) : null,
+        ),
+        Expanded(
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            // Staafjes groeien bij openen één voor één omhoog.
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: still ? frac : 0, end: frac),
+              duration: Duration(milliseconds: still ? 0 : 320 + 18 * i.clamp(0, 18)),
+              curve: Curves.easeOutCubic,
+              builder: (_, h, _) => FractionallySizedBox(
+                heightFactor: h,
+                child: AnimatedContainer(
+                  duration: still ? Duration.zero : RwMotion.fast,
+                  margin: EdgeInsets.symmetric(horizontal: step * 0.14),
+                  decoration: BoxDecoration(
+                    // Drie standen: gekozen = vol, goed uur = getint, de rest = grijs.
+                    color: isSel ? RwColors.accent : (good ? RwColors.accent.withValues(alpha: 0.38) : RwColors.bar),
+                    borderRadius: BorderRadius.circular(5),
                   ),
-                  // Score boven het gekozen en het beste uur, zodat je niet hoeft te raden.
-                  Text(
-                    isSel || isBest ? top : '',
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontFeatures: rwTnum,
-                      fontWeight: FontWeight.w800,
-                      color: isBest ? RwColors.accent : RwColors.text,
-                    ),
-                  ),
-                  SizedBox(height: 2),
-                  Expanded(
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      // Staafjes groeien bij openen één voor één omhoog; het beste uur gloeit.
-                      child: TweenAnimationBuilder<double>(
-                        // Bij "minder beweging" (Android-toegankelijkheid) meteen op hoogte.
-                        tween: Tween(begin: MediaQuery.disableAnimationsOf(context) ? frac : 0, end: frac),
-                        duration: Duration(milliseconds: 500 + 35 * i.clamp(0, 16)),
-                        curve: Curves.easeOutCubic,
-                        builder: (_, h, _) => FractionallySizedBox(
-                          heightFactor: h,
-                          // Kleur loopt vloeiend over als je een ander uur kiest.
-                          child: AnimatedContainer(
-                            duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : RwMotion.fast,
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: isBest
-                                    ? [RwColors.accentLight, RwColors.accent, RwColors.accentDeep]
-                                    : isSel
-                                        ? [RwColors.subtle, RwColors.muted]
-                                        // Kleur volgt de score: goede uren warmer, matige uren vager.
-                                        : plain
-                                            ? [RwColors.border, RwColors.bar]
-                                        : s.score >= 80
-                                            ? [RwColors.accentLight.withValues(alpha: 0.75), RwColors.accent.withValues(alpha: 0.6)]
-                                            : s.score >= 60
-                                                ? [RwColors.border, RwColors.bar]
-                                                : [RwColors.bar.withValues(alpha: 0.55), RwColors.bar.withValues(alpha: 0.45)],
-                              ),
-                              boxShadow: isBest ? [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, spreadRadius: -2)] : null,
-                              borderRadius: BorderRadius.circular(RwRadius.s),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 6),
-                  Text(
-                    s.start.hour.toString().padLeft(2, '0'),
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: isSel ? RwColors.text : RwColors.subtle,
-                      fontWeight: isSel ? FontWeight.w700 : FontWeight.w400,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),
-          );
-        },
-      ),
-      ),
+        ),
+        const SizedBox(height: 6),
+        SizedBox(
+          height: 16,
+          child: label
+              ? OverflowBox(
+                  maxWidth: 40,
+                  child: Text('${s.start.hour}',
+                      maxLines: 1, style: TextStyle(fontSize: 12, color: isSel ? RwColors.text : RwColors.subtle, fontWeight: isSel ? FontWeight.w700 : FontWeight.w500)))
+              : null,
+        ),
+      ]),
     );
   }
 }

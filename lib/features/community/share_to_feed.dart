@@ -171,7 +171,7 @@ class _ShareToFeedSheetState extends ConsumerState<ShareToFeedSheet> {
           Text('${Fmt.km(a.distanceMeters)} · ${Fmt.duration(a.movingTimeSeconds)} · ${Fmt.pace(a.paceSecondsPerKm)}',
               style: TextStyle(color: RwColors.muted)),
           SizedBox(height: 16),
-          Text(tr('WIE MAG HEM ZIEN?'), style: RwText.overline),
+          Text(calmCase(tr('WIE MAG HEM ZIEN?')), style: RwText.overline),
           SizedBox(height: 8),
           SegmentedButton<ShareVisibility>(
             segments: [
@@ -197,7 +197,7 @@ class _ShareToFeedSheetState extends ConsumerState<ShareToFeedSheet> {
           ),
           if (a.hasTrack) ...[
             SizedBox(height: 4),
-            Text(tr('PRIVACYZONE'), style: RwText.overline),
+            Text(calmCase(tr('PRIVACYZONE')), style: RwText.overline),
             SizedBox(height: 8),
             Wrap(spacing: 8, children: [
               for (final m in privacyZoneOptions)
