@@ -1,0 +1,476 @@
+Resolving dependencies...
+Downloading packages...
+  android_file_picker 2.2.2 (2.4.1 available)
+  archive 4.0.9 (4.8.0 available)
+  bidi 2.0.13 (3.0.1 available)
+  cli_util 0.4.2 (0.6.2 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  cupertino_ui 1.1.7 (1.1.8 available)
+  dart_jsonwebtoken 3.4.1 (3.4.2 available)
+  dbus 0.7.15 (0.8.1 available)
+  file_picker 13.4.1 (13.6.3 available)
+  file_picker_darwin 2.5.2 (2.7.1 available)
+  file_picker_linux 2.0.5 (2.1.0 available)
+  file_picker_platform_interface 4.3.0 (4.5.0 available)
+  file_picker_web 4.2.2 (4.4.0 available)
+  flutter_local_notifications 19.5.0 (23.2.0 available)
+  flutter_local_notifications_linux 6.0.0 (9.0.0 available)
+  flutter_local_notifications_platform_interface 9.1.0 (13.0.0 available)
+  flutter_local_notifications_windows 1.0.3 (4.1.0 available)
+  flutter_map 8.3.2 (8.4.0 available)
+  functions_client 2.7.1 (2.7.2 available)
+  geolocator 14.1.2 (14.2.0 available)
+  geolocator_android 5.2.1 (5.3.1 available)
+  geolocator_apple 2.4.3 (2.5.0 available)
+  geolocator_linux 0.2.6 (0.3.0 available)
+  geolocator_platform_interface 4.4.1 (4.5.0 available)
+  geolocator_web 4.1.4 (4.2.0 available)
+  geolocator_windows 0.2.5 (0.3.1 available)
+  go_router 18.1.4 (18.2.1 available)
+  gotrue 2.27.3 (2.27.4 available)
+  gsettings 0.2.8 (0.2.9 available)
+  health 13.3.2 (14.0.0 available)
+  home_widget 0.10.0 (0.11.0 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+! image 4.5.4 (overridden) (4.14.0 available)
+  image_picker_android 0.8.13+25 (0.8.13+26 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_flutter 1.1.0 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  local_auth 3.0.2 (3.0.4 available)
+  local_auth_android 2.3.0 (2.4.0 available)
+  local_auth_darwin 2.0.5 (2.2.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.11.1 (1.14.0 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  pdf 3.12.0 (3.14.0 available)
+  permission_handler 13.0.2 (13.1.1 available)
+  permission_handler_android 14.1.1 (14.2.1 available)
+  permission_handler_apple 9.6.5 (9.7.0 available)
+  permission_handler_html 0.1.4+1 (0.1.5 available)
+  permission_handler_platform_interface 4.4.1 (4.5.0 available)
+  permission_handler_windows 0.2.4 (0.2.8 available)
+  petitparser 7.1.0 (7.4.0 available)
+  postgrest 2.9.1 (2.9.2 available)
+  proj4dart 3.0.0 (3.0.1 available)
+  purchases_flutter 11.0.6 (12.6.1 available)
+  purchases_ui_flutter 11.0.6 (12.6.1 available)
+  qr 3.0.3 (4.0.1 available)
+  supabase 2.16.5 (2.16.7 available)
+  supabase_flutter 2.18.3 (2.18.6 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.6.1+1 (3.6.1+3 available)
+  test_api 0.7.14 (0.7.16 available)
+  timezone 0.10.1 (0.11.2 available)
+  upower 0.7.0 (0.8.0 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_math 2.4.3 (2.4.4 available)
+  vibration 3.2.1 (3.3.0 available)
+  vibration_platform_interface 0.1.2 (0.2.0 available)
+  wakelock_plus 1.8.0 (1.8.2 available)
+  windows_file_picker 2.0.2 (2.2.0 available)
+  xml 6.6.1 (7.4.0 available)
+  yet_another_json_isolate 2.1.1 (2.1.2 available)
+Got dependencies!
+77 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/runner/work/Kandans/Kandans/test_screens/screens_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 28a schema op maat vragen
+00:00 +1: 28b schema op maat
+00:01 +2: 60 donker vandaag
+00:02 +3: 61 donker runs
+00:03 +4: 62 donker run detail
+00:04 +5: 63 donker routes
+00:05 +6: 64 donker ik
+00:05 +7: 65 donker opnemen
+Kadans-fout: MissingPluginException(No implementation found for method getBatteryLevel on channel dev.fluttercommunity.plus/battery)
+#0      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:363:7)
+<asynchronous suspension>
+#1      MethodChannelBattery.batteryLevel.<anonymous closure> (package:battery_plus_platform_interface/method_channel_battery_plus.dart:31:18)
+<asynchronous suspension>
+#2      _RecordRunScreenState._readBattery (package:runwise/features/record/record_run_screen.dart:322:21)
+<asynchronous suspension>
+
+00:06 +8: 66 donker coach
+00:06 +9: 01 vandaag
+00:07 +10: 01b vandaag boven
+00:08 +11: 02 runs
+00:09 +12: 03 run detail
+00:10 +13: 04 routes
+00:10 +14: 05 coach
+00:10 +15: 06 ik
+00:11 +16: 70 deze week
+00:11 +17: 71 doelen
+00:11 +18: 72 vandaag groot
+00:12 +19: 07 fitheid
+00:12 +20: 08 badges
+00:13 +21: 10 opnemen start
+Kadans-fout: MissingPluginException(No implementation found for method getBatteryLevel on channel dev.fluttercommunity.plus/battery)
+#0      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:363:7)
+<asynchronous suspension>
+#1      MethodChannelBattery.batteryLevel.<anonymous closure> (package:battery_plus_platform_interface/method_channel_battery_plus.dart:31:18)
+<asynchronous suspension>
+#2      _RecordRunScreenState._readBattery (package:runwise/features/record/record_run_screen.dart:322:21)
+<asynchronous suspension>
+
+00:13 +22: 11 opnemen bezig
+Kadans-fout: MissingPluginException(No implementation found for method getBatteryLevel on channel dev.fluttercommunity.plus/battery)
+#0      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:363:7)
+<asynchronous suspension>
+#1      MethodChannelBattery.batteryLevel.<anonymous closure> (package:battery_plus_platform_interface/method_channel_battery_plus.dart:31:18)
+<asynchronous suspension>
+#2      _RecordRunScreenState._readBattery (package:runwise/features/record/record_run_screen.dart:322:21)
+<asynchronous suspension>
+
+00:14 +23: 11c opnemen kaart
+Kadans-fout: MissingPluginException(No implementation found for method getBatteryLevel on channel dev.fluttercommunity.plus/battery)
+#0      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:363:7)
+<asynchronous suspension>
+#1      MethodChannelBattery.batteryLevel.<anonymous closure> (package:battery_plus_platform_interface/method_channel_battery_plus.dart:31:18)
+<asynchronous suspension>
+#2      _RecordRunScreenState._readBattery (package:runwise/features/record/record_run_screen.dart:322:21)
+<asynchronous suspension>
+
+00:15 +24: 11b afslag nu, groot
+Kadans-fout: MissingPluginException(No implementation found for method getBatteryLevel on channel dev.fluttercommunity.plus/battery)
+#0      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:363:7)
+<asynchronous suspension>
+#1      MethodChannelBattery.batteryLevel.<anonymous closure> (package:battery_plus_platform_interface/method_channel_battery_plus.dart:31:18)
+<asynchronous suspension>
+#2      _RecordRunScreenState._readBattery (package:runwise/features/record/record_run_screen.dart:322:21)
+<asynchronous suspension>
+
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 10.0 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#d0749 DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#8d918(DEFUNCT) ←
+    SingleChildRenderObjectElement#2458b(DEFUNCT) ← SingleChildRenderObjectElement#2813b(DEFUNCT) ←
+    SingleChildRenderObjectElement#6563d(DEFUNCT) ← StatefulElement#bfbf4(DEFUNCT) ←
+    StatelessElement#f3b72(DEFUNCT) ← SingleChildRenderObjectElement#a7c00(DEFUNCT) ←
+    InheritedElement#6f5b6(DEFUNCT) ← StatelessElement#6596e(DEFUNCT) ←
+    SingleChildRenderObjectElement#ce8f5(DEFUNCT) ← SingleChildRenderObjectElement#a4d61(DEFUNCT) ←
+    _InheritedNotifierElement<FocusNode>#7c0cb(DEFUNCT) ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=64.0, 0.0<=h<=64.0)
+  size: Size(64.0, 64.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: center
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:15 +24 -1: 11b afslag nu, groot [E]
+  Test failed. See exception logs above.
+  The test description was: 11b afslag nu, groot
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5067:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5081:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5192:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4292:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4211:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4190:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1301:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2938:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1267:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1134:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1031:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1729:28)
+<asynchronous suspension>
+(elided 6 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5067:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5081:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5192:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4292:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4211:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4190:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1301:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2934:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1304:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1134:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1031:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1729:28)
+<asynchronous suspension>
+(elided 6 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:15 +24 -1: 12 route detail
+00:16 +25 -1: 12f vlieg over route
+00:16 +26 -1: 13 inloggen
+00:16 +27 -1: 13b welkom
+00:17 +28 -1: 13c welkom groot
+00:18 +29 -1: 14 rondleiding
+00:19 +30 -1: 14c rondleiding doel
+00:19 +31 -1: 16 privacy
+00:19 +32 -1: 17 shop
+00:20 +33 -1: 18 community
+00:20 +34 -1: 18b community met balk
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+00:20 +35 -1: 18c community balk grote letters
+00:20 +36 -1: 18d community runs
+00:21 +37 -1: 18w wedstrijdkalender
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+00:21 +38 -1: 18x wedstrijd detail
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+Kadans (stil) disk_image_cache.dart: MissingPluginException(No implementation found for method getApplicationSupportDirectory on channel plugins.flutter.io/path_provider)
+00:21 +39 -1: 18y wedstrijdkalender donker
+00:21 +40 -1: 18e community runs donker
+00:22 +41 -1: 18f lopers
+00:22 +42 -1: 18g profiel
+00:22 +43 -1: 18h run delen
+00:22 +44 -1: 18k pauze starten
+00:22 +45 -1: 18l vandaag met pauze
+00:23 +46 -1: 18m gps-sprong
+00:24 +47 -1: 18i lopers groot
+00:24 +48 -1: 18s stappen van de maand
+00:24 +49 -1: 18t kadans delen
+00:24 +50 -1: 18j profiel groot
+00:24 +51 -1: 19 strava-archief
+00:24 +52 -1: 14d rondleiding wanneer
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a DecoratedBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this DecoratedBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate DecoratedBox.
+
+ListTile:
+  ListTile(selectedColor: Color(alpha: 1.0000, red: 0.8157, green: 0.8157, blue: 0.8000, colorSpace: ColorSpace.sRGB), contentPadding: EdgeInsets.zero, onTap: Closure: () => void)
+DecoratedBox:
+  DecoratedBox(bg: BoxDecoration(color: Color(alpha: 1.0000, red: 0.0392, green: 0.0392, blue: 0.0392, colorSpace: ColorSpace.sRGB)))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:24 +52 -2: 14d rondleiding wanneer [E]
+  Test failed. See exception logs above.
+  The test description was: 14d rondleiding wanneer
+  
+00:24 +52 -2: 14e rondleiding stem
+00:25 +53 -2: 14f rondleiding advies
+00:25 +54 -2: 14g rondleiding ledenkaart
+00:26 +55 -2: 15 na je run
+══╡ EXCEPTION CAUGHT BY SERVICES LIBRARY ╞══════════════════════════════════════════════════════════
+The following MissingPluginException was thrown while activating platform stream on channel
+xyz.luan/audioplayers.global/events:
+MissingPluginException(No implementation found for method listen on channel
+xyz.luan/audioplayers.global/events)
+
+When the exception was thrown, this was the stack:
+#0      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:363:7)
+<asynchronous suspension>
+#1      EventChannel.receiveBroadcastStream.<anonymous closure> (package:flutter/src/services/platform_channel.dart:710:11)
+<asynchronous suspension>
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:27 +55 -3: 15 na je run [E]
+  Test failed. See exception logs above.
+  The test description was: 15 na je run
+  
+00:27 +55 -3: 15b record feest
+00:27 +56 -3: 20 groot vandaag
+00:28 +57 -3: 21 groot opnemen
+Kadans-fout: MissingPluginException(No implementation found for method getBatteryLevel on channel dev.fluttercommunity.plus/battery)
+#0      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:363:7)
+<asynchronous suspension>
+#1      MethodChannelBattery.batteryLevel.<anonymous closure> (package:battery_plus_platform_interface/method_channel_battery_plus.dart:31:18)
+<asynchronous suspension>
+#2      _RecordRunScreenState._readBattery (package:runwise/features/record/record_run_screen.dart:322:21)
+<asynchronous suspension>
+
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 10.0 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#a9138 DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#ddcf5(DEFUNCT) ←
+    SingleChildRenderObjectElement#422a8(DEFUNCT) ← SingleChildRenderObjectElement#9f49b(DEFUNCT) ←
+    SingleChildRenderObjectElement#ac4f8(DEFUNCT) ← StatefulElement#1acab(DEFUNCT) ←
+    StatelessElement#9ab7b(DEFUNCT) ← SingleChildRenderObjectElement#bcc26(DEFUNCT) ←
+    InheritedElement#ea2dd(DEFUNCT) ← StatelessElement#76d71(DEFUNCT) ←
+    SingleChildRenderObjectElement#c61a4(DEFUNCT) ← SingleChildRenderObjectElement#e6467(DEFUNCT) ←
+    _InheritedNotifierElement<FocusNode>#91c55(DEFUNCT) ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=64.0, 0.0<=h<=64.0)
+  size: Size(64.0, 64.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: center
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:28 +57 -4: 21 groot opnemen [E]
+  Test failed. See exception logs above.
+  The test description was: 21 groot opnemen
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5067:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5081:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5192:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4292:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4211:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4190:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1301:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2938:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1267:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1134:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1031:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1729:28)
+<asynchronous suspension>
+(elided 6 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5067:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5081:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5192:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4292:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4211:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4190:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1301:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2934:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1304:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1134:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1031:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1729:28)
+<asynchronous suspension>
+(elided 6 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:28 +57 -4: 22 groot runs
+00:29 +58 -4: 23 schema kiezen
+00:29 +59 -4: 24 briefing
+00:29 +60 -4: 25 loopband
+Kadans-fout: MissingPluginException(No implementation found for method getBatteryLevel on channel dev.fluttercommunity.plus/battery)
+#0      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:363:7)
+<asynchronous suspension>
+#1      MethodChannelBattery.batteryLevel.<anonymous closure> (package:battery_plus_platform_interface/method_channel_battery_plus.dart:31:18)
+<asynchronous suspension>
+#2      _RecordRunScreenState._readBattery (package:runwise/features/record/record_run_screen.dart:322:21)
+<asynchronous suspension>
+
+00:29 +61 -4: 26 kracht
+00:29 +62 -4: 27 kracht bezig
+00:29 +63 -4: 27b oefenfiguren
+00:30 +64 -4: 28 jaarverhaal
+00:30 +65 -4: 29 premium
+00:30 +66 -4: 40 nieuw vandaag
+00:32 +67 -4: 41 nieuw runs
+00:32 +68 -4: 42 nieuw routes
+00:32 +69 -4: 43 nieuw coach
+00:32 +70 -4: 44 schoenen aan vervanging toe
+00:32 +71 -4: 45 luxe posters
+00:33 +72 -4: 45b poster maken
+00:33 +73 -4: 46 gouden deelkaart
+00:33 +74 -4: 47 poster bestellen
+00:33 +75 -4: 48 strava oude runs
+00:33 +76 -4: 49 strava routes
+00:33 +77 -4: 50 uitdagingen
+00:34 +78 -4: 51 samen ranglijst
+00:34 +79 -4: 52 samen meedoen
+00:34 +80 -4: 53 groot samen
+00:34 +81 -4: 30 groot opnemen start
+Kadans-fout: MissingPluginException(No implementation found for method getBatteryLevel on channel dev.fluttercommunity.plus/battery)
+#0      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:363:7)
+<asynchronous suspension>
+#1      MethodChannelBattery.batteryLevel.<anonymous closure> (package:battery_plus_platform_interface/method_channel_battery_plus.dart:31:18)
+<asynchronous suspension>
+#2      _RecordRunScreenState._readBattery (package:runwise/features/record/record_run_screen.dart:322:21)
+<asynchronous suspension>
+
+00:34 +82 -4: 31 groot run detail
+00:35 +83 -4: 32 groot routes
+00:35 +84 -4: 33 groot coach
+00:35 +85 -4: 34 groot ik
+00:36 +86 -4: 09 schema
+00:36 +87 -4: (tearDownAll)
+00:36 +87 -4: Some tests failed.
+
+Failing tests:
+  /home/runner/work/Kandans/Kandans/test_screens/screens_test.dart: 11b afslag nu, groot
+  /home/runner/work/Kandans/Kandans/test_screens/screens_test.dart: 14d rondleiding wanneer
+  /home/runner/work/Kandans/Kandans/test_screens/screens_test.dart: 15 na je run
+  /home/runner/work/Kandans/Kandans/test_screens/screens_test.dart: 21 groot opnemen
