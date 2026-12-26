@@ -63,7 +63,10 @@ import 'package:runwise/features/dashboard/dashboard_screen.dart';
 import 'package:runwise/features/dashboard/month_challenge_card.dart';
 import 'package:runwise/features/planner/availability_provider.dart';
 import 'package:runwise/features/planner/training_plan_screen.dart';
+import 'package:runwise/domain/performance_model.dart';
+import 'package:runwise/domain/start_time_scoring.dart';
 import 'package:runwise/features/auth/login_screen.dart';
+import 'package:runwise/features/auth/welcome_screen.dart';
 import 'package:runwise/features/onboarding/onboarding_screen.dart';
 import 'package:runwise/features/profile/privacy_screen.dart';
 import 'package:runwise/features/profile/strava_archive_screen.dart';
@@ -373,6 +376,8 @@ List<Override> _overrides({bool emptyPlan = false, bool newUser = false, bool wo
       racesProvider.overrideWith((ref) => newUser ? const <RaceEvent>[] : [RaceEvent(id: 'w1', name: 'Singelloop', raceDate: _now.add(const Duration(days: 38)), distanceMeters: 10000, goalTimeSeconds: 2880)]),
       coachMessagesProvider.overrideWith((ref) => newUser ? const <CoachMessage>[] : _coach),
       forecastProvider.overrideWith((ref) => _forecast),
+      welcomeMomentProvider.overrideWith((ref) async =>
+          StartTimePlanner(forecast: _forecast, profile: PerformanceInsights.defaults, durationMinutes: 45).bestPrecise(TrainingType.easy)),
       weekForecastProvider.overrideWith((ref) => _forecast),
       weatherLocationProvider.overrideWith((ref) => Coordinates(_home.lat, _home.lon, 'je locatie')),
       rainNowcastProvider.overrideWith((ref) => null),
@@ -641,6 +646,8 @@ void main() {
   testWidgets('12 route detail', (t) => _shot(t, '12_route_detail', images: true, const RouteDetailScreen(routeId: 'r1'), height: 3000));
   testWidgets('12f vlieg over route', (t) => _shot(t, '12f_vlieg_over', RouteFlyoverScreen(route: _routes.first), height: 915));
   testWidgets('13 inloggen', (t) => _shot(t, '13_inloggen', const LoginScreen(), height: 915));
+  testWidgets('13b welkom', (t) => _shot(t, '13b_welkom', images: true, const WelcomeScreen(), height: 915));
+  testWidgets('13c welkom groot', (t) => _shot(t, '13c_welkom_groot', images: true, const WelcomeScreen(), height: 915, textScale: 1.6));
   testWidgets('14 rondleiding', (t) => _shot(t, '14_rondleiding', images: true, const OnboardingScreen(), height: 915));
   testWidgets('14c rondleiding doel', (t) => _shot(t, '14c_rondleiding_doel', const OnboardingScreen(initialPage: 1), height: 915));
   testWidgets('16 privacy', (t) => _shot(t, '16_privacy', const PrivacyScreen(), height: 1600));

@@ -290,7 +290,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 id: 'today',
                 icon: Icons.wb_sunny_outlined,
                 padding: EdgeInsets.only(bottom: 14),
-                text: 'Vandaag zie je het beste moment om te lopen. Tik op een uur in de grafiek voor het weer en kledingadvies op dat moment. Kaarten kiezen en ordenen doe je onder \"Meer vandaag\".',
+                text: 'Dit is je beste moment om te lopen. Tik in de grafiek op een uur om het te vergelijken.',
               ),
               PauseBanner(),
               if (!scene) ...[

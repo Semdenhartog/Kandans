@@ -9,6 +9,7 @@ import '../../data/repositories/repositories.dart';
 import '../../data/services/billing_service.dart';
 import '../../shared/widgets.dart';
 import '../profile/privacy_screen.dart';
+import 'premium_example.dart';
 
 /// Premium-pagina: uitleg in donker-goud, daarna de paywall van RevenueCat
 /// (maand, jaar of lifetime). Met Premium: het Customer Center om te beheren.
@@ -116,17 +117,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: rwZandAvond.text),
           ),
-          const SizedBox(height: 10),
-          Text(
-            'Kent je runs, je wedstrijden en het weer. Vraag wat je deze week moet lopen, '
-            'hoe je je 10 km aanpakt of wat je aantrekt bij 3 graden en regen.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: rwZandAvond.muted, height: 1.5),
-          ),
+          const SizedBox(height: 22),
+          const PremiumExample(gold: _gold),
           const SizedBox(height: 22),
           const _GoldRule(),
           const SizedBox(height: 10),
-          const _Benefit(icon: Icons.chat_bubble_outline, text: 'Onbeperkt vragen aan je coach (max. 30 per dag)'),
+          const _Benefit(icon: Icons.chat_bubble_outline, text: 'Elke dag tot 30 vragen aan je coach'),
           const _Benefit(icon: Icons.calendar_month_outlined, text: 'Trainingsweken op maat van je doel'),
           const _Benefit(icon: Icons.flag_outlined, text: 'Wedstrijdplan: tempo, kleding en drinken'),
           const _Benefit(icon: Icons.insights_outlined, text: 'Na elke run een persoonlijke analyse'),

@@ -26,7 +26,7 @@ class RaceCalendarService {
           .from('race_calendar')
           .select('key,name,race_date,municipality,place,lat,lon,kind,status,source_url')
           .gte('race_date', from)
-          .order('race_date')
+          .order('race_date', ascending: true)
           .limit(2000);
       final list = (rows as List).cast<Map<String, dynamic>>().map(RaceListing.fromRow).whereType<RaceListing>().toList();
       await p.setString(_kCache, jsonEncode([for (final r in list) r.toRow()]));

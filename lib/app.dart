@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -63,7 +64,15 @@ class _RunWiseAppState extends ConsumerState<RunWiseApp> with WidgetsBindingObse
         final mq = MediaQuery.of(context);
         return MediaQuery(
           data: mq.copyWith(textScaler: mq.textScaler.clamp(minScaleFactor: 0.9, maxScaleFactor: 1.6)),
-          child: AppLockGate(child: child ?? const SizedBox.shrink()),
+          // Systeembalken in de kleur van de app: geen grijze strook bovenin en geen zwart blok onderin.
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: (RwColors.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
+              statusBarColor: Colors.transparent,
+              systemNavigationBarColor: RwColors.background,
+              systemNavigationBarIconBrightness: RwColors.isDark ? Brightness.light : Brightness.dark,
+            ),
+            child: AppLockGate(child: child ?? const SizedBox.shrink()),
+          ),
         );
       },
       locale: LanguageController.instance.lang.locale,

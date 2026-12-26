@@ -338,8 +338,8 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
         ),
         if (!_talk && joined)
           Padding(
-            padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: Align(alignment: Alignment.centerLeft, child: TogetherChips()),
+            padding: EdgeInsets.only(top: 8),
+            child: TogetherChips(),
           ),
         if (!_talk)
           SizedBox(

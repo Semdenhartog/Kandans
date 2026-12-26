@@ -90,7 +90,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   RunGoal? _goal;
   String? _when;
   bool _reminder = false;
-  bool _voicePicked = false;
 
   static const _count = 6;
 
@@ -119,7 +118,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final pages = <Widget>[
       _WelcomePage(onStart: _next),
       _QuestionPage(
-        number: 1,
+        number: 1, ready: _goal != null, onNext: _next,
         title: tr('Waarvoor loop je?'),
         text: tr('Dan houdt de coach daar rekening mee. Kies je een wedstrijd, dan zet je hem aan het eind meteen in de app.'),
         children: [
@@ -137,12 +136,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 },
               ),
             ),
-          const SizedBox(height: 8),
-          KadansButton(label: _goal == null ? tr('Sla over') : tr('Verder'), onPressed: _next),
         ],
       ),
       _QuestionPage(
-        number: 2,
+        number: 2, ready: _when != null || _reminder, onNext: _next,
         title: tr('Wanneer loop je meestal?'),
         text: tr('Kadans zoekt je beste moment alleen binnen die tijden. Je past ze altijd aan in de weekplanner.'),
         children: [
@@ -180,19 +177,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               if (mounted) setState(() => _reminder = on && ok);
             },
           ),
-          const SizedBox(height: 4),
-          KadansButton(label: _when == null && !_reminder ? tr('Sla over') : tr('Verder'), onPressed: _next),
         ],
       ),
       _QuestionPage(
-        number: 3,
+        number: 3, onNext: _next, // er staat altijd al een stem gekozen
         title: tr('Kies je coachstem'),
         text: tr('Deze stem praat tijdens het lopen: tempo, afstand en afslagen. Tik op de afspeelknop voor een kort voorbeeld. '
             'Je wisselt later altijd bij Opnemen → Stem.'),
         children: [
-          KadansVoiceChooser(onPicked: (_) => setState(() => _voicePicked = true)),
-          const SizedBox(height: 8),
-          KadansButton(label: _voicePicked ? tr('Verder') : tr('Later kiezen'), onPressed: _next),
+          const KadansVoiceChooser(),
         ],
       ),
       _AdvicePage(onNext: _next, active: _page == 4),
@@ -213,7 +206,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         if (!didPop && _page > 0) _back();
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: dark || RwColors.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        value: (dark || RwColors.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: dark ? _ink : RwColors.background, systemNavigationBarIconBrightness: dark || RwColors.isDark ? Brightness.light : Brightness.dark),
         child: Scaffold(
           backgroundColor: dark ? _ink : RwColors.background,
           body: AnimatedContainer(
@@ -453,18 +446,20 @@ class _DarkButton extends StatelessWidget {
 
 /// Vragen-pagina in papierstijl: nummer, grote kop, uitleg, keuzes onderin binnen bereik van je duim.
 class _QuestionPage extends StatelessWidget {
-  const _QuestionPage({required this.number, required this.title, required this.text, required this.children});
+  const _QuestionPage({required this.number, required this.title, required this.text, required this.children, required this.onNext, this.ready = true});
+  final bool ready;
+  final VoidCallback onNext;
   final int number;
   final String title;
   final String text;
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) => SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+  Widget build(BuildContext context) => Column(children: [
+        Expanded(child: LayoutBuilder(builder: (context, box) => SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
           child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: box.maxHeight - 24),
+            constraints: BoxConstraints(minHeight: box.maxHeight - 8),
             child: IntrinsicHeight(
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 const SizedBox(height: 36),
@@ -484,8 +479,15 @@ class _QuestionPage extends StatelessWidget {
               ]),
             ),
           ),
+        ))),
+        // Vast onderin: op kleinere telefoons viel de knop uit beeld.
+        Container(
+          constraints: const BoxConstraints(minHeight: 72),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.fromLTRB(24, 6, 24, 14),
+          child: ready ? KadansButton(label: tr('Verder'), onPressed: onNext) : TextButton(onPressed: onNext, child: Text(tr('Sla over'))),
         ),
-      );
+      ]);
 }
 
 /// Grote keuzeknop voor de vragen: papier met fijne rand, gekozen = donker blok (zoals de knoppen op de site).
@@ -749,10 +751,8 @@ class _LiveAdvice extends ConsumerWidget {
                 ),
               ),
             ]),
-            if (note != null) ...[
-              const SizedBox(height: 8),
-              Text(note!, style: TextStyle(color: RwColors.subtle, fontSize: 13)),
-            ],
+            const SizedBox(height: 8),
+            Text(note ?? 'Weer: ${ref.watch(weatherLocationProvider).value?.label ?? '…'}', style: TextStyle(color: RwColors.subtle, fontSize: 13)),
             const SizedBox(height: 12),
             // Coach in één zin, zoals de stem het straks zegt.
             Container(

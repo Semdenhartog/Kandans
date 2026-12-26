@@ -203,7 +203,7 @@ ThemeData buildTheme() {
         )
         .apply(bodyColor: RwColors.text, displayColor: RwColors.text),
     appBarTheme: AppBarTheme(
-      systemOverlayStyle: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      systemOverlayStyle: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(statusBarColor: Colors.transparent),
       // Doorzichtig, zodat de aura bovenin doorschijnt (de schermen zelf hebben hun eigen achtergrond).
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
@@ -375,7 +375,7 @@ ThemeData buildTheme() {
       linearTrackColor: RwColors.bar,
     ),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: RwColors.palette.sheet.withValues(alpha: 0.95),
+      backgroundColor: RwColors.palette.sheet,
       surfaceTintColor: Colors.transparent,
       modalBarrierColor: RwColors.palette.scrim,
       showDragHandle: true,

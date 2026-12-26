@@ -10,9 +10,11 @@ import '../../core/theme.dart';
 import '../../data/models/models.dart';
 import '../../data/repositories/repositories.dart';
 import '../challenges/invite_card.dart' show appInviteLink;
+import 'share_moment.dart';
+export 'share_moment.dart' show ShareMoment;
 
-void openShareApp(BuildContext context, {required String name, String? friendCode}) => Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => ShareAppScreen(name: name, friendCode: friendCode)),
+void openShareApp(BuildContext context, {required String name, String? friendCode, ShareMoment? moment, String? note}) => Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => ShareAppScreen(name: name, friendCode: friendCode, moment: moment, note: note)),
     );
 
 enum _Design { moment, year, invite }
@@ -21,17 +23,13 @@ enum _Format { post, story }
 
 // Vaste kleuren: deelkaarten zijn altijd donker-goud (huisstijl), los van licht/donker in de app.
 const _bg = Color(0xFF16120D);
-const _surface = Color(0xFF221C15);
-const _gold = Color(0xFFD9BF92);
-const _goldLight = Color(0xFFF0DDB6);
-const _goldDeep = Color(0xFFB8955F);
-const _text = Color(0xFFF4EDE2);
-const _muted = Color(0xFFB7AA97);
 
 /// Kadans aanraden met een mooie kaart in plaats van een kale link: drie ontwerpen, als bericht (4:5) of
 /// verhaal (9:16, voor Instagram/WhatsApp-status), met je eigen cijfers en een eigen tekstje.
 class ShareAppScreen extends ConsumerStatefulWidget {
-  const ShareAppScreen({super.key, required this.name, this.friendCode});
+  const ShareAppScreen({super.key, required this.name, this.friendCode, this.moment, this.note});
+  final ShareMoment? moment;
+  final String? note;
   final String name;
   final String? friendCode;
 
@@ -41,7 +39,7 @@ class ShareAppScreen extends ConsumerStatefulWidget {
 
 class _ShareAppScreenState extends ConsumerState<ShareAppScreen> {
   final _key = GlobalKey();
-  final _note = TextEditingController();
+  late final _note = TextEditingController(text: widget.note);
   _Design _design = _Design.moment;
   _Format _format = _Format.post;
   bool _busy = false;
@@ -106,7 +104,7 @@ class _ShareAppScreenState extends ConsumerState<ShareAppScreen> {
                     key: _key,
                     child: SizedBox.fromSize(
                       size: size,
-                      child: _Card(design: _design, story: _format == _Format.story, name: widget.name, stats: stats, code: widget.friendCode),
+                      child: _Card(design: _design, story: _format == _Format.story, name: widget.name, stats: stats, code: widget.friendCode, moment: widget.moment),
                     ),
                   ),
                 ),
@@ -184,24 +182,25 @@ class _YearStats {
 }
 
 class _Card extends StatelessWidget {
-  const _Card({required this.design, required this.story, required this.name, required this.stats, this.code});
+  const _Card({required this.design, required this.story, required this.name, required this.stats, this.code, this.moment});
+  final ShareMoment? moment;
   final _Design design;
   final bool story;
   final String name;
   final _YearStats stats;
   final String? code;
 
-  TextStyle _display(double size, {Color color = _text, FontWeight weight = FontWeight.w800}) =>
+  TextStyle _display(double size, {Color color = shareText, FontWeight weight = FontWeight.w800}) =>
       TextStyle(fontFamily: RwFonts.display, fontSize: size, height: 1.05, color: color, fontWeight: weight, fontFeatures: rwTnum);
 
-  TextStyle _body(double size, {Color color = _muted}) => TextStyle(fontFamily: RwFonts.body, fontSize: size, height: 1.35, color: color);
+  TextStyle _body(double size, {Color color = shareMuted}) => TextStyle(fontFamily: RwFonts.body, fontSize: size, height: 1.35, color: color);
 
   Widget _logo(double h) => Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
         Image.asset('assets/logo/k_goud.webp', height: h, filterQuality: FilterQuality.high),
         SizedBox(width: h * 0.24),
         Padding(
           padding: EdgeInsets.only(bottom: h * 0.02),
-          child: Image.asset('assets/logo/adans.png', height: h * 0.42, color: _gold, filterQuality: FilterQuality.high),
+          child: Image.asset('assets/logo/adans.png', height: h * 0.42, color: shareGold, filterQuality: FilterQuality.high),
         ),
       ]);
 
@@ -225,7 +224,7 @@ class _Card extends StatelessWidget {
             margin: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(RwRadius.m),
-              border: Border.all(color: _goldDeep.withValues(alpha: 0.8), width: 1),
+              border: Border.all(color: shareGoldDeep.withValues(alpha: 0.8), width: 1),
             ),
           ),
         ),
@@ -245,7 +244,7 @@ class _Card extends StatelessWidget {
 
   Widget _footer() => Column(children: [
         Text('BESTE MOMENT  ·  WIND OP JE ROUTE  ·  COACH',
-            textAlign: TextAlign.center, style: _display(8.5, color: _muted, weight: FontWeight.w700).copyWith(letterSpacing: 1.6)),
+            textAlign: TextAlign.center, style: _display(8.5, color: shareMuted, weight: FontWeight.w700).copyWith(letterSpacing: 1.6)),
         const SizedBox(height: 6),
         Text(tr('Gratis te proberen · Android'), textAlign: TextAlign.center, style: _body(10)),
       ]);
@@ -256,45 +255,7 @@ class _Card extends StatelessWidget {
         Text(tr('Kadans kijkt naar weer, wind op je route en buien, en zegt wanneer je het best kunt gaan.'),
             textAlign: TextAlign.center, style: _body(12.5)),
         SizedBox(height: story ? 34 : 22),
-        // Voorbeeld van wat je in de app ziet.
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: _surface,
-            borderRadius: BorderRadius.circular(RwRadius.m),
-            border: Border.all(color: _goldDeep.withValues(alpha: 0.6)),
-          ),
-          child: Row(children: [
-            SizedBox(
-              width: 62,
-              height: 62,
-              child: Stack(alignment: Alignment.center, children: [
-                const SizedBox.expand(
-                  child: CircularProgressIndicator(value: 0.92, strokeWidth: 5, color: _gold, backgroundColor: Color(0xFF3A2F22)),
-                ),
-                Text('92', style: _display(20, color: _goldLight)),
-              ]),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(tr('VANDAAG BESTE MOMENT'), style: _display(8.5, color: _muted, weight: FontWeight.w700).copyWith(letterSpacing: 1.2)),
-                const SizedBox(height: 2),
-                Text('18:40', style: _display(30, color: _goldLight)),
-                const SizedBox(height: 4),
-                Row(children: [
-                  const Icon(Icons.wb_sunny_outlined, size: 13, color: _gold),
-                  const SizedBox(width: 3),
-                  Text('11°', style: _body(11, color: _text)),
-                  const SizedBox(width: 10),
-                  const Icon(Icons.air, size: 13, color: _gold),
-                  const SizedBox(width: 3),
-                  Flexible(child: Text(tr('wind mee terug'), style: _body(11, color: _text))),
-                ]),
-              ]),
-            ),
-          ]),
-        ),
+        ShareMomentBox(moment: moment),
       ]);
 
   Widget _year() {
@@ -304,12 +265,12 @@ class _Card extends StatelessWidget {
       Text(name.isEmpty ? trf('Mijn {jaar} met Kadans', {'jaar': y}) : trf('{naam} loopt met Kadans', {'naam': name}),
           textAlign: TextAlign.center, style: _display(story ? 30 : 26)),
       SizedBox(height: story ? 36 : 24),
-      Text(n(stats.km), textAlign: TextAlign.center, style: _display(story ? 96 : 80, color: _goldLight)),
-      Text(trf('kilometer in {jaar}', {'jaar': y}), textAlign: TextAlign.center, style: _body(13, color: _gold)),
+      Text(n(stats.km), textAlign: TextAlign.center, style: _display(story ? 96 : 80, color: shareGoldLight)),
+      Text(trf('kilometer in {jaar}', {'jaar': y}), textAlign: TextAlign.center, style: _body(13, color: shareGold)),
       SizedBox(height: story ? 30 : 20),
       Row(children: [
         Expanded(child: _stat('${stats.runs}', tr('runs'))),
-        Container(width: 1, height: 34, color: _goldDeep.withValues(alpha: 0.5)),
+        Container(width: 1, height: 34, color: shareGoldDeep.withValues(alpha: 0.5)),
         Expanded(child: _stat(n(stats.hours), tr('uur onderweg'))),
       ]),
       SizedBox(height: story ? 30 : 20),
@@ -318,7 +279,7 @@ class _Card extends StatelessWidget {
   }
 
   Widget _stat(String v, String l) => Column(children: [
-        Text(v, style: _display(26, color: _text)),
+        Text(v, style: _display(26, color: shareText)),
         Text(l, style: _body(11)),
       ]);
 
@@ -331,15 +292,15 @@ class _Card extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
           decoration: BoxDecoration(
-            color: _surface,
+            color: shareSurface,
             borderRadius: BorderRadius.circular(RwRadius.m),
-            border: Border.all(color: _gold, width: 1.2),
+            border: Border.all(color: shareGold, width: 1.2),
           ),
           child: Column(children: [
             Text(code == null ? tr('TIK OP DE LINK') : tr('VRIENDCODE'),
-                style: _display(9, color: _muted, weight: FontWeight.w700).copyWith(letterSpacing: 2.4)),
+                style: _display(9, color: shareMuted, weight: FontWeight.w700).copyWith(letterSpacing: 2.4)),
             const SizedBox(height: 6),
-            Text(code == null ? tr('Probeer Kadans') : code!.split('').join(' '), style: _display(28, color: _goldLight)),
+            Text(code == null ? tr('Probeer Kadans') : code!.split('').join(' '), style: _display(28, color: shareGoldLight)),
           ]),
         ),
         if (code != null) ...[
@@ -361,7 +322,7 @@ class _RoutePainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.4
-        ..color = _gold.withValues(alpha: 0.3),
+        ..color = shareGold.withValues(alpha: 0.3),
     );
   }
 

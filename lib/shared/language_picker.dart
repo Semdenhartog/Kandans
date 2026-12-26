@@ -10,8 +10,9 @@ Future<void> showLanguagePicker(BuildContext context) async {
   final picked = await showModalBottomSheet<AppLanguage>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
     builder: (ctx) => SafeArea(
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
           child: Text(tr('Taal'), style: RwText.title.copyWith(fontSize: 20)),
@@ -24,7 +25,7 @@ Future<void> showLanguagePicker(BuildContext context) async {
             subtitle: l == AppLanguage.nl ? null : Text(_beta[l]!, style: TextStyle(color: RwColors.subtle, fontSize: 12)),
             onTap: () => Navigator.pop(ctx, l),
           ),
-      ]),
+      ])),
     ),
   );
   if (picked == null || picked == current) return;
@@ -42,7 +43,8 @@ const _beta = {
 
 /// Knopje met wereldbol en taalcode (bijv. rechtsboven op het beginscherm).
 class LanguageButton extends StatelessWidget {
-  const LanguageButton({super.key});
+  const LanguageButton({super.key, this.color});
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -51,7 +53,7 @@ class LanguageButton extends StatelessWidget {
           onPressed: () => showLanguagePicker(context),
           icon: const Icon(Icons.language, size: 18),
           label: Text(LanguageController.instance.lang.code.toUpperCase()),
-          style: TextButton.styleFrom(foregroundColor: RwColors.muted),
+          style: TextButton.styleFrom(foregroundColor: color ?? RwColors.muted),
         ),
       );
 }

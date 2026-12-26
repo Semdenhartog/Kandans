@@ -34,6 +34,7 @@ import '../shared/home_shell.dart';
 import '../shared/tab_scroll.dart';
 import 'appearance.dart';
 import 'supabase.dart';
+import '../features/auth/welcome_screen.dart';
 import '../features/shop/shop_screen.dart';
 import '../shared/nav_buttons.dart';
 
@@ -51,7 +52,7 @@ class _AuthRefresh extends ChangeNotifier {
   }
 }
 
-const _publicPaths = {'/login', '/signup', '/verify'};
+const _publicPaths = {'/welkom', '/login', '/signup', '/verify'};
 
 /// Link (uitnodiging of gedeelde route) die binnenkwam voordat je was ingelogd: daarna alsnog openen.
 String? _pendingLink;
@@ -73,7 +74,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         _pendingLink = state.uri.toString();
         return '/login';
       }
-      if (!loggedIn && !isPublic) return '/login';
+      if (!loggedIn && !isPublic) return '/welkom'; // eerst laten zien wat Kadans doet
       if (loggedIn && isPublic) {
         final link = _pendingLink;
         _pendingLink = null;
@@ -82,6 +83,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      GoRoute(path: '/welkom', builder: (c, s) => const WelcomeScreen()),
       GoRoute(path: '/login', builder: (c, s) => const LoginScreen()),
       GoRoute(path: '/signup', builder: (c, s) => const SignupScreen()),
       GoRoute(
