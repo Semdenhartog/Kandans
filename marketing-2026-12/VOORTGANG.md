@@ -60,3 +60,4 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 - 25-12: 1 t/m 7 januari gemaakt (`week-01-01/`, 20 berichten waarvan 6 reels; makers `tools/insta/januari/` + `tools/insta/week/maak.js`). Akkoord van Sem 25-12, ingepland (19 stuks). 7-1 alleen plaatsen als de winkelpagina open is.
 - 28-12: 28_foto geplaatst 17:30 ([link](https://www.instagram.com/p/Dhf75pyoWlC/)). Door Sem gearchiveerd: vond hem niet leuk (man met boodschappentas in een drukke straat, geen herkenbare hardloper). Niet opnieuw plaatsen en zulke foto's niet meer kiezen.
 - 28-12: 28_reel geplaatst 18:22 ([link](https://www.instagram.com/reel/DhgBq35uM8_/)).
+- 28-12: 28_verhaal geplaatst 18:30 (media-id 18234859462333930).
