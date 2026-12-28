@@ -39,8 +39,8 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 | 7 | 26-12 17:30 | Even checken. | #6 Zondag: rustig vertrekken? (29-11) | geplaatst 17:31 ([link](https://www.instagram.com/p/DhayVxZlP3F/)) |
 | 8 | 26-12 18:00 | Nu, of straks? | #4 Droog vertrekken? (29-11) | geplaatst 18:00 ([link](https://www.instagram.com/p/Dha1vu1lEMa/)) |
 | 9 | 26-12 18:30 | Het licht komt door. | #3 Maandag: start schoon (30-11) | geplaatst 18:30 ([link](https://www.instagram.com/p/Dha5KqkFJEw/)) |
-| 10 | 27-12 17:30 | Wanneer ga je? | #2 Maandag: wanneer ga je? (30-11) | gepland |
-| 11 | 27-12 18:00 | Blijft het droog? | #1 Maandag, droog? (30-11) | gepland |
+| 10 | 27-12 17:30 | Wanneer ga je? | #2 Maandag: wanneer ga je? (30-11) | gemist (taak kwam pas 28-12 binnen), wacht op nieuwe datum van Sem |
+| 11 | 27-12 18:00 | Blijft het droog? | #1 Maandag, droog? (30-11) | gemist (taak kwam pas 28-12 binnen), wacht op nieuwe datum van Sem |
 - Instagram-bio aanpassen (Sem, op telefoon of via de pc-sessie in Chrome): "Voor lopers in Nederland · start 7 januari" i.p.v. "start 1 december".
 
 ## Verhalen
@@ -58,3 +58,4 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 - 25-12: versie 3 klaar, heel andere stijl: `video/kadans_1440.mp4` (27,6 s, papier en inkt, echte weerdag 6-11-2022, geluid = voetstappen/regen/wind; maker `tools/insta/loper/`). Vervangt versie 2. Nog niet ingepland, wacht op Sem.
 - 25-12: versie 3 afgekeurd door Sem (veel lopers, getekende wind/regen). Versie 4: `video/kadans_zelfde_rondje.mp4` (26,4 s, alleen echte beelden, dag spoelt terug van 17:10 naar 10:35; maker `tools/insta/terug/`). Akkoord van Sem: reel ingepland 25-12 20:00 (tekst in `video/kadans_zelfde_rondje.txt`). Geplaatst 20:01 ([link](https://www.instagram.com/reel/DhYesePhwDi/)). Eerste reel via Composio: verwerken duurde ongeveer een minuut; status via INSTAGRAM_GET_POST_STATUS (creation_id).
 - 25-12: 1 t/m 7 januari gemaakt (`week-01-01/`, 20 berichten waarvan 6 reels; makers `tools/insta/januari/` + `tools/insta/week/maak.js`). Akkoord van Sem 25-12, ingepland (19 stuks). 7-1 alleen plaatsen als de winkelpagina open is.
+- 28-12: 28_foto geplaatst 17:30 ([link](https://www.instagram.com/p/Dhf75pyoWlC/)).
