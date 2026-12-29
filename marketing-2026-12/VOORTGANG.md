@@ -62,3 +62,4 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 - 28-12: 28_reel geplaatst 18:22 ([link](https://www.instagram.com/reel/DhgBq35uM8_/)).
 - 28-12: 28_verhaal geplaatst 18:30 (media-id 18234859462333930).
 - 29-12: 29_wind geplaatst 17:31 ([link](https://www.instagram.com/p/Dhigv_5odFT/)).
+- 29-12: 29_reel geplaatst 18:01 ([link](https://www.instagram.com/reel/DhikLBJM6DW/)).
