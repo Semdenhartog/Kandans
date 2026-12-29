@@ -61,3 +61,4 @@ Plaatsen gaat automatisch (geplande taken in de Kadans-sessie). **24-12 avond: S
 - 28-12: 28_foto geplaatst 17:30 ([link](https://www.instagram.com/p/Dhf75pyoWlC/)). Door Sem gearchiveerd: vond hem niet leuk (man met boodschappentas in een drukke straat, geen herkenbare hardloper). Niet opnieuw plaatsen en zulke foto's niet meer kiezen.
 - 28-12: 28_reel geplaatst 18:22 ([link](https://www.instagram.com/reel/DhgBq35uM8_/)).
 - 28-12: 28_verhaal geplaatst 18:30 (media-id 18234859462333930).
+- 29-12: 29_wind geplaatst 17:31 ([link](https://www.instagram.com/p/Dhigv_5odFT/)).
